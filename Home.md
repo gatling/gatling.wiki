@@ -15,3 +15,10 @@ While Gatling is close to a stable version, some APIs or DSL methods may change 
 * Gatling's Model
 * Benchmarks
 
+[Concepts](https://github.com/excilys/gatling/wiki/Concepts)
+
+* Scenarios
+* Simulation
+* Feeders
+* Captures & Checks
+* Reports
