@@ -10,7 +10,7 @@ While Gatling is close to a stable version, some APIs or DSL methods may change 
 
 [Introduction](http://github.com/excilys/gatling/wiki/Introdution)
 
-* Why Gatling
+* Why Gatling?
 * User Scenarios
 * Gatling's Model
 * Benchmarks
