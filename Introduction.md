@@ -1,4 +1,6 @@
-# Why Gatling ?
+# Introduction
+
+## Why Gatling ?
 
 Gatling was born from the observation that the commonly used stress test tools don't have the required performances to stress nowadays application. Indeed, whoever used these tools was confronted with one of these situations:
 
@@ -8,7 +10,7 @@ Gatling was born from the observation that the commonly used stress test tools d
 * JMeter cannot take that much load (strange, isn't it?), we have to make a cluster of JMeters and monitor the application AND the tool to be sure that the failure doesn't come from JMeter...
 * The Grinder failed because of a memory leak, it's to hard to debug when not a Python developer...
 
-# User scenarios
+## User scenarios
 
 Gatling isn't just a stress tool that sends load to your application. The aim of Gatling is to provide results that mean something: knowing that my application can handle 3000 user doing these actions is better than knowing that it can handle 300 requests per second.
 
@@ -30,15 +32,15 @@ This is the solution chosen by Gatling. These scenarios are scripts that you can
 
 Scenarios will be explained in the documentation
 
-# Gatling's model
+## Gatling's model
 
-## Scala
+### Scala
 
 Scala is a powerful language that sits on the JVM, it mixes Object and Functional paradigms. If it was chosen, it is, in the first place, for its interpreter (REPL) which allows us to make highly customizable scripts.
 
 Indeed, one can add functions, store values in variables, and so on to create his scenarios. This is one of the great features of Gatling.
 
-## Actor model
+### Actor model
 
 Gatling doesn't use the 1 thread = 1 user approach. Indeed, this is too hard for the JVM to handle more than 1500 threads correctly with respect to the scenario written by the tester, especially when it comes to pauses that are often done with Thread.sleep method, which is everything but precise.
 
@@ -52,14 +54,14 @@ The actor model is an easy way to do parallel computing, without the hassle of m
 
 The Scala library used to implement this model is [Akka](http://akka.io).
 
-## Asynchronous HTTP Client
+### Asynchronous HTTP Client
 
 To take advantage of the asynchronous nature of the actor model, and to optimize performances, an asynchronous HTTP Client library has been chosen. It's named after its purpose: [Async HTTP Client](http://github.com/sonatype/async-http-client), we use [Netty](http://www.jboss.org/netty) as the underlying HTTP client, as it implements asynchronous requests.
 
-## VTD-XML
+### VTD-XML
 
 Another field needs optimization, it is the XPath parser. Indeed, most parsers load the XML document in memory and creates in DOM in memory, leading to big memory usage which Gatling wants to avoid, as an efficient application. For this purpose, we use VTD-XML, an XML parsing library that loads the XML document in memory but do not create the DOM, it creates index instead, leading to big memory savings and small copy times.
 
-# Benchmarks
+## Benchmarks
 
 Coming soon...
