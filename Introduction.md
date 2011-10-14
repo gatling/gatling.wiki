@@ -45,6 +45,7 @@ Indeed, one can add functions, store values in variables, and so on to create hi
 Gatling doesn't use the 1 thread = 1 user approach. Indeed, this is too hard for the JVM to handle more than 1500 threads correctly with respect to the scenario written by the tester, especially when it comes to pauses that are often done with Thread.sleep method, which is everything but precise.
 
 The model used in Gatling is the actor model which consists in asynchronous parallel computing. This is achieved by independent entities named actors which have:
+
 * A Mailbox
 * A Computation Unit
 
