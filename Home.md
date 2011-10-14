@@ -12,7 +12,7 @@ While Gatling is close to a stable version, some APIs or DSL methods may change 
 
 [Concepts](https://github.com/excilys/gatling/wiki/Concepts)
 
-References
+[DSL Reference](https://github.com/excilys/gatling/wiki/DSL-reference)
 
 * [Scenario Components](https://github.com/excilys/gatling/wiki/Scenario-Components)
 * [Gatling HTTP](https://github.com/excilys/gatling/wiki/Gatling-HTTP)
