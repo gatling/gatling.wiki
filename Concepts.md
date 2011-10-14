@@ -41,7 +41,7 @@ Each HTTP Request is easily read:
 1. **Access Github** is a **GET** request pointing at **http://github.com**
 2. **Search for 'gatling'** is a **GET** request pointing at **http://github.com/search?q=gatling**
 
-For a complete description of scenarios, see [References](https://github.com/excilys/gatling/wiki/References)
+For a complete description of scenarios, see [DSL Reference](https://github.com/excilys/gatling/wiki/DSL-Reference)
 
 ## Simulation
 
