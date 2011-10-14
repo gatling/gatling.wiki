@@ -25,13 +25,9 @@ This is a functional scenario, understandable by anyone. There can be as many sc
 In Gatling, scenarios are represented as easy-to-maintain scripts in conjunction with a DSL (Domain Specific Language). This allows fast writing of scenarios and easy understanding of existing scenarios. Here is a simple example of scenario written for Gatling:
 
     scenario("Standard User")
-      .doHttpRequest(
-        "Access Github",
-        get("http://github.com"))
+      .exec( http("Access Github").get("http://github.com") )
       .pause(2, 3)
-      .doHttpRequest(
-        "Search for 'gatling'",
-        get("http://github.com/search") withQueryParam ("q","gatling"))
+      .exec( http("Search for 'gatling'").get("http://github.com/search").queryParam("q","gatling"))
       .pause(2))
 
 As we can easily guess, this scenario:
@@ -45,7 +41,7 @@ Each HTTP Request is easily read:
 1. **Access Github** is a **GET** request pointing at **http://github.com**
 2. **Search for 'gatling'** is a **GET** request pointing at **http://github.com/search?q=gatling**
 
-For a complete description of scenarios, see [TODO]
+For a complete description of scenarios, see [References](https://github.com/excilys/gatling/wiki/References)
 
 ## Simulation
 
@@ -55,16 +51,15 @@ A simulation is a stress test. It is composed of different scenarios, each repre
     val stdUser = scenario("Standard User")...
     val admUser = scenario("Admin User")...
     val advUser = scenario("Advanced User")...
+    
+    runSimulations(
+      stdUser.configure.users(2000).ramp(60),
+      admUser.configure.users(5).ramp(400).delay(50),
+      advUser.configure.users(500).ramp(200))
 
-    val stdUserCfg = configureScenario(stdUser) withUsersNumber 2000 withRampOf 60
-    val admUserCfg = configureScenario(admUser) withUsersNumber 5 withRampOf 400 startsAt 50
-    val advUserCfg = configureScenario(advUser) withUsersNumber 500 withRampOf 200
+Each scenario is defined first, here, we have three scenarios representing _standard users_, _advanced users_ and _admins_. For each population of users, the number of users is defined with a **Ramp** and a **Delay** (which has a default of 0s).
 
-    runSimulations(stdUserCfg, admUserCfg, advUserCfg)
-
-Each scenario is defined first, here, we have three scenarios representing _standard users_, _advanced users_ and _admins_. For each population of users, the number of users is defined with a **Ramp** and a **Start time** (which has a default of 0s).
-
-The Ramp is used to simulate the progressive arriving of user on the application. _withRampOf 60_ indicates that all users must be started within 60 seconds. Gatling will start each user at regular intervals; for example, if we have 60 users and a ramp of 60 seconds, a user will be started each second.
+The Ramp is used to simulate the progressive arriving of user on the application. _ramp(60)_ indicates that all users must be started within 60 seconds. Gatling will start each user at regular intervals; for example, if we have 60 users and a ramp of 60 seconds, a user will be started each second.
 
 ### Context
 For each simulated user, there is a context of simulation. This context is accessible to one and only one user at runtime, it allows Gatling to store information while processing the scenarios, but is also allows testers to store data dynamically and use it in their requests, which will be presented with more details in the next sessions.
@@ -77,7 +72,7 @@ The currently supported way to do that is to use **feeders**. A feeder is compos
 
     val userInfo = new TSVFeeder("user_info", List("login", "password", "firstname"))
 
-    stdUserCfg = configureScenario(stdUser) withUsersNumber 2000 withRampOf 60 withFeeder userInfo
+    stdUser.configure.users(2000).ramp(60).feeder(userInfo)
 
 The file is named user\_info.tsv and contains three columns that will be accesible with keys _login_, _password_ and _firstname_.
 
