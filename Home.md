@@ -17,8 +17,8 @@ While Gatling is close to a stable version, some APIs or DSL methods may change 
 * [Scenario Components](https://github.com/excilys/gatling/wiki/Scenario-Components)
 * [Gatling HTTP](https://github.com/excilys/gatling/wiki/Gatling-HTTP)
 
-### Developing Gatling
+### Contributing
 
-[Contributing](https://github.com/excilys.com/excilys/gatling/wiki/Contributing)
+[Contributing](https://github.com/excilys/gatling/wiki/Contributing)
 
 [Development Environment](https://github.com/excilys/gatling/wiki/Development-Environment)
