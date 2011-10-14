@@ -1,0 +1,24 @@
+If you want to contribute to Gatling, you can do so by different way.
+
+## Filing issues
+
+You can file issues on the issue tracker (located here on Github) to:
+
+* Say that you've found a bug. Before filing an issue, please search for a similar one before.
+* Say that there is a missing feature. We try to think of many things, but your ideas might be better than ours ;)
+* Say that you've found spelling errors in the wiki. We tried to be perfect, but it is incredibly hard...
+
+## Providing code
+
+We chose Github for its community oriented workflow. If you want to provide code for Gatling, please follow Github's way.
+
+1. Fork the project onto your own account
+2. Read [Development Environment](https://github.com/excilys/gatling/wiki/Development-Environment) to install what is needed
+3. Code
+4. Commit and push to your own branch, on your own repository. Try to find a good name for your branch, if your modification is to close an issue, please let us know.
+5. On Github, go to your branch and create a _Pull Request_
+6. We will answer as soon as we can
+
+## Support us
+
+We don't ask for money, but we'd love to know if you spoke about us. If you write a blog post on Gatling, please, let us now !
