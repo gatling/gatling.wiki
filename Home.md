@@ -9,21 +9,7 @@ While Gatling is close to a stable version, some APIs or DSL methods may change 
 ### Summary
 
 [Introduction](https://github.com/excilys/gatling/wiki/Introduction)
-
-* Why Gatling?
-* User Scenarios
-* Gatling's Model
-* Benchmarks
-
 [Concepts](https://github.com/excilys/gatling/wiki/Concepts)
-
-* Scenarios
-* Simulation
-* Feeders
-* Captures & Checks
-* Reports
-
 [References](https://github.com/excilys/gatling/wiki/References)
-
-* Scenario Components
-* Gatling HTTP
+* [Scenario Components](https://github.com/excilys/gatling/wiki/Scenario-Components)
+* [Gatling HTTP](https://github.com/excilys/gatling/wiki/Gatling-HTTP)
