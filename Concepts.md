@@ -80,8 +80,20 @@ Feeders values are stored in the simulation context for each user, which make it
 
 ## Captures & Checks
 
-Coming soon...
+Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyse this response and offers two different processing methods on it.
+
+### Captures
+
+A capture is a processor that will retrieve a value from the response and store it in the context; it will be possible to access to this value in next requests to set parameters values, or generate urls for example.
+
+For now, Gatling offers capture with _Regular Expressions_, _XPath expressions_ (if the response is in XML format); and for HTTP protocol, you can capture the value of a Header.
+
+### Checks
+
+A check is a capture that verifies if the captured result is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can do such a verification.
+
+As checks are captures with an additional functionality, there are as many types of checks as of captures.
 
 ## Reports
 
-Coming soon...
+We are working very hard to provide our users with good charts and statistic analysis of the simulation. This section will be filled when we will be satisfied with our work.
