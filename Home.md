@@ -22,3 +22,8 @@ While Gatling is close to a stable version, some APIs or DSL methods may change 
 * Feeders
 * Captures & Checks
 * Reports
+
+[References](https://github.com/excilys/gatling/wiki/References)
+
+* Scenario Components
+* Gatling HTTP
