@@ -21,4 +21,4 @@ We chose Github for its community oriented workflow. If you want to provide code
 
 ## Support us
 
-We don't ask for money, but we'd love to know if you spoke about us. If you write a blog post on Gatling, please, let us now !
+We don't ask for money, but we'd love to know if you spoke about us. If you write a blog post on Gatling, please, let us know !
