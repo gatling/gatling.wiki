@@ -4,6 +4,7 @@ In this quick start guide, you'll follow the minimal steps to have gatling up an
 
 >_Disclaimer_: Gatling will be publicly available by the end of november, when the first stable version will be released. You can follow the ongoing development [here](https://github.com/excilys/gatling/issues?milestone=1&state=open).
 
+
 >_Disclaimer 2_: As we mainly use Unix environments to work on/with Gatling, Windows documentation may contain errors, please help us have it the right way :)
 
 ## Installing Gatling
@@ -26,8 +27,8 @@ That's it, now you can run Gatling.
 Gatling offers a command line interface (CLI) that can be run using the following command :
 
     ~$ $GATLING_HOME/bin/gatling.sh
-    OR
-    > GATLING_HOME/bin/gatling.bat
+
+>**Windows users**: you can double click on the gatling.bat file located in GATLING_HOME/bin
 
 Once executed, you should see a menu with the sample simulations (to update when released):
 
@@ -37,10 +38,10 @@ Once executed, you should see a menu with the sample simulations (to update when
     
     Which scenario do you want to execute ?
     
-    - scala-scenario-test
+    - sample-scala-simulation
         [0] default
     
-    - test-excilys-bank
+    - sample-script-simulation
         [1] default
 
 To run a simulation, simply type the number of the simulation you want to run and... voila !
