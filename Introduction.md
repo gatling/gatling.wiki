@@ -63,6 +63,10 @@ To take advantage of the asynchronous nature of the actor model, and to optimize
 
 Another field needs optimization, it is the XPath parser. Indeed, most parsers load the XML document in memory and creates in DOM in memory, leading to big memory usage which Gatling wants to avoid, as an efficient application. For this purpose, we use VTD-XML, an XML parsing library that loads the XML document in memory but do not create the DOM, it creates index instead, leading to big memory savings and small copy times.
 
+### Javascript Charting library
+
+For report vizualisation, Gatling uses a javascript library. More information to come.
+
 ## Benchmarks
 
 Coming soon...
