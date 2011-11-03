@@ -1,6 +1,6 @@
 Reference of the different components available to write scenarios with Gatling.
 
-### scenario
+## scenario
 
 This method is the first one of a scenario. It declares a new scenario with a name as argument.
 
@@ -8,7 +8,7 @@ This method is the first one of a scenario. It declares a new scenario with a na
 
 You can use any character in the name of the scenario except tabulations: **\t**.
 
-### exec
+## exec
 
 This method is used to execute an action. Actions are usually requests (HTTP, LDAP, POP, IMAP, etc) that will be sent during the simulation. For example, using Gatling HTTP we would write the following line:
 
@@ -19,7 +19,7 @@ Any action that will be executed will be called with exec.
 
 >Apart from actions, exec can take a function (Context => Unit) as argument. Using this function, you can set a value in the context between two actions, eg: `exec( (c: Context) => c.setAttribute("myKey", "myValue") )`
 
-### pause
+## pause
 
 When a user sees a page he/she often reads what is shown and then chooses to click on another link. To reproduce this behavior, the pause method is used. There are several ways of using it:
 
@@ -33,7 +33,7 @@ When a user sees a page he/she often reads what is shown and then chooses to cli
     pause(4, 5)                   // will pause between 4 and 5 seconds
     pause(4, 5, TimeUnit.SECONDS) // you can also specify the unit if you need to
 
-### doIf
+## doIf
 
 Gatling's DSL has conditional execution support. If you want to execute a specific chain of actions, you can do so using the doIf method. It will check if a value in the context equals the one you specified:
 
@@ -61,11 +61,11 @@ If you want to test other conditions than equality, you'll have to use a scala f
 
 Scala functions may seem complex, but they are really useful. Their usage is covered in [Advanced usage of Gatling](https://github.com/excilys/gatling/wiki/Advanced-Usage).
 
-### loop
+## loop
 
 Often, you'll want to have your simulated users repeat several tasks. To help you with these iterative actions, Gatling provides 3 loop structures based on: a fixed number of iterations, a duration or a stop condition.
 
-#### usage
+### usage
 
 Usage of loops is almost the same for each type. It starts with the method _loop_:
 
@@ -86,7 +86,7 @@ Regarding the during method, keep in mind that the duration time is checked each
 
 Finally, the asLongAs method takes a condition and execute the chain as long as the condition is true. Thus, the chain can also not be executed at all if the condition is false when the scenario reaches that point.
 
-#### loop counter
+### loop counter
 
 If you're a developer, you are familiar with loops and recognized that times is a for loop and the others are while loops. As in any programming language, these loops have internal counters that you can use in your actions. Here's how you can use them:
 
@@ -98,7 +98,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 
 >Don't forget that the counter starts at 0 !
 
-### startGroup / endGroup
-### insertChain
-### capture
-### check
+## startGroup / endGroup
+## insertChain
+## capture
+## check
