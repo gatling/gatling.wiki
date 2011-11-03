@@ -20,7 +20,7 @@ Installation of Gatling is done in two steps.
  * **Linux users**: Open `~/.bashrc` and add the following line at the end of the file: `export GATLING_HOME=/path/to/your/gatling/folder` with the right path to gatling.
  * **Windows users**: Open the control panel, then go into `System > Advanced Settings > Environment Variables`. create a new Environment variable named GATLING_HOME and set to the folder in which Gatling is. 
  
-That's it, now you can run Gatling.
+Restart your terminal, that's it ! Now you can run Gatling.
 
 ## Running Gatling
 
