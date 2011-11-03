@@ -56,14 +56,14 @@ A simulation is a load test. It is composed of different scenarios, each represe
     
     runSimulations(
       stdUser.configure.users(2000).ramp(60),
-      admUser.configure.users(5).ramp(400).delay(50),
+      admUser.configure.users(5).ramp(400).delay(60),
       advUser.configure.users(500).ramp(200))
 
 Each scenario is defined first, here, we have three scenarios representing _standard users_, _advanced users_ and _administrators_. For each population of users, the number of users is defined along with a **Ramp** and a **Delay**.
 
 * The number of users is self explanatory: it consists in the number of users that will be simulated using this scenario.
 * The **ramp** is used to simulate the progressive arriving of user on the application. _ramp(60)_ indicates that all users must be started within 60 seconds. Gatling will start each user at regular intervals; for example, if we have 60 users and a ramp of 60 seconds, a user will be started each second.
-* The **delay** is used to define when the scenario will start regarding the beginning of the simulation. As shown below, in the previous simulation, the admUser scenario will start after the others with a delay of 50 seconds.
+* The **delay** is used to define when the scenario will start regarding the beginning of the simulation. As shown below, in the previous simulation, the admUser scenario will start after the others with a delay of 60 seconds.
 
 ![Delay explained](delay_explained.png)
 
