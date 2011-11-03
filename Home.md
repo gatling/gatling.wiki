@@ -12,14 +12,23 @@ While Gatling is close to a stable version, some APIs or DSL methods may change 
 
 [Concepts](https://github.com/excilys/gatling/wiki/Concepts) - Introducing the (simple) concepts of Gatling
 
+[Contributing](https://github.com/excilys/gatling/wiki/Contributing) - How to contribute to Gatling
+
+### Using Gatling
+
 [Getting Started](https://github.com/excilys/gatling/wiki/Getting-Started) - Quick start guide
+
+[Basic Usage](https://github.com/excilys/gatling/wiki/Using-Gatling) - Learn how to write simulation scripts for Gatling
+
+[Advanced Usage](https://github.com/excilys/gatling/wiki/Advanced-Usage) - Learn advanced features of Gatling
+
+### API reference
 
 [DSL Reference](https://github.com/excilys/gatling/wiki/DSL-reference)
 
 * [Scenario Components](https://github.com/excilys/gatling/wiki/Scenario-Components) - Common scenario methods
 * [Gatling HTTP](https://github.com/excilys/gatling/wiki/Gatling-HTTP) - HTTP protocol specific methods
 
-[Contributing](https://github.com/excilys/gatling/wiki/Contributing) - How to contribute to Gatling
 
 ## Gatling for Developers
 
