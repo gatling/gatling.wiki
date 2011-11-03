@@ -77,7 +77,6 @@ When the tested application offers the possibility to have an account, tests sho
 The currently supported way to do that is to use **feeders**. A feeder is composed of a CSV file in which every line contains the data for one user. Once you have this file, it is included in a simulation like this:
 
     val userInfo = new TSVFeeder("user_info", List("login", "password", "firstname"))
-
     stdUser.configure.users(2000).ramp(60).feeder(userInfo)
 
 The file is named user\_info.tsv and contains three columns that will be accesible with keys _login_, _password_ and _firstname_.
