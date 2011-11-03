@@ -8,6 +8,21 @@ This method is the first one of a scenario. It declares a new scenario with a na
 
 You can use any character in the name of the scenario except tabulations: **\t**.
 
+## insertChain
+
+This method allows you to define a chain in the script and use it at different places in the scenario:
+
+    val loginChain = chain.exec( http("...") ... ).pause(4).exec( http("...") ...) ...
+    
+    scenario("My Scenario")
+        .insertChain(loginChain)
+        .exec( http("...") ... )
+        .insertChain(loginChain)
+
+As the previous example shows, the same chain can be inserted at several places in the scenario. You can use this chain directly in methods expecting chains as paramters.
+
+>If you want to repeat the use of a chain, prefer using a loop
+
 ## exec
 
 This method is used to execute an action. Actions are usually requests (HTTP, LDAP, POP, IMAP, etc) that will be sent during the simulation. For example, using Gatling HTTP we would write the following line:
@@ -98,7 +113,5 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 
 >Don't forget that the counter starts at 0 !
 
-## startGroup / endGroup
-## insertChain
 ## capture
 ## check
