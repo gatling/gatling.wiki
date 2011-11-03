@@ -65,7 +65,7 @@ Each scenario is defined first, here, we have three scenarios representing _stan
 * The **ramp** is used to simulate the progressive arriving of user on the application. _ramp(60)_ indicates that all users must be started within 60 seconds. Gatling will start each user at regular intervals; for example, if we have 60 users and a ramp of 60 seconds, a user will be started each second.
 * The **delay** is used to define when the scenario will start regarding the beginning of the simulation. As shown below, in the previous simulation, the admUser scenario will start after the others with a delay of 50 seconds.
 
-[Image](delay_explained.png)
+![Delay explained](delay_explained.png)
 
 ### Context
 For each simulated user, there is a context of simulation. This context is accessible to one and only one user at runtime, it allows Gatling to store information while processing the scenarios, but is also allows testers to store data dynamically and use it in their requests, which will be presented with more details in the next sections.
