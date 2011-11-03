@@ -32,6 +32,6 @@ This wiki holds the (currently being written) documentation of Gatling.
 * [Gatling HTTP](https://github.com/excilys/gatling/wiki/Gatling-HTTP) - HTTP protocol specific methods
 
 
-## Gatling for Developers
+## Developing Gatling
 
 [Development Environment](https://github.com/excilys/gatling/wiki/Development-Environment) - All you need to develop Gatling
