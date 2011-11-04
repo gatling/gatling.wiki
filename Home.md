@@ -20,7 +20,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Getting Started](https://github.com/excilys/gatling/wiki/Getting-Started) - Quick start guide
 
-[Basic Usage](https://github.com/excilys/gatling/wiki/Using-Gatling) - Learn how to write simulation scripts for Gatling
+[Basic Usage](https://github.com/excilys/gatling/wiki/Basic-Usage) - Learn how to write simulation scripts for Gatling
 
 [Advanced Usage](https://github.com/excilys/gatling/wiki/Advanced-Usage) - Learn advanced features of Gatling
 
