@@ -16,6 +16,8 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Contributing](https://github.com/excilys/gatling/wiki/Contributing) - How to contribute to Gatling
 
+[Licence](https://github.com/excilys/gatling/wiki/License) - Licence and Copyright
+
 ### Using Gatling
 
 [Getting Started](https://github.com/excilys/gatling/wiki/Getting-Started) - Quick start guide
