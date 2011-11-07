@@ -10,7 +10,8 @@ Captures and checks are used on a request thanks to the methods `capture` and `c
 
 ## Checks
 
-### Header checks _HTTP_
+### Header checks
+_Modules: HTTP_
 
 ***
 **headerEquals**
@@ -49,9 +50,10 @@ This method allows you to check that a response header was **not** sent by the s
 In this example, we check that the header **Location** was not present in the response headers.
 
 ### Regular Expressions
-_HTTP_
+_Modules: HTTP_
 
-#### regexpEquals
+***
+**regexpEquals**
 
 This method allows you to verify that the regular expression matched string is equal to a specified value.
 
@@ -59,7 +61,8 @@ This method allows you to verify that the regular expression matched string is e
 
 In this example, the value matched by the regular expression must be equal to **myValue**. The regular expression gets the default value of the text input with name **myInput**.
 
-#### regexpNotEquals
+***
+**regexpNotEquals**
 
 This method allows you to verify that the regular expression matched string is different from a specified value.
 
@@ -67,7 +70,8 @@ This method allows you to verify that the regular expression matched string is d
 
 In this example, the value matched by the regular expression must not be equal to **myOtherValue**. The regular expression gets the default value of the text input with name **myInput**.
 
-#### regexpExists
+***
+**regexpExists**
 
 This method allows you to verify that the regular expression matched string is present in the body.
 
@@ -75,7 +79,8 @@ This method allows you to verify that the regular expression matched string is p
 
 In this example, we want to verify that the specified string (representing an input) is present in the body.
 
-#### regexpNotExists
+***
+**regexpNotExists**
 
 This method allows you to verify that the regular expression matched string is **not** present in the body.
 
@@ -84,11 +89,12 @@ This method allows you to verify that the regular expression matched string is *
 In this example, we want to verify that the specified string (representing error messages) is **not** present in the body.
 
 ### Http Status
-_HTTP_
+_Modules: HTTP_
 
 >Note: A status check is automatically added to a request when you don't specify one. It checks that the HTTP response has a 2XX status code.
 
-#### status
+***
+**status**
 
 This method allows you to verify that the status of the response is what you expect.
 
@@ -96,7 +102,8 @@ This method allows you to verify that the status of the response is what you exp
     
 In this example, we verify that we get a temporary redirect.
 
-#### statusInRange
+***
+**statusInRange**
 
 This method allows you to verify that the status of the response is inside a specific range. It uses Scala ranges.
 
@@ -105,9 +112,10 @@ This method allows you to verify that the status of the response is inside a spe
 In this example, we verify that the status code is a 2XX one.
 
 ### XPath
-_HTTP_
+_Modules: HTTP_
 
-#### xpathEquals
+***
+**xpathEquals**
 
 This method allows you to verify that the result of the xpath expression is equal to a specified value.
 
@@ -115,7 +123,8 @@ This method allows you to verify that the result of the xpath expression is equa
 
 In this example, the value matched by the xpath expression must be equal to **myValue**. The xpath expression gets the default value of the input with name **myInput**.
 
-#### xpathNotEquals
+***
+**xpathNotEquals**
 
 This method allows you to verify that the result of the xpath expression is different from a specified value.
 
@@ -123,7 +132,8 @@ This method allows you to verify that the result of the xpath expression is diff
 
 In this example, the value matched by the xpath expression must not be equal to **myOtherValue**. The xpath expression gets the default value of the input with name **myInput**.
 
-#### xpathExists
+***
+**xpathExists**
 
 This method allows you to verify that the result of the xpath expression is present in the body.
 
@@ -131,7 +141,8 @@ This method allows you to verify that the result of the xpath expression is pres
 
 In this example, we want to verify that the specified input (with name **myInput**) is present in the body.
 
-#### xpathNotExists
+***
+**xpathNotExists**
 
 This method allows you to verify that the result of the xpath expression is **not** present in the body.
 
