@@ -31,6 +31,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 [DSL Reference](https://github.com/excilys/gatling/wiki/DSL-reference)
 
 * [Scenario Components](https://github.com/excilys/gatling/wiki/Scenario-Components) - Common scenario methods
+* [Captures & Checks](https://github.com/excilys/gatling/wiki/Captures-Checks-Reference) - Methods available as captures and checks
 * [Gatling HTTP](https://github.com/excilys/gatling/wiki/Gatling-HTTP) - HTTP protocol specific methods
 
 
