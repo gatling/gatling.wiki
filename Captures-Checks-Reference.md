@@ -13,7 +13,8 @@ Captures and checks are used on a request thanks to the methods `capture` and `c
 ### headers
 _HTTP_
 
-#### headerEquals
+***
+**headerEquals**
 
 This method allows you to check that a response header's value is equal to a specified one.
 
@@ -21,7 +22,8 @@ This method allows you to check that a response header's value is equal to a spe
 
 In this example, we check that the header **Content-Type** has **application/json** as value.
 
-#### headerNotEquals
+***
+**headerNotEquals**
 
 This method allows you to check that a response header's value is different from a specified one.
 
@@ -29,7 +31,8 @@ This method allows you to check that a response header's value is different from
     
 In this example, we check that the header **Content-Type** has **not** the value **text/html**.
 
-#### headerExists
+***
+**headerExists**
 
 This method allows you to check that a response header was sent by the server.
 
@@ -37,7 +40,8 @@ This method allows you to check that a response header was sent by the server.
     
 In this example, we check that the header **Content-Type** was present in the response headers.
 
-#### headerNotExists
+***
+**headerNotExists**
 
 This method allows you to check that a response header was **not** sent by the server.
 
