@@ -10,8 +10,7 @@ Captures and checks are used on a request thanks to the methods `capture` and `c
 
 ## Checks
 
-### headers
-_HTTP_
+### Header checks _HTTP_
 
 ***
 **headerEquals**
