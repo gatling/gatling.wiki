@@ -1,5 +1,7 @@
 Reference of the different components available to write scenarios with Gatling.
 
+If you are looking for the captures and checks reference, see [this page](https://github.com/excilys/gatling/wiki/Captures-Checks-Reference)
+
 ## scenario
 
 This method is the first one of a scenario. It declares a new scenario with a name as argument.
@@ -112,6 +114,3 @@ If you're a developer, you are familiar with loops and recognized that times is 
 First you have to specify the name of the counter, here it is named "myLoop". Then, when writing the actions that will be executed, you can access the counter value thanks to the getCounter method. This example would print the value from 0 to 9 in the console.
 
 >Don't forget that the counter starts at 0 !
-
-## capture
-## check
