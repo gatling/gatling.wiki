@@ -87,17 +87,26 @@ Feeders values are stored in the simulation context for each user, which make it
 
 Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyse this response and offers two different processing methods on it.
 
-### Captures
-
-A capture is a processor that will retrieve a value from the response and store it in the context; it will be possible to access to this value in next requests to set parameters values, or generate urls for example.
-
-For now, Gatling offers capture with _Regular Expressions_, _XPath expressions_ (if the response is in XML format); and for HTTP protocol, you can capture the value of a Header.
-
 ### Checks
 
-A check is a capture that verifies if the captured result is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can do such a verification by verifying that the status of the response is 30X.
+A check is a response processor that captures some part of it and verifies that it is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can do such a verification by verifying that the status of the response is 30X.
 
-As checks are captures with an additional functionality, there are as many types of checks as of captures.
+These checks allow you to be sure that the results obtained during the simulation are not biaised by server malfunction. For example, Gatling could retrieve responses with good reponse times, but these response may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
+
+For now, Gatling provides checks on :
+
+* HTTP Headers
+* HTTP Status
+* Regular Expressions
+* XPath Expressions
+
+>NB: Use checks with parsimony as they can cause performance degradation.
+
+### Captures
+
+Captures allow testers to store values in the context. These values can be account numbers or product names that you would use later in the scenario. This makes your scenarios dynamic, saving you from generating Gatling specific test data.
+
+>NB: Captures are based on checks, therefore, if the value does not exist, the request will be considered as invalid.
 
 ## Reports
 
