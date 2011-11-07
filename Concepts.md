@@ -100,13 +100,13 @@ For now, Gatling provides checks on :
 * Regular Expressions
 * XPath Expressions
 
->NB: Use checks with parsimony as they can cause performance degradation.
+>Use checks with parsimony as they can cause performance degradation.
 
 ### Captures
 
 Captures allow testers to store values in the context. These values can be account numbers or product names that you would use later in the scenario. This makes your scenarios dynamic, saving you from generating Gatling specific test data.
 
->NB: Captures are based on checks, therefore, if the value does not exist, the request will be considered as invalid.
+>Captures are based on checks, therefore, if the value does not exist, the request will be considered as invalid.
 
 ## Reports
 
