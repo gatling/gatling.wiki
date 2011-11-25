@@ -1,0 +1,23 @@
+# Sponsors
+
+## eBusiness Information
+
+![eBusiness Information](img/ebi_logo.png)
+
+Gatling is an open source project supported by [eBusiness Information](http://www.ebusinessinformation.fr), an [Excilys Group](http://www.excilys.com) company.
+
+## Highsoft AS
+
+![Highsoft AS](img/highsoft_logo.png)
+
+[Highsoft AS](http://www.highsoft.com) is the company behind [Highcharts](http://www.highcharts.com/products/highcharts) and [Highstock](http://www.highcharts.com/products/highstock), two astonishing javascript charting libraries.
+
+Gatling's reports would not be as nice as they are if it wasn't for Highsoft libraries. They add incontestable value to these reports through the look and feel and also their performances.
+
+## Yourkit
+
+![Yourkit](img/yourkit_logo.png)
+
+Yourkit is the company behind [Yourkit Java Profiler](http://www.yourkit.com/overview/index.jsp), a tool to profile applications that run on the JVM.
+
+The performances achieved by Gatling were obtained (in part) using Yourkit Java Profiler.

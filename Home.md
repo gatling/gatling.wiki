@@ -12,6 +12,8 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Introduction](https://github.com/excilys/gatling/wiki/Introduction) - Presentation of Gatling
 
+[Sponsors](https://github.com/excilys/gatling/wiki/Sponsors) - Gatling's Sponsors
+
 [Concepts](https://github.com/excilys/gatling/wiki/Concepts) - Introducing the (simple) concepts of Gatling
 
 [Contributing](https://github.com/excilys/gatling/wiki/Contributing) - How to contribute to Gatling
