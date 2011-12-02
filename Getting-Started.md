@@ -18,13 +18,13 @@ Installation of Gatling is done in two steps.
 2. Set the GATLING_HOME environment variable. GATLING_HOME represents the path to the folder in which Gatling is installed, this folder contains the LICENCE file
 
  * **Linux users**: Open `~/.bashrc` and add the following line at the end of the file: `export GATLING_HOME=/path/to/your/gatling/folder` with the right path to gatling.
- * **Windows users**: Open the control panel, then go into `System > Advanced Settings > Environment Variables`. create a new Environment variable named GATLING_HOME and set to the folder in which Gatling is. 
+ * **Windows users**: Open the control panel, then go into `System > Advanced Settings > Environment Variables`. Create a new Environment variable named GATLING_HOME and set to the folder in which Gatling is. 
  
 Restart your terminal, that's it ! Now you can run Gatling.
 
 ## Running Gatling
 
-Gatling offers a command line interface (CLI) that can be run using the following command :
+Gatling offers a command line interface (CLI) that can be run using the following command:
 
     ~$ $GATLING_HOME/bin/gatling.sh
 
@@ -44,13 +44,13 @@ Once executed, you should see a menu with the sample simulations (to update when
     - sample-script-simulation
         [1] default
 
-To run a simulation, simply type the number of the simulation you want to run and... voila !
+To run a simulation, simply type the number of the simulation you want to run and... voila!
 
 ## Going further
 
 This is how Gatling works, now you have to write your own simulations. We provide you with several resources to learn how to do it.
 
 * The sample simulation scripts in the `user-files` folder will give you a sneak peek of what Gatling scripts look like
-* The [Basic Usage Page](https://github.com/excilys/gatling/wiki/Using-Gatling) explains how to write a simulation and run it
+* The [Using Gatling Page](https://github.com/excilys/gatling/wiki/Using-Gatling) explains how to write a simulation and run it
 * The [Advanced Usage Page](https://github.com/excilys/gatling/wiki/Advanced-Usage) goes deeper and describes advanced features of Gatling
 * The [DSL Reference](https://github.com/excilys/gatling/wiki/DSL-Reference) lists (almost) all methods usable in Gatling scripts

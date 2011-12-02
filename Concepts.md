@@ -74,26 +74,29 @@ For each simulated user, there is a context of simulation. This context is acces
 
 When the tested application offers the possibility to have an account, tests should take this in consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data, however, it allows you to take existing data and feed scenarios with these.
 
-The currently supported way to do that is to use **feeders**. A feeder is composed of a CSV file in which every line contains the data for one user. Once you have this file, it is included in a simulation like this:
+The currently supported way to do that is to use **feeders**. A feeder is a CSV file in which the first line contains the name of each column and every other line contains the data for one user. Once you have generated this file, you can include it in a simulation like this:
 
-    val userInfo = new TSVFeeder("user_info", List("login", "password", "firstname"))
-    stdUser.configure.users(2000).ramp(60).feeder(userInfo)
+    user_info.csv
+    -----------------
+    username,password
+    user1,password1
+    ...
 
-The file is named user\_info.tsv and contains three columns that will be accesible with keys _login_, _password_ and _firstname_.
+    // Scenario
+    val userInfo = new CSVFeeder("user_info")
+    scenario("Standard User)
+      .feed(userInfo)
+      .exec( http("First Request").get("http://my.website.com").queryParam("username", "${username}").queryParam("password", "${password}"))
 
-Feeders values are stored in the simulation context for each user, which make it available during all the scenario.
+## Checks
 
-## Captures & Checks
+Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyse this response with Checks.
 
-Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyse this response and offers two different processing methods on it.
-
-### Checks
-
-A check is a response processor that captures some part of it and verifies that it is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can do such a verification by verifying that the status of the response is 30X.
+A check is a response processor that captures some part of it and verifies that it is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can verify that the status of the response is actually a 30X code.
 
 These checks allow you to be sure that the results obtained during the simulation are not biaised by server malfunction. For example, Gatling could retrieve responses with good reponse times, but these response may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
 
-For now, Gatling provides checks on :
+For now, Gatling provides checks on:
 
 * HTTP Headers
 * HTTP Status
@@ -101,12 +104,6 @@ For now, Gatling provides checks on :
 * XPath Expressions
 
 >Use checks with parsimony as they can cause performance degradation.
-
-### Captures
-
-Captures allow testers to store values in the context. These values can be account numbers or product names that you would use later in the scenario. This makes your scenarios dynamic, saving you from generating Gatling specific test data.
-
->Captures are based on checks, therefore, if the value does not exist, the request will be considered as invalid.
 
 ## Reports
 

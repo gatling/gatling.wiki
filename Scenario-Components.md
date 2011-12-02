@@ -113,4 +113,4 @@ If you're a developer, you are familiar with loops and recognized that times is 
     
 First you have to specify the name of the counter, here it is named "myLoop". Then, when writing the actions that will be executed, you can access the counter value thanks to the getCounter method. This example would print the value from 0 to 9 in the console.
 
->Don't forget that the counter starts at 0 !
+>Don't forget that the counter starts at 0!

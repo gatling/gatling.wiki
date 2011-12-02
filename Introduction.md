@@ -1,8 +1,8 @@
 # Introduction
 
-## Why Gatling ?
+## Why Gatling?
 
-Gatling was born from the observation that the commonly used stress test tools don't have the required performances to stress nowadays application. Indeed, whoever used these tools was confronted with one of these situations:
+Gatling was born from the observation that the commonly used stress test tools don't have the required performances to stress nowadays application. Moreover, any Java developer who used these tools was confronted with one of these situations:
 
 * We can fire the tests only three times, because the license for LoadRunner is way too expensive...
 * Oh my ! The structure of the pages have changed, we have to modify the whole script via the GUI, let's get clicking...
@@ -21,20 +21,16 @@ The adequate solution for the tester is to provide scenarios representing a supp
 This is the solution chosen by Gatling. These scenarios are scripts that you can write with any test editor, or, if you want to have autocompletion, a Scala aware IDE. Here is an example of a very simple scenario:
 
     scenario("Standard User")
-      .doHttpRequest(
-        "Access Github",
-        get("http://github.com"))
+      .exec( http("Access Github") get("http://github.com") )
       .pause(2, 3)
-      .doHttpRequest(
-        "Search for 'gatling'",
-        get("http://github.com/search") withQueryParam ("q","gatling"))
-      .pause(2))
+      .exec( http("Search for 'gatling'") get("http://github.com/search") queryParam("q","gatling") )
+      .pause(2)
 
-Scenarios will be explained in the documentation
+Scenarios will be explained in this documentation
 
 ## Gatling's model
 
-### Scala
+### Scala (WIP)
 
 Scala is a powerful language that sits on the JVM, it mixes Object and Functional paradigms. If it was chosen, it is, in the first place, for its interpreter (REPL) which allows us to make highly customizable scripts.
 
@@ -62,6 +58,8 @@ To take advantage of the asynchronous nature of the actor model, and to optimize
 ### VTD-XML
 
 Another field needs optimization, it is the XPath parser. Indeed, most parsers load the XML document in memory and creates in DOM in memory, leading to big memory usage which Gatling wants to avoid, as an efficient application. For this purpose, we use VTD-XML, an XML parsing library that loads the XML document in memory but do not create the DOM, it creates index instead, leading to big memory savings and small copy times.
+
+>VTD-XML is provided in a module appart from Gatling as VTD-XML is licensed under the GPL.
 
 ### Javascript Charting library
 

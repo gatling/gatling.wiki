@@ -24,7 +24,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Getting Started](https://github.com/excilys/gatling/wiki/Getting-Started) - Quick start guide
 
-[Basic Usage](https://github.com/excilys/gatling/wiki/Basic-Usage) - Learn how to write simulation scripts for Gatling
+[Using Gatling](https://github.com/excilys/gatling/wiki/Using-Gatling) - Learn how to write simulation scripts for Gatling
 
 [Advanced Usage](https://github.com/excilys/gatling/wiki/Advanced-Usage) - Learn advanced features of Gatling
 
@@ -33,7 +33,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 [DSL Reference](https://github.com/excilys/gatling/wiki/DSL-reference)
 
 * [Scenario Components](https://github.com/excilys/gatling/wiki/Scenario-Components) - Common scenario methods
-* [Captures & Checks](https://github.com/excilys/gatling/wiki/Captures-Checks-Reference) - Methods available as captures and checks
+* [Checks](https://github.com/excilys/gatling/wiki/Checks-Reference) - All the checks available in Gatling
 * [Gatling HTTP](https://github.com/excilys/gatling/wiki/Gatling-HTTP) - HTTP protocol specific methods
 
 

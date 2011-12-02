@@ -18,6 +18,8 @@ Gatling's reports would not be as nice as they are if it wasn't for Highsoft lib
 
 ![Yourkit](img/yourkit_logo.png)
 
-Yourkit is the company behind [Yourkit Java Profiler](http://www.yourkit.com/overview/index.jsp), a tool to profile applications that run on the JVM.
+YourKit is kindly supporting open source projects with its full-featured Java Profiler.
+YourKit, LLC is the creator of innovative and intelligent tools for profilingJava and .NET applications. Take a look at YourKit's leading software products:
+[YourKit Java Profiler](http://www.yourkit.com/java/profiler/index.jsp) and [YourKit .NET Profiler](http://www.yourkit.com/.net/profiler/index.jsp).
 
 The performances achieved by Gatling were obtained (in part) using Yourkit Java Profiler.
