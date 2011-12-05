@@ -6,30 +6,30 @@ Checks are used on a request thanks to the method `check`. For example, on an HT
 
     http("My Request") get("My Url") check( status.eq(200) )
     
->Note: Almost every check can accept a function as argument of the form `(c: Context) => String`. This can be useful if you want to use values from the context.
+>Note: Almost every check can accept a function as argument of the form `(s: Session) => String`. This can be useful if you want to use values from the session.
 
 
 ### Single valued vs Multi valued
 
-The Checks API of Gatling allows them to be single valued or multivalued. This means that you can either retrieve one or more results in the response and store them in the context.
+The Checks API of Gatling allows them to be single valued or multivalued. This means that you can either retrieve one or more results in the response and store them in the session.
 
 For each type of check, there are different methods for verifying that the captured content is what it should be. Here is the list of the current strategies that can be applied to check values:
 
 * Single-valued checks
-  * eq        - equality check. Considered verified if `captured == expected`
-  * neq       - difference check. Considered verified if `captured != expected`
-  * exists    - existence check. Considered verified if `captured != ∅`
-  * notExists - non existence check. Considered verified if `captured == ∅`
-  * in        - in-range check. Considered verified if `captured ∈ expected`
+  * `eq`        - equality check. Considered verified if `captured == expected`
+  * `neq`       - difference check. Considered verified if `captured != expected`
+  * `exists`    - existence check. Considered verified if `captured != ∅`
+  * `notExists` - non existence check. Considered verified if `captured == ∅`
+  * `in`        - in-range check. Considered verified if `captured ∈ expected`
 * Multi-valued checks
-  * eq        - equality check. Considered verified if `captured == expected` in terms of list elements
-  * size      - size check. Considered verified if `captured.size == expected`
+  * `eq`        - equality check. Considered verified if `captured == expected` in terms of list elements
+  * `size`      - size check. Considered verified if `captured.size == expected`
 
 All checks presented in this page are at least single valued; some are also multivalued, this will be precised. In the DSL, any check that you'll make will be considered single valued by default; to modify it, you can use the method `find`. Here are the options:
 
-* ∅ (nothing) - when nothing is specified, the first occurrence of the capture will be checked
-* find(occurrence) - when you specify an occurrence, this one will be checked. If it does not exist, check will fail.
-* findAll - this method changes the check into a multivalued one. It is not available on every check.
+* `∅ (nothing)` - when nothing is specified, the first occurrence of the capture will be checked
+* `find(occurrence)` - when you specify an occurrence, this one will be checked. If it does not exist, check will fail.
+* `findAll` - this method changes the check into a multivalued one. It is not available on every check.
 
 
 ### Using checks

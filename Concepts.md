@@ -67,8 +67,8 @@ Each scenario is defined first, here, we have three scenarios representing _stan
 
 ![Delay explained](img/delay_explained.png)
 
-### Context
-For each simulated user, there is a context of simulation. This context is accessible to one and only one user at runtime, it allows Gatling to store information while processing the scenarios, but is also allows testers to store data dynamically and use it in their requests, which will be presented with more details in the next sections.
+### Session
+For each simulated user, there is a session; this session is accessible to one and only one user at runtime, it allows Gatling to store information while processing the scenarios, but is also allows testers to store data dynamically and use it in their requests.
 
 ## Feeders
 
