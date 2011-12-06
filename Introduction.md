@@ -30,13 +30,7 @@ Scenarios will be explained in this documentation
 
 ## Gatling's model
 
-### Scala (WIP)
-
-Scala is a powerful language that sits on the JVM, it mixes Object and Functional paradigms. If it was chosen, it is, in the first place, for its interpreter (REPL) which allows us to make highly customizable scripts.
-
-Indeed, one can add functions, store values in variables, and so on to create his scenarios. This is one of the great features of Gatling.
-
-### Actor model
+### Actors
 
 Gatling doesn't use the 1 thread = 1 user approach. Indeed, this is too hard for the JVM to handle more than 1500 threads correctly with respect to the scenario written by the tester, especially when it comes to pauses that are often done with Thread.sleep method, which is everything but precise.
 
@@ -50,6 +44,12 @@ Actors communicate with each other by messages that are sent to the actors and r
 The actor model is an easy way to do parallel computing, without the hassle of managing threads, locks etc. Plus, its asynchronous nature makes it very powerful, scalable and easy to understand.
 
 The Scala library used to implement this model is [Akka](http://akka.io).
+
+### Scala (WIP)
+
+Scala is a powerful language that sits on the JVM, it mixes Object and Functional paradigms. If it was chosen, it is, in the first place, for its interpreter (REPL) which allows us to make highly customizable scripts.
+
+Indeed, one can add functions, store values in variables, and so on to create his scenarios. This is one of the great features of Gatling.
 
 ### Asynchronous HTTP Client
 

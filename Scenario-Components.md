@@ -10,6 +10,8 @@ This method is the first one of a scenario. It declares a new scenario with a na
 
 You can use any character in the name of the scenario except tabulations: **\t**.
 
+>Note that the method `chain` used in loops and conditional statements can be seen as an anonymous scenario
+
 ## insertChain
 
 This method allows you to define a chain in the script and use it at different places in the scenario:
