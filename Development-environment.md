@@ -27,14 +27,16 @@ Gatling is made to run as a standalone program, thus most users will want to dow
 
 As a developer, you'd like to run Gatling from Eclipse, sparing the long process of tarball creation. Thes are the steps required:
 
-`GATLING_HOME` is the folder in which you cloned the repository. You should find the LICENCE file in `GATLING_HOME`.
+`GATLING_HOME` is, from a developer point of view, the folder in which you'll find the folders: assets, bin, results, etc.
+
+It could be defined as follows: `GATLING_HOME=${where-you-cloned-gatling}/gatling/gatling-bundle/src/main/assembly/assembly-structure`
 
 1. Create a new **running configuration** in the _Scala Application_ category
 2. Choose a name, _Gatling_ is a good one
 3. Select the _gatling-app_ project and the class _com.excilys.ebi.gatling.app.Gatling_ as the main class
 4. Add these arguments in the VM options (replace GATLING_HOME by its value) :
 
-    -Dlogback.configurationFile=`GATLING_HOME`/gatling-bundle/src/main/assembly/assembly-structure/conf/logback.xml
+    -Dlogback.configurationFile=`GATLING_HOME`/conf/logback.xml
     -XX:+UseThreadPriorities -XX:ThreadPriorityPolicy=42 -Xms512M -Xmx512M -Xmn100M -Xss512k 
     -XX:+HeapDumpOnOutOfMemoryError -XX:+AggressiveOpts -XX:+OptimizeStringConcat -XX:+UseFastAccessorMethods 
     -XX:+UseParNewGC  -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:SurvivorRatio=8 
