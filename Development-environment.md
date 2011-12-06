@@ -34,7 +34,11 @@ As a developer, you'd like to run Gatling from Eclipse, sparing the long process
 3. Select the _gatling-app_ project and the class _com.excilys.ebi.gatling.app.Gatling_ as the main class
 4. Add these arguments in the VM options (replace GATLING_HOME by its value) :
 
-    `-Dlogback.configurationFile=GATLING_HOME/gatling-bundle/src/main/assembly/assembly-structure/conf/logback.xml -XX:+UseThreadPriorities -XX:ThreadPriorityPolicy=42 -Xms512M -Xmx512M -Xmn100M -Xss512k -XX:+HeapDumpOnOutOfMemoryError -XX:+AggressiveOpts -XX:+OptimizeStringConcat -XX:+UseFastAccessorMethods -XX:+UseParNewGC  -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:SurvivorRatio=8 -XX:MaxTenuringThreshold=1 -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly`
+    -Dlogback.configurationFile=GATLING_HOME/gatling-bundle/src/main/assembly/assembly-structure/conf/logback.xml
+    -XX:+UseThreadPriorities -XX:ThreadPriorityPolicy=42 -Xms512M -Xmx512M -Xmn100M -Xss512k 
+    -XX:+HeapDumpOnOutOfMemoryError -XX:+AggressiveOpts -XX:+OptimizeStringConcat -XX:+UseFastAccessorMethods 
+    -XX:+UseParNewGC  -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:SurvivorRatio=8 
+    -XX:MaxTenuringThreshold=1 -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly
 5. Set GATLING_HOME in the environment tab
 6. Ready to launch !
 
