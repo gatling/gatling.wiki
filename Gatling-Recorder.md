@@ -113,9 +113,9 @@ Tags are set like comments in the scenario :
 
 `/* my tag */`
 
-To enter a tag, fill in the textfield provided and press the "Set" button. After that, the tag will be displayed in the list below which contains all executed events. In the list of executed events, tag are displayed like this:
+To enter a tag, fill in the textfield provided and press the "Set" button. After that, the tag will be displayed in the list below which contains all executed events. In the list of executed events, tags are displayed like this:
 
-`TAG | my tag`
+**Example:** `TAG | my tag`
 
 ### Requests
 Only requests which go through the list of filters defined in the configuration are shown.
@@ -127,12 +127,20 @@ When you click on a request, informations about this request and her response ar
 If the request contains a body, it will be displayed in the last textarea labeled "Request Body".
 The recorder automatically save request bodies in a folder located in the result path defined earlier.
 
+In the list of executed events, requests are displayed like this: `Request Method | Request URI`
+
+**Example:** `GET | http://www.ebusinessinformation.fr/`
+
 ### Pauses
 Pauses are automatically calculated during the scenario. On each request, which go through the list of filters, we subtract the time of the last received response from the current time of the new executed request.
 
 If the pause is less than 1 second, we create a random pause with : pause length +/- 100 milliseconds.
 
 If the pause is more than 1 second, we create a random pause : pause length +/- 1 second.
+
+In the list of executed events, pauses are displayed like this: `PAUSE | BETWEEN XXunit AND XXunit`
+
+**Example:** `PAUSE | BETWEEN 4s AND 5s`
 
 ### Clear
 The "Clear" button cleans all the running state. His behavior is like if the recorder was just started.

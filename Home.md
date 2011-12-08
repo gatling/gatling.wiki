@@ -26,7 +26,9 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Basics](https://github.com/excilys/gatling/wiki/Basic-Usage) - Everything you need to know to make your first scenario.
 
-[Advanced Usage](https://github.com/excilys/gatling/wiki/Advanced-Usage) - Learn advanced features of Gatling and harness the power of atling!
+[Advanced Usage](https://github.com/excilys/gatling/wiki/Advanced-Usage) - Learn advanced features of Gatling and harness the power of Gatling!
+
+[Recorder](https://github.com/excilys/gatling/wiki/Gatling-Recorder) - How the Gatling-Recorder can help you to write scenarios
 
 ### API reference
 
