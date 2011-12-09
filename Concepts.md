@@ -83,7 +83,7 @@ The currently supported way to do that is to use **feeders**. A feeder is a CSV 
     ...
 
     // Scenario
-    val userInfo = new CSVFeeder("user_info")
+    val userInfo = csv("user_info.csv")
     scenario("Standard User)
       .feed(userInfo)
       .exec( http("First Request").get("http://my.website.com").queryParam("username", "${username}").queryParam("password", "${password}"))
