@@ -1,8 +1,8 @@
 ## Introduction
 The gatling-recorder is a module which can help in writing scenarios for Gatling.
-It could be annoying to write a full scenario from scratch and that's why there is gatling-recorder.
+It could be annoying to write a full scenario from scratch, that's why gatling-recorder has been created.
 
-Currently, this module has been developed in Java and uses different libraries.
+Currently, this module is developed in Java and uses different libraries.
 
 * Netty for non blocking I/O
 
@@ -24,22 +24,22 @@ When done, the interface will appear which allows to set configuration for the r
 ### Local ports
 Two different ports on which the recorder will listen can be defined. The first one for HTTP and the other for HTTPS.
 
-Change the browser settings to configure it to use the recorder ports.
+Configure your browser to make it use the recorder as a proxy.
 
-For this, go to the "Settings" menu of a browser.
+To do so, use the "Settings" menu of the browser.
 
 ![Browser settings](https://github.com/excilys/gatling/wiki/img/recorder-browser_settings.png)
 
 > Note: This is for Mozilla Firefox v3.6 on Ubuntu. This may be a little different contingent on operating system or browser and versions.
 
-Then in the "Advanced settings", click on "Network" (or "Connection") and modify the browser settings to use the recorder ports for HTTP and HTTPS.
+In the "Advanced settings" tab, click on "Network" (or "Connection") and change the settings to the recorder ports for HTTP and HTTPS.
 
 ![Browser advanced settings](https://github.com/excilys/gatling/wiki/img/recorder-browser_advanced_settings.png)
 
-> Note: If only HTTP request will be done during the record, the HTTPS port isn't mandatory.
+> Note: HTTPS port isn't mandatory if you don't plan to use an HTTPS connection.
 
 ### Outgoing proxy
-The outgoing proxy is optional, it's only for users who don't have direct access to the internet.
+The outgoing proxy is optional but should be used by users who don't have direct access to the Internet.
 
 As the configuration of local ports, two different ports can be defined for the outgoing proxy.
 
@@ -48,7 +48,7 @@ As the configuration of local ports, two different ports can be defined for the 
 ### Filters
 Filters allow to apply different patterns on the URI of requests in order to save or not requests for the final scenario.
 
-The "Apply method" represent the general behavior of the recorder with these filters. There is 3 kind of "Apply method" :
+The "Apply method" represent the general behavior of the recorder with these filters. There are 3 kinds of "Apply method" :
 
 * **_All:_** Doesn't apply any pattern on the URI, even if there are declared patterns
 
@@ -68,7 +68,7 @@ The "-" button is used to delete one or more entries in the table. The right cli
 
 ![Filters delete](https://github.com/excilys/gatling/wiki/img/recorder-filters_delete.png)
 
-The 'Clear' button reset the configuration of the recorder.
+The 'Clear' button reset the filters.
 
 ### Results
 Scenario(s) that will be generated from the recorder need to be saved. A path to an existing folder must be specified. A full path can be written in the textfield provided or select an existing directory with the help of the 'Browse' button.
