@@ -12,13 +12,13 @@ Gatling was born from the observation that the commonly used stress test tools d
 
 ## User scenarios
 
-Gatling isn't just a stress tool that sends load to your application. The aim of Gatling is to provide results that mean something: knowing that my application can handle 3000 user doing these actions is better than knowing that it can handle 300 requests per second.
+Gatling isn't just a stress tool that sends load to your application. The aim of Gatling is to provide results that mean something: knowing that my application can handle 3000 users doing these actions is better than knowing that it can handle 300 requests per second.
 
-Moreover, when testing an application for performances, there are a lot of situations that can introduce problems: Garbage collector (if using a language that have one), memory used by sessions, database load, etc.
+Moreover, when testing an application for performances, there are a lot of situations that can introduce problems: Garbage collector (if using a language that has one), memory used by sessions, database load, etc.
 
 The adequate solution for the tester is to provide scenarios representing a supposed way of using the website and then ask the tool to simulate these scenarios with a defined number of users, incremental loading, etc.
 
-This is the solution chosen by Gatling. These scenarios are scripts that you can write with any test editor, or, if you want to have autocompletion, a Scala aware IDE. Here is an example of a very simple scenario:
+This is the solution chosen by Gatling. These scenarios are scripts that you can write with any text editor, or, if you want to have autocompletion, with a Scala aware IDE. Here is an example of a very simple scenario:
 
     scenario("Standard User")
       .exec( http("Access Github") get("http://github.com") )
@@ -32,7 +32,7 @@ Scenarios will be explained in this documentation
 
 ### Actors
 
-Gatling doesn't use the 1 thread = 1 user approach. Indeed, this is too hard for the JVM to handle more than 1500 threads correctly with respect to the scenario written by the tester, especially when it comes to pauses that are often done with Thread.sleep method, which is everything but precise.
+Gatling doesn't use the 1 thread = 1 user paradigm. Indeed, this is too hard for the JVM to handle more than 1500 threads correctly with respect to the scenario written by the tester, especially when it comes to pauses that are often done with Thread.sleep method, which is everything but precise.
 
 The model used in Gatling is the actor model which consists in asynchronous parallel computing. This is achieved by independent entities named actors which have:
 
@@ -64,7 +64,3 @@ Another field needs optimization, it is the XPath parser. Indeed, most parsers l
 ### Javascript Charting library
 
 For report vizualisation, Gatling uses a javascript library. More information to come.
-
-## Benchmarks
-
-Coming soon...
