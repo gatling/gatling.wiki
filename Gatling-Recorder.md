@@ -1,5 +1,5 @@
 ## Introduction
-The gatling-recorder is a module which can help in writing scenarios for Gatling.
+The gatling-recorder is a module which can help writing scenarios for Gatling.
 It could be annoying to write a full scenario from scratch, that's why gatling-recorder has been created.
 
 Currently, this module is developed in Java and uses different libraries.
