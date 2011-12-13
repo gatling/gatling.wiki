@@ -3,7 +3,7 @@
 ## Scenarios 
 
 ### What is a scenario?
-To represent users' behaviors, testers will have to define scenarios which will be written as Scala scripts and given to Gatling. These scenarios can be the result of measurements on the running application with analytic tools, or expected behavior from the future users of a new application. In any case, the creation of these scenarios are the key to meaningful results of the stress test.
+To represent users' behaviors, testers will have to define scenarios which will be written as scripts given to Gatling. These scenarios can be the result of measurements on the running application with analytic tools, or expected behavior from the future users of a new application. In any case, the creation of these scenarios is the key to meaningful results of the stress test.
 
 A scenario represents a typical user's behavior, for example, in an e-commerce application, a standard scenario could be: 
 
@@ -59,9 +59,9 @@ A simulation is a load test. It is composed of different scenarios, each represe
       admUser.configure.users(5).ramp(400).delay(60),
       advUser.configure.users(500).ramp(200))
 
-Each scenario is defined first, here, we have three scenarios representing _standard users_, _advanced users_ and _administrators_. For each population of users, the number of users is defined along with a **Ramp** and a **Delay**.
+Each scenario is defined first, here, we have three scenarios representing _standard users_, _advanced users_ and _administrators_. For each population of users, the **Number of users** is defined along with a **Ramp** and a **Delay**.
 
-* The number of users is self explanatory: it consists in the number of users that will be simulated using this scenario.
+* The **number of users** is self explanatory: it consists in the number of users that will be simulated using this scenario.
 * The **ramp** is used to simulate the progressive arriving of user on the application. _ramp(60)_ indicates that all users must be started within 60 seconds. Gatling will start each user at regular intervals; for example, if we have 60 users and a ramp of 60 seconds, a user will be started each second.
 * The **delay** is used to define when the scenario will start regarding the beginning of the simulation. As shown below, in the previous simulation, the admUser scenario will start after the others with a delay of 60 seconds.
 
@@ -74,7 +74,7 @@ For each simulated user, there is a session; this session is accessible to one a
 
 When the tested application offers the possibility to have an account, tests should take this in consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data, however, it allows you to take existing data and feed scenarios with these.
 
-The currently supported way to do that is to use **feeders**. A feeder is a CSV file in which the first line contains the name of each column and every other line contains the data for one user. Once you have generated this file, you can include it in a simulation like this:
+The currently supported way to do that is to use **feeders**. A feeder is a CSV file in which the first line contains the name of each column and every other lines the users' data. Once you have generated this file, you can include it in a simulation like this:
 
     user_info.csv
     -----------------
@@ -94,7 +94,7 @@ Each time a request is sent, a response is eventually sent by the server. Gatlin
 
 A check is a response processor that captures some part of it and verifies that it is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can verify that the status of the response is actually a 30X code.
 
-These checks allow you to be sure that the results obtained during the simulation are not biaised by server malfunction. For example, Gatling could retrieve responses with good reponse times, but these response may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
+These checks allow you to be sure that the results obtained during the simulation are not biaised by server malfunction. For example, Gatling could retrieve responses with good response times, but these responses may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
 
 For now, Gatling provides checks on:
 
