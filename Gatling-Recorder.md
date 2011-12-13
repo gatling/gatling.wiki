@@ -17,6 +17,32 @@ Extract the archive of gatling-bundle and move into the recorder directory. Laun
 
 When done, the interface will appear which allows to set configuration for the recorder.
 
+Command line options can be passed to the gatling-recorder:
+
+* **_-lp_**: Local port (alias = "--local-port")
+
+* **_-lps_**: Local SSL port (alias = "--local-port-ssl")
+
+* **_-ph_**: Outgoing proxy host (alias = "--proxy-host")
+
+* **_-pp_**: Outgoing proxy port (alias = "--proxy-port")
+
+* **_-pps_**: Outgoing proxy SSL port (alias = "--proxy-port-ssl")
+
+* **_-of_**: Output folder for results (alias = "--output-folder")
+
+* **_-rbf_**: Folder for requests bodies (alias = "--request-bodies-folder")
+
+* **_-text_**: Save scenario as Text (default if nothing specified)
+
+* **_-scala_**: Save scenario as Scala
+
+* **_-run_**: Skip the configuration frame (need to set '**_-of_**', listens on 8000 & 8001)
+
+* **_-eclipse_**: Define the package for the projet which will use the gatling archetype (advanced usage)
+
+> Note: Command line options override the saved preferences.
+
 ## Configuration View
 
 ![Configuration frame](https://github.com/excilys/gatling/wiki/img/recorder-configuration_frame.png)
