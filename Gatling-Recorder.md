@@ -9,7 +9,7 @@ Currently, this module is developed in Java and uses different libraries.
 * Velocity for the template engine
 
 ## How to run it ?
-As the gatling-recorder is an independent module, it's packaged as an uber JAR that can be executed in standalone.
+As the gatling-recorder is an independent module, it's packaged as an JAR that can be executed in standalone.
 
 Extract the archive of gatling-bundle and move into the recorder directory. Launch the gatling-recorder by simply executing this command line:
 
