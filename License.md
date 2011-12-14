@@ -2,7 +2,7 @@
 
 Gatling is licensed under the Apache License v2.0 available here: [HTML](http://www.apache.org/licenses/LICENSE-2.0.html) | [TXT](http://www.apache.org/licenses/LICENSE-2.0.txt)
 
-Copyright of the source code belongs to eBusiness Information, an Excilys Group company.
+Copyright of the source code belongs to [eBusiness Information](http://www.ebusinessinformation.fr), an [Excilys Group](http://www.excilys.com).
 
 ### Third-party libraries
 
