@@ -66,7 +66,7 @@ This check is used to verify the status of the HTTP response received. Usage:
     
 >Note: A status check is automatically added to a request when you don't specify one. It checks that the HTTP response has a 2XX status code.
 
-## Regular Expressions (WIP)
+## Regular Expressions
 _Multi Valued_ | _Modules: HTTP_
 
 This check is applied on the HTTP response body, it will retrieve a value based on the regular expression specified by the user. Usage:
