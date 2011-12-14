@@ -1,10 +1,10 @@
 Reference of the different components available to write scenarios with Gatling.
 
-If you are looking for the captures and checks reference, see [this page](https://github.com/excilys/gatling/wiki/Captures-Checks-Reference)
+If you are looking for the captures and checks reference, see [this page](Captures-Checks-Reference)
 
 ## scenario
 
-This method is the first one of a scenario. It declares a new scenario with a name as argument.
+This method is the first one of a scenario. It declares a new scenario with a name as parameter.
 
     scenario("My Scenario")
 
@@ -16,23 +16,23 @@ You can use any character in the name of the scenario except tabulations: **\t**
 
 This method allows you to define a chain in the script and use it at different places in the scenario:
 
-    val loginChain = chain.exec( http("...") ... ).pause(4).exec( http("...") ...) ...
+    val myChain = chain.exec( http("...") ... ).pause(4).exec( http("...") ...) ...
     
     scenario("My Scenario")
-        .insertChain(loginChain)
+        .insertChain(myChain)
         .exec( http("...") ... )
-        .insertChain(loginChain)
+        .insertChain(myChain)
 
-As the previous example shows, the same chain can be inserted at several places in the scenario. You can use this chain directly in methods expecting chains as paramters.
+As the previous example shows, the same chain can be inserted at several places in the scenario. You can use this chain directly in methods expecting chains as parameters.
 
->If you want to repeat the use of a chain, prefer using a loop
+>Note: If you want to repeat the use of a chain, prefer using a loop
 
 ## exec
 
-This method is used to execute an action. Actions are usually requests (HTTP, LDAP, POP, IMAP, etc) that will be sent during the simulation. For example, using Gatling HTTP we would write the following line:
+This method is used to execute an action. Actions are usually requests (HTTP, LDAP, POP, IMAP, etc) that will be sent during the simulation. For example, using Gatling HTTP one would write the following line:
 
     scenario("My Scenario")
-        .exec( http("Get Homepage").get("http://www.gatling-tools.org") )
+        .exec( http("Get Homepage").get("http://github.com/excilys/gatling") )
 
 Any action that will be executed will be called with exec.
 
@@ -44,28 +44,30 @@ When a user sees a page he/she often reads what is shown and then chooses to cli
 
 **With fixed duration**
 
-    pause(4)                    // will pause for 4 seconds
-    pause(4, TimeUnit.SECONDS)  // if you want to specify the unit, you can do so using TimeUnit values
+    pause(4)           // will pause for 4 seconds
+    pause(4, SECONDS)  // if you want to specify the unit
 
 **With random duration**
 
-    pause(4, 5)                   // will pause between 4 and 5 seconds
-    pause(4, 5, TimeUnit.SECONDS) // you can also specify the unit if you need to
+    pause(4, 5)          // will pause between 4 and 5 seconds
+    pause(4, 5, SECONDS) // you can also specify the unit if you need to
+
+>Available units are: NANOSECONDS, MICROSECONDS, MILLISECONDS, SECONDS, MINUTES, HOURS, DAYS
 
 ## doIf
 
 Gatling's DSL has conditional execution support. If you want to execute a specific chain of actions, you can do so using the doIf method. It will check if a value in the session equals the one you specified:
 
-    doIf("myKey", "myValue",
+    doIf("${myKey}", "myValue",
         chain.exec( http("...") ... ) // executed if the session value stored in "myKey" equals "myValue"
     )
 
-    doIf("myKey", "myValue",
+    doIf("${myKey}", "myValue",
         chain.exec( http("if true") ... ), // executed if the session value stored in "myKey" is equal to "myValue"
         chain.exec( http("if false") ... ) // executed if the session value stored in "myKey" is not equal to "myValue"
     )
 
-As you can see, the executed actions if the condition is false is optionnal
+As you can see, the executed actions if the condition is false are optional.
 
 If you want to test other conditions than equality, you'll have to use a scala function to write it:
 
@@ -78,7 +80,7 @@ If you want to test other conditions than equality, you'll have to use a scala f
         chain.exec( http("if false") ... ) // executed if the session value stored in "myKey" does not start with "admin"
     )
 
-Scala functions may seem complex, but they are really useful. Their usage is covered in [Advanced usage of Gatling](https://github.com/excilys/gatling/wiki/Advanced-Usage).
+Scala functions may seem complex, but they are really useful. Their usage is covered in [Advanced usage of Gatling](Advanced-Usage).
 
 ## loop
 
@@ -94,16 +96,16 @@ Usage of loops is almost the same for each type. It starts with the method _loop
 
 This keyword indicated that the chain in the loop will eventually be executed several times. To specify the type of loop, you can add:
 
-    .times(20)                    // this will execute the chain 20 times
+    .times(20)                       // this will execute the chain 20 times
     OR
-    .during(20)                   // will execute the chain until 20 seconds passed at least
-    .during(20, TimeUnit.SECONDS) // you can specify the time unit if you want
+    .during(20)                      // will execute the chain until 20 seconds passed at least
+    .during(20, SECONDS)             // you can specify the time unit if you want
     OR
-    .asLongAs("myKey", "myValue") // will execute the chain while the session value in "myKey" equals "myValue"
+    .asLongAs("${myKey}", "myValue") // will execute the chain while the session value in "myKey" equals "myValue"
  
-Regarding the during method, keep in mind that the duration time is checked each time the chain has been executed. Therefore, is could last **more** than the time you specify.
+Regarding the during method, keep in mind that the duration time is checked each time the chain has been executed. Therefore, it could last **more** than the time you specified.
 
-Finally, the asLongAs method takes a condition and execute the chain as long as the condition is true. Thus, the chain can also not be executed at all if the condition is false when the scenario reaches that point.
+Finally, the asLongAs method takes a condition and executes the chain _as long as_ the condition is true. Thus, the chain can also not be executed at all if the condition is false when the scenario reaches the loop.
 
 ### loop counter
 
