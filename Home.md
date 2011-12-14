@@ -10,35 +10,35 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 ### General information
 
-[Introduction](Introduction) - Presentation of Gatling
+[Introduction](wiki/Introduction) - Presentation of Gatling
 
-[Sponsors](Sponsors) - Gatling's Sponsors
+[Sponsors](wiki/Sponsors) - Gatling's Sponsors
 
-[Concepts](Concepts) - Introducing the (simple) concepts of Gatling
+[Concepts](wiki/Concepts) - Introducing the (simple) concepts of Gatling
 
-[Contributing](Contributing) - How to contribute to Gatling
+[Contributing](wiki/Contributing) - How to contribute to Gatling
 
-[Licence](License) - Licence and Copyright
+[Licence](wiki/License) - Licence and Copyright
 
 ### Using Gatling
 
-[Getting Started](Getting-Started) - Quick start guide
+[Getting Started](wiki/Getting-Started) - Quick start guide
 
-[Basics](Basic-Usage) - Everything you need to know to make your first scenario.
+[Basics](wiki/Basic-Usage) - Everything you need to know to make your first scenario.
 
-[Advanced Usage](Advanced-Usage) - Learn advanced features of Gatling and harness the power of Gatling!
+[Advanced Usage](wiki/Advanced-Usage) - Learn advanced features of Gatling and harness the power of Gatling!
 
-[Recorder](Gatling-Recorder) - How the Gatling-Recorder can help you to write scenarios
+[Recorder](wiki/Gatling-Recorder) - How the Gatling-Recorder can help you to write scenarios
 
 ### API reference
 
-[DSL Reference](DSL-reference)
+[DSL Reference](wiki/DSL-reference)
 
-* [Scenario Components](Scenario-Components) - Common scenario methods
-* [Checks](Checks-Reference) - All the checks available in Gatling
-* [Gatling HTTP](Gatling-HTTP) - HTTP protocol specific methods
+* [Scenario Components](wiki/Scenario-Components) - Common scenario methods
+* [Checks](wiki/Checks-Reference) - All the checks available in Gatling
+* [Gatling HTTP](wiki/Gatling-HTTP) - HTTP protocol specific methods
 
 
 ## Developing Gatling
 
-[Development Environment](Development-Environment) - All you need to develop Gatling
+[Development Environment](wiki/Development-Environment) - All you need to develop Gatling
