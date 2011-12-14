@@ -26,7 +26,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Basics](wiki/Basic-Usage) - Everything you need to know to make your first scenario.
 
-[Advanced Usage](wiki/Advanced-Usage) - Learn advanced features of Gatling and harness the power of Gatling!
+[Advanced usage](wiki/Advanced-Usage) - Learn advanced features of Gatling and harness the power of Gatling!
 
 [Recorder](wiki/Gatling-Recorder) - How the Gatling-Recorder can help you to write scenarios
 
@@ -34,11 +34,11 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [DSL Reference](wiki/DSL-reference)
 
-* [Scenario Components](wiki/Scenario-Components) - Common scenario methods
+* [Scenario components](wiki/Scenario-Components) - Common scenario methods
 * [Checks](wiki/Checks-Reference) - All the checks available in Gatling
 * [Gatling HTTP](wiki/Gatling-HTTP) - HTTP protocol specific methods
 
 
 ## Developing Gatling
 
-[Development Environment](wiki/Development-Environment) - All you need to develop Gatling
+[Development environment](wiki/Development-Environment) - All you need to develop Gatling
