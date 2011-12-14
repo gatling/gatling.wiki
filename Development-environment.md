@@ -13,7 +13,7 @@ As we chose to push Gatling on Github, it is likely that other people will want 
 
 ## Importing Project into Eclipse
 
-Once every software is installed, you can import gatling project in Eclipse. Doing so is really easy:
+Once every software is installed, you can import Gatling project into Eclipse. Doing so is really easy:
 
 1. Open Eclipse
 2. Click on File > Import... > Maven > Existing Maven Project
@@ -25,7 +25,7 @@ Once every software is installed, you can import gatling project in Eclipse. Doi
 
 Gatling is made to run as a standalone program, thus most users will want to download a tarball containing all the binaries required to execute Gatling.
 
-As a developer, you'd like to run Gatling from Eclipse, sparing the long process of tarball creation. Thes are the steps required:
+As a developer, you'd like to run Gatling from Eclipse, sparing the long process of tarball creation. These are the steps required:
 
 `GATLING_HOME` is, from a developer point of view, the folder in which you'll find the folders: assets, bin, results, etc.
 
@@ -34,14 +34,13 @@ It could be defined as follows: `GATLING_HOME=${where-you-cloned-gatling}/gatlin
 1. Create a new **running configuration** in the _Scala Application_ category
 2. Choose a name, _Gatling_ is a good one
 3. Select the _gatling-app_ project and the class _com.excilys.ebi.gatling.app.Gatling_ as the main class
-4. Add these arguments in the VM options (replace GATLING_HOME by its value) :
+4. Add these arguments in the VM options:
 
-    -Dlogback.configurationFile=`GATLING_HOME`/conf/logback.xml
     -XX:+UseThreadPriorities -XX:ThreadPriorityPolicy=42 -Xms512M -Xmx512M -Xmn100M -Xss512k 
     -XX:+HeapDumpOnOutOfMemoryError -XX:+AggressiveOpts -XX:+OptimizeStringConcat -XX:+UseFastAccessorMethods 
     -XX:+UseParNewGC  -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:SurvivorRatio=8 
     -XX:MaxTenuringThreshold=1 -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly
-5. Set GATLING_HOME in the environment tab
+5. Set `GATLING_HOME` in the environment tab
 6. Ready to launch !
 
 ## Going further
@@ -49,5 +48,5 @@ It could be defined as follows: `GATLING_HOME=${where-you-cloned-gatling}/gatlin
 Another set of tools can be appreciated if you want to test things and, for example, package Gatling as an archive.
 
 * **[Scala](http://www.scala-lang.org/downloads)**. Installing Scala on your computer will allow you to use the REPL. This is the Scala interpreter, you can use it to [test pieces](http://www.scala-lang.org/node/166) of code and so on.
-* **[Maven](http://maven.apache.org/)**. Having the maven integration plugin in Eclipse is enough to import the project and manage dependencies; but if you want to package Gatling or test that the _maven clean install_ process actually works, you'll need it installed on your computer as well.
+* **[Maven](http://maven.apache.org/)**. Having the maven integration plugin in Eclipse is enough to import the project and manage dependencies; but if you want to package Gatling or test that the _mvn clean install_ process actually works, you'll need it installed on your computer as well.
 * **Git tools**. To help you working with Git, you can use different software. [EGit](http://eclipse.org/egit/) is an integration of Git in Eclipse, it is included in Eclipse Indigo's Update Site.
