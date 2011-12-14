@@ -8,8 +8,6 @@ Currently, it is developed in Java and uses different libraries:
 * Netty for non blocking I/O
 * Velocity for the template engine
 
-
-
 ## How to run it ?
 As Gatling Recorder is an independent module, it's packaged as a JAR that can be executed as a standalone application.
 
@@ -21,14 +19,14 @@ When done, the configuration interface will appear, allowing you to set the diff
 
 ## Configuration
 
-![Configuration frame](https://github.com/excilys/gatling/wiki/img/recorder-configuration_frame.png)
+![Configuration frame](img/recorder-configuration_frame.png)
 
 ### Local ports
-Two different ports on which the recorder will listen can be defined. The first one for HTTP and the other for HTTPS.
+The recorder can log HTTP and HTTPS requests, therefore, it can listen on two ports, one for each protocol.
 
-Configure your browser to make it use the recorder as a proxy.
+**_Configuring your browser_**
 
-To do so, use the "Settings" menu of the browser.
+To use the recorder, you have to configure your browser so that it uses the recorder as a proxy. To do so, use the "Settings" menu of the browser.
 
 ![Browser settings](https://github.com/excilys/gatling/wiki/img/recorder-browser_settings.png)
 
@@ -36,119 +34,105 @@ To do so, use the "Settings" menu of the browser.
 
 In the "Advanced settings" tab, click on "Network" (or "Connection") and change the settings to the recorder ports for HTTP and HTTPS.
 
-![Browser advanced settings](https://github.com/excilys/gatling/wiki/img/recorder-browser_advanced_settings.png)
+![Browser advanced settings](img/recorder-browser_advanced_settings.png)
 
 > Note: HTTPS port isn't mandatory if you don't plan to use an HTTPS connection.
 
 ### Outgoing proxy
-The outgoing proxy is optional but should be used by users who don't have direct access to the Internet.
+If you must access your web application through a proxy, you can set it up in this section. As the configuration of local ports, two different ports can be defined for the outgoing proxy (HTTP & HTTPS).
 
-As the configuration of local ports, two different ports can be defined for the outgoing proxy.
-
-> Note: If HTTP and HTTPS are on the same port for the outgoing proxy, you need to specify explicitly both.
+> Note: If HTTP and HTTPS are on the same port for the outgoing proxy, you need to explicitly specify both.
 
 ### Filters
-Filters allow to apply different patterns on the URI of requests in order to save or not requests for the final scenario.
+One may want not to log certain requests, or only some of them. For this purpose, the recorder provides filters that can will be applied on the requests' URI passing through it.
 
-The "Apply method" represent the general behavior of the recorder with these filters. There are 3 kinds of "Apply method" :
+To select whether the requests should be discarded or logged if their URI matches a filter, you can choose which strategy should be used:
 
-* **_All:_** Doesn't apply any pattern on the URI, even if there are declared patterns
-* **_Except:_** Allows all requests to be recorded **EXCEPT** those which patterns apply on the URI
-* **_Only:_** Allows **ONLY** requests, which URI matches one of the patterns, to be recorded
+* **_NONE:_** Doesn't apply any filter one the requests, even if there are some declared;
+* **_EXCEPT:_** Allows all requests to be logged **except** those which filters apply on the URI;
+* **_ONLY:_** Allows **only** requests, which URI matches one of the filters, to be logged.
 
-Press the "+" button to add filters. Once a filter is in the table, you can choose the type of the pattern.
+Press the `+` button to add filters. Once a filter is in the table, you can choose the type of the pattern:
 
-* **_Java:_** The classic regular expression implemented with Java
-* **_Ant:_** A more user-friendly pattern
+* **_Java:_** The classic regular expression implemented with Java;
+* **_Ant:_** A more user-friendly pattern.
 
 > **Example:** To exclude all css files with Ant pattern, specify: `/**/*.css`. The easiest way is to specify: `*.css`, but this pattern will exclude all css files located **only** at the root of the path.
 
-The "-" button is used to delete one or more entries in the table. The right click is also defined to remove directly one or many entries at the same time.
+The `-` button is used to delete one or more entries in the table. The right click is also defined to remove directly one or many entries at the same time.
 
-![Filters delete](https://github.com/excilys/gatling/wiki/img/recorder-filters_delete.png)
+![Filters delete](img/recorder-filters_delete.png)
 
-The 'Clear' button reset the filters.
+The 'Clear' button removes all filters.
 
-### Results
-Scenario(s) that will be generated from the recorder need to be saved. A path to an existing folder must be specified. A full path can be written in the textfield provided or select an existing directory with the help of the 'Browse' button.
+### Output
+Once you have recorded all the requests you wanted, the recorder will save them as a Gatling scenario. Therefore, you need to specify in which folder the generated scenario(s) will be saved. You can either write the path of the folder yourself, or use the `browse` button to get the required folder.
 
-> Note: If a full path is written, the directories must exist, the recorder won't create them for you.
+>Note: If you specify a non-existing folder, Gatling Recorder will create it for you. Therefore, the specified path must be writable. Don't make mistakes ;-).
 
-Currently, the recorder can generate scenarios in two kinds of format.
+Gatling Recorder can generate all the formats supported by Gatling's engine:
 
 * _Text_
 * _Scala_
 
 ### Preferences
-Before starting the recorder, there is a "Save preferences" checkbox. If selected, all the configuration will be saved in a 'gatling-recorder.ini' file located in your home directory.
+Next to the `Start` button, you'll find a "Save preferences" checkbox. If selected, all the configuration settings will be saved in the `gatling-recorder.ini` file located in your home directory.
 
-The next time the recorder will run, all the configuration will be imported automatically.
+The next time the recorder will run, all the configuration will be imported automatically from this file.
 
-> Note: To simply remove saved preferences, delete the "recorder.ini" file. But if it's just for a specific record, use the 'Clear' button and unselect the "Save preferences" checkbox.
+> Note: To remove saved preferences, delete the `gatling-recorder.ini` file. But if it's just for a one-time run, use the `Clear` button and unselect the "Save preferences" checkbox.
 
 ### Start
-Once everything configured, press the "Start" button to launch the recorder.
-
-> Note: The configuration loaded by the recorder will be displayed if you specify the 'INFO' or lower log level in the "logback.xml".
+Once everything has been configured, press the `Start` button to launch the recorder.
 
 ## Running...
 
-![Running frame](https://github.com/excilys/gatling/wiki/img/recorder-running_frame.png)
+![Running frame](img/recorder-running_frame.png)
 
-### Events
-Currently, there are three kinds of events:
+### Recorded Events
+As you navigate through your application, the recorder will log three kinds of events:
 
-* _Tag_
-* _Pause_
-* _Request_
+* **_Requests_**: The requests sent by your browser
+* **_Pauses_**: The time between each request
+* **_Tags_**: These are markers that you can set manually
 
-### Tag
-Set tags in a scenario to be more comprehensible on what has been done at a moment during the record.
+### Request Events
+Even though all requests sent by your browser are transfered by the recorder, only those passing through filters are shown in the list of events and will be saved in the scenarios.
 
-Tags are set like comments in the scenario :
+When you click on a request, information about this request and its response are respectively shown in the "Request" and "Response" text areas located below the list of events.
 
-`/* my tag */`
-
-To enter a tag, fill in the textfield provided and press the "Set" button. After that, the tag will be displayed in the list below which contains all executed events. In the list of executed events, tags are displayed like this:
-
-**Example:** `TAG | my tag`
-
-### Requests
-Only requests which go through the list of filters defined in the configuration are shown.
-
-> Note: All requests are executed.
-
-When you click on a request, informations about this request and her response are respectively shown in the "Request" and "Response" textareas located below the list of executed events.
-
-If the request contains a body, it will be displayed in the last textarea labeled "Request Body".
-The recorder automatically save request bodies in a folder located in the result path defined earlier.
+If the request contains a body, it will be displayed in the last text area labeled "Request Body".
+The recorder automatically saves request bodies in a folder located in the output folder defined earlier.
 
 In the list of executed events, requests are displayed like this: `Request Method | Request URI`
 
-**Example:** `GET | http://www.ebusinessinformation.fr/`
+>**Example:** `GET | http://www.ebusinessinformation.fr/`
 
-### Pauses
-Pauses are automatically calculated during the scenario. On each request, which go through the list of filters, we subtract the time of the last received response from the current time of the new executed request.
+### Pause Events
+Pauses are automatically calculated during the scenario between two requests logged by the recorder. Depending on the scale of the duration, two types of precision will be used:
 
-If the pause is less than 1 second, we create a random pause with : pause length +/- 100 milliseconds.
-
-If the pause is more than 1 second, we create a random pause : pause length +/- 1 second.
+* If the pause duration is less than 1 second, the precision will be of +/- 100ms;
+* If the pause duration is more than 1 second, the precision will be of +/- 1s.
 
 In the list of executed events, pauses are displayed like this: `PAUSE | BETWEEN XXunit AND XXunit`
 
-**Example:** `PAUSE | BETWEEN 4s AND 5s`
+>**Example:** `PAUSE | BETWEEN 4s AND 5s`
+
+### Tag Events
+To make your scenario more understandable, you can add tags, they will appear as comments in the scenario: `/* my tag */`
+
+To add a tag, fill in the text field provided and press the `Add` button. After that, the tag will be displayed in the list below.
+
+>**Example:** `TAG | my tag`
 
 ### Clear
-The "Clear" button cleans all the running state. His behavior is like if the recorder was just started.
+The `Clear` button removes all logged events. It allows you to restart the recording from scratch.
 
 ### Stop
-When the scenario is finished, simply press the "Stop" button to automatically save the scenario in the different formats defined in the configuration.
-
-The results will be saved in the directory defined during the configuration of the recorder.
+When you have finished recording your scenario, press the `Stop` button to save it in the different formats defined in the configuration.
 
 ## Command Line Options
-
-Command line options can be passed to the gatling-recorder:
+For those who prefer the command line, command line options can be passed to the gatling-recorder:
 
 * **_-lp_**: Local port (alias = "--local-port")
 * **_-lps_**: Local SSL port (alias = "--local-port-ssl")
@@ -162,4 +146,4 @@ Command line options can be passed to the gatling-recorder:
 * **_-run_**: Skip the configuration frame (need to set '**_-of_**', listens on 8000 & 8001)
 * **_-eclipse_**: Define the package for the projet which will use the gatling archetype (advanced usage)
 
-> Note: Command line options override the saved preferences.
+>Note: Command line options override saved preferences.
