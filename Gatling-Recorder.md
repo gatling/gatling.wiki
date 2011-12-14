@@ -1,49 +1,25 @@
 ## Introduction
-The gatling-recorder is a module which can help writing scenarios for Gatling.
-It could be annoying to write a full scenario from scratch, that's why gatling-recorder has been created.
+Gatling Recorder is a module which can help writing scenarios for Gatling. Indeed, it could be annoying to write a full scenario from scratch, that's why this module has been created.
 
-Currently, this module is developed in Java and uses different libraries.
+This tool acts as a proxy between your browser and the web application you'd like to write a scenario for. Therefore, all you need to do is to navigate through your application as any user would do to record a scenario.
+
+Currently, it is developed in Java and uses different libraries:
 
 * Netty for non blocking I/O
-
 * Velocity for the template engine
 
-## How to run it ?
-As the gatling-recorder is an independent module, it's packaged as an JAR that can be executed in standalone.
 
-Extract the archive of gatling-bundle and move into the recorder directory. Launch the gatling-recorder by simply executing this command line:
+
+## How to run it ?
+As Gatling Recorder is an independent module, it's packaged as a JAR that can be executed as a standalone application.
+
+Extract the archive of gatling-bundle and move into the recorder directory. Gatling Recorder can be launched with this command line:
 
 `java -jar gatling-recorder-1.0.0.jar`
 
-When done, the interface will appear which allows to set configuration for the recorder.
+When done, the configuration interface will appear, allowing you to set the different parameters of the recorder.
 
-Command line options can be passed to the gatling-recorder:
-
-* **_-lp_**: Local port (alias = "--local-port")
-
-* **_-lps_**: Local SSL port (alias = "--local-port-ssl")
-
-* **_-ph_**: Outgoing proxy host (alias = "--proxy-host")
-
-* **_-pp_**: Outgoing proxy port (alias = "--proxy-port")
-
-* **_-pps_**: Outgoing proxy SSL port (alias = "--proxy-port-ssl")
-
-* **_-of_**: Output folder for results (alias = "--output-folder")
-
-* **_-rbf_**: Folder for requests bodies (alias = "--request-bodies-folder")
-
-* **_-text_**: Save scenario as Text (default if nothing specified)
-
-* **_-scala_**: Save scenario as Scala
-
-* **_-run_**: Skip the configuration frame (need to set '**_-of_**', listens on 8000 & 8001)
-
-* **_-eclipse_**: Define the package for the projet which will use the gatling archetype (advanced usage)
-
-> Note: Command line options override the saved preferences.
-
-## Configuration View
+## Configuration
 
 ![Configuration frame](https://github.com/excilys/gatling/wiki/img/recorder-configuration_frame.png)
 
@@ -77,15 +53,12 @@ Filters allow to apply different patterns on the URI of requests in order to sav
 The "Apply method" represent the general behavior of the recorder with these filters. There are 3 kinds of "Apply method" :
 
 * **_All:_** Doesn't apply any pattern on the URI, even if there are declared patterns
-
 * **_Except:_** Allows all requests to be recorded **EXCEPT** those which patterns apply on the URI
-
 * **_Only:_** Allows **ONLY** requests, which URI matches one of the patterns, to be recorded
 
 Press the "+" button to add filters. Once a filter is in the table, you can choose the type of the pattern.
 
 * **_Java:_** The classic regular expression implemented with Java
-
 * **_Ant:_** A more user-friendly pattern
 
 > **Example:** To exclude all css files with Ant pattern, specify: `/**/*.css`. The easiest way is to specify: `*.css`, but this pattern will exclude all css files located **only** at the root of the path.
@@ -104,7 +77,6 @@ Scenario(s) that will be generated from the recorder need to be saved. A path to
 Currently, the recorder can generate scenarios in two kinds of format.
 
 * _Text_
-
 * _Scala_
 
 ### Preferences
@@ -119,7 +91,7 @@ Once everything configured, press the "Start" button to launch the recorder.
 
 > Note: The configuration loaded by the recorder will be displayed if you specify the 'INFO' or lower log level in the "logback.xml".
 
-## Running View
+## Running...
 
 ![Running frame](https://github.com/excilys/gatling/wiki/img/recorder-running_frame.png)
 
@@ -127,9 +99,7 @@ Once everything configured, press the "Start" button to launch the recorder.
 Currently, there are three kinds of events:
 
 * _Tag_
-
 * _Pause_
-
 * _Request_
 
 ### Tag
@@ -175,3 +145,21 @@ The "Clear" button cleans all the running state. His behavior is like if the rec
 When the scenario is finished, simply press the "Stop" button to automatically save the scenario in the different formats defined in the configuration.
 
 The results will be saved in the directory defined during the configuration of the recorder.
+
+## Command Line Options
+
+Command line options can be passed to the gatling-recorder:
+
+* **_-lp_**: Local port (alias = "--local-port")
+* **_-lps_**: Local SSL port (alias = "--local-port-ssl")
+* **_-ph_**: Outgoing proxy host (alias = "--proxy-host")
+* **_-pp_**: Outgoing proxy port (alias = "--proxy-port")
+* **_-pps_**: Outgoing proxy SSL port (alias = "--proxy-port-ssl")
+* **_-of_**: Output folder for results (alias = "--output-folder")
+* **_-rbf_**: Folder for requests bodies (alias = "--request-bodies-folder")
+* **_-text_**: Save scenario as Text (default if nothing specified)
+* **_-scala_**: Save scenario as Scala
+* **_-run_**: Skip the configuration frame (need to set '**_-of_**', listens on 8000 & 8001)
+* **_-eclipse_**: Define the package for the projet which will use the gatling archetype (advanced usage)
+
+> Note: Command line options override the saved preferences.
