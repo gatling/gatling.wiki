@@ -3,9 +3,9 @@
 ## Scenarios 
 
 ### What is a scenario?
-To represent users' behaviors, testers will have to define scenarios which will be written as scripts given to Gatling. These scenarios can be the result of measurements on the running application with analytic tools, or expected behavior from the future users of a new application. In any case, the creation of these scenarios is the key to meaningful results of the stress test.
+To represent users' behaviors, testers will have to define scenarios which will be written as scripts given to Gatling. These scenarios can be the result of measurements on the running application with analytics tools, or expected behavior from the future users of a new application. In any case, the creation of these scenarios is the key to meaningful results of the stress test.
 
-A scenario represents a typical user's behavior, for example, in an e-commerce application, a standard scenario could be: 
+A scenario represents a typical user's behavior, for example, in an e-business application. A standard scenario could be: 
 
 1. Access home page
 2. Select a category of product
@@ -36,9 +36,9 @@ As we can easily guess, this scenario:
 * Contains 2 HTTP Requests
 * Contains 2 pauses
 
-Pauses are here to simulate the reading or thinking time of the user. Indeed, when a user clicks on a link, the page has to be loaded and the user will read and decide what to do next.
+Pauses are here to simulate the reading or thinking time of the user. As a matter of fact, when a user clicks on a link, the page has to be loaded and the user will read and decide what to do next.
 
-The HTTP requests are the ones actually sent to the tested application when a user clicks on a button or a link. Each HTTP Request is easily read:
+The HTTP requests are the ones which are actually sent to the tested application when a user clicks on a button or a link. Each HTTP Request is easily read:
 
 1. **Access Github** is a **GET** request pointing at **http://github.com**
 2. **Search for 'gatling'** is a **GET** request pointing at **http://github.com/search?q=gatling**
@@ -48,7 +48,7 @@ For a complete description of scenarios, see [DSL Reference](https://github.com/
 ## Simulation
 
 ### Definition
-A simulation is a load test. It is composed of different scenarios, each representing a typical user behavior. Here is an example of simulation definition:
+A simulation is a load test. It is made of different scenarios, each representing a typical user behavior. Here is an example of simulation definition:
 
     val stdUser = scenario("Standard User")...
     val admUser = scenario("Admin User")...
@@ -61,20 +61,20 @@ A simulation is a load test. It is composed of different scenarios, each represe
 
 Each scenario is defined first, here, we have three scenarios representing _standard users_, _advanced users_ and _administrators_. For each population of users, the **Number of users** is defined along with a **Ramp** and a **Delay**.
 
-* The **number of users** is self explanatory: it consists in the number of users that will be simulated using this scenario.
+* The **number of users** is self explanatory: it represents the number of users that will be simulated using this scenario.
 * The **ramp** is used to simulate the progressive arriving of user on the application. _ramp(60)_ indicates that all users must be started within 60 seconds. Gatling will start each user at regular intervals; for example, if we have 60 users and a ramp of 60 seconds, a user will be started each second.
 * The **delay** is used to define when the scenario will start regarding the beginning of the simulation. As shown below, in the previous simulation, the admUser scenario will start after the others with a delay of 60 seconds.
 
 ![Delay explained](img/delay_explained.png)
 
 ### Session
-For each simulated user, there is a session; this session is accessible to one and only one user at runtime, it allows Gatling to store information while processing the scenarios, but is also allows testers to store data dynamically and use it in their requests.
+For each simulated user, there is a session. This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to store data dynamically and use it in their requests.
 
 ## Feeders
 
-When the tested application offers the possibility to have an account, tests should take this in consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data, however, it allows you to take existing data and feed scenarios with these.
+When the tested application offers the possibility to have an account, tests should take this into consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them.
 
-The currently supported way to do that is to use **feeders**. A feeder is a CSV file in which the first line contains the name of each column and every other lines the users' data. Once you have generated this file, you can include it in a simulation like this:
+The current supported way to do that is to use **feeders**. A feeder is a CSV file in which the first line contains the name of each column and every other lines the users' data. Once you have generated this file, you can include it in a simulation like this:
 
     user_info.csv
     -----------------
@@ -90,21 +90,21 @@ The currently supported way to do that is to use **feeders**. A feeder is a CSV 
 
 ## Checks
 
-Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyse this response with Checks.
+Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyze this response with checks.
 
 A check is a response processor that captures some part of it and verifies that it is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can verify that the status of the response is actually a 30X code.
 
-These checks allow you to be sure that the results obtained during the simulation are not biaised by server malfunction. For example, Gatling could retrieve responses with good response times, but these responses may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
+These checks allow you to be sure that the results obtained during the simulation are not related to server malfunctions. For example, Gatling could retrieve responses with good response times, but these responses may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
 
 For now, Gatling provides checks on:
 
-* HTTP Headers
-* HTTP Status
-* Regular Expressions
-* XPath Expressions
+* HTTP headers
+* HTTP status
+* Regular expressions
+* XPath expressions
 
->Use checks with parsimony as they can cause performance degradation.
+>Use checks parsimoniously as they can cause lower performance.
 
 ## Reports
 
-We are working very hard to provide our users with good charts and statistic analysis of the simulation. This section will be filled when we will be satisfied with our work.
+We are working very hard to provide our users with good charts and statistical analysis of the simulation. This section will be filled when we will be satisfied with our work.
