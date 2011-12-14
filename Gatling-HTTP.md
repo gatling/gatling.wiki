@@ -6,20 +6,148 @@ HTTP requests are declared in `exec()` method, eg:
 
 ## Declaring an HTTP request
 
-### http(name: String)
-### methods (get, delete, post, put)
-### query params
-### headers
-### Authentication
+### Method and URI
+
+If you know HTTP protocol, you certainly know that for a request to be sent, there are mandatory parameters to be set. The first ones are the Method and the URI of the request.
+
+Gatling currently supports 4 of the 8 methods of the HTTP protocol:
+
+* GET - Used to **get** information stored at the URI
+* POST - Used to **post** information to an HTTP server
+* PUT - Used to **update** existing information at the URI
+* DELETE - Used to **delete** existing information at the URI
+
+>Note: These methods are the ones used in REST webservices and RESTful applications; thus, they can be tested with Gatling.
+
+This is how an HTTP request is declared:
+
+    // general structure of an HTTP request
+    http("Name of the request").method(URI)
+    
+    // concrete examples
+    http("Retrieve home page").get("https://github.com/excilys/gatling")
+    http("Login").post("https://github.com/session")
+
+### Query Parameters
+To send information to a web server, frameworks and developers use query parameters, you can find them after the `?` of an URI:
+
+    https://github.com/excilys/gatling/issues?milestone=1&state=open
+
+Here the query parameters are:
+
+* _milestone=1_ : the key is `milestone` and its value is `1`
+* _state=open_ : the key is `state` and its value is `open`
+
+To define the query parameters of an HTTP request, you can use the method named `queryParam(key: String, value: String)`; eg:
+
+    // GET https://github.com/excilys/gatling/issues?milestone=1&state=open
+    http("Getting issues")
+      .get("https://github.com/excilys/gatling/issues")
+      .queryParam("milestone", "1")
+      .queryParam("state", "open")
+
+You can use ELs (defined in [this page](Advanced-Usage)) to get values from the session:
+
+    // GET https://github.com/excilys/gatling?myKey={valueFromSession}
+    http("Value from session example").get("https://github.com/excilys/gatling")
+      // Global use case
+      .queryParam("myKey", "${sessionKey}")
+      // If the query parameter key and the session are the same
+      .queryParam("myKey") // Equivalent to queryParam("myKey", "${myKey}")
+
+If you'd like to specify a query parameter without value, you must use `queryParam("key", "")`:
+
+    // GET https://github.com/excilys/gatling?myKey
+    http("Empty value example").get("https://github.com/excilys/gatling").queryParam("myKey", "")
+
+### HTTP Headers
+HTTP protocol uses headers to exchange information between client and server that is not part of the message (stored in the body of the request, if there is one). Gatling HTTP allows you to specify any header you want to with the `header` and `headers` methods. Here are some examples:
+
+    // Defining a map of headers before the scenario allows you to reuse these in several requests
+    val sentHeaders = Map("Content-Type" -> "application/javascript", "Accept" -> "text/html")
+    
+    scenario(...)
+    ...
+    http(...).post(...)
+      // Adds several headers at once
+      .headers(sentHeaders)
+      // Adds another header to the request
+      .header("Keep-Alive", "150")
+      // Overrides the Content-Type header
+      .header("Content-Type", "application/json")
+
+>**Note**: headers keys are defined as constants usable in the scenario, for example: CONTENT_TYPE. You can find a list [here](https://excilys.github.com/gatling/api/gatling-http/#com.excilys.ebi.gatling.http.Predef).
+
+>**Note**: There are two handful methods to help you deal with JSON requests and XML requests: `asJSON` and `asXML`. 
+
+>They are equivalent to `header(CONTENT_TYPE, APPLICATION_JSON).header(ACCEPT, APPLICATION_JSON)` and `header(CONTENT_TYPE, APPLICATION_XML).header(ACCEPT, APPLICATION_XML)`.
+
+### BASIC Authentication
+HTTP provides two authentication methods to secure URIs: BASIC and DIGEST; Gatling supports BASIC authentication.
+
+To add authentication headers to a request, you must use the method `basicAuth(username: String, password: String)` as follows:
+
+    http("My secured request").get("http://my.secured.uri").basicAuth("myUser", "myPassword")
+
 ### Follow Redirect
+Some requests lead to a redirect response from the server. Gatling does **not** support automatic redirection. You'll have to decompose the redirect into two requests or more, depending on the tested application.
+
+This is due to the cookie handling of Async HTTP Client when it follows redirects. They are not transfered to Gatling, which can cause problems with redirect after POST pattern, especially with login forms.
+
+>Note that is you are sure that there will be no cookie issue, you can override this behavior using the `followsRedirect(trueFalse: Boolean)` method.
 
 ## Method specific methods
+_Sorry for this bizarre title ;-)_
 
-### Requests with body (PUT, DELETE, POST)
+### Adding a body to a request
+When the request's method is POST, PUT or DELETE, it can contain a body. If you want to define the body of a request in Gatling, here are the methods you can use:
 
-fileBody...
+* `body(body: String)`
+* `fileBody(fileName: String)`
+* `fileBody(templateFileName: String, valuesToReplace: Map[String, String])`
 
-### Requests with param (POST)
+The first one lets you define a body in place with a String:
 
-param
-multipart
+    http("String body").post("my.post.uri")
+      .body("""{ "myContent": "myValue" }""").asJSON
+
+>Note: In scala, you can use escaped strings with this notation: """my "non-escaped" string""". This simplifies the writing and reading of strings containing special characters.
+
+The second one lets you include a file as the body of the request. This file must be located in the `user-files/request-bodies` folder of your Gatling directory.
+
+    /* user-files/request-bodies/myFile.json */
+    { "myContent": "myValue" }
+ 
+    /* Scenario */
+    http("File body").post("my.post.uri")
+      .fileBody("myFile.json").asJSON
+
+The third one lets you include the output of a template as the body of the request. The template file must be located in `user-files/request-bodies` and be an SSP file, eg: `myTemplate.ssp`. You can find more information about SSP on the [Scalate website](http://scalate.fusesource.org/documentation/ssp-reference.html).
+
+    /* user-files/request-bodies/myTemplate.ssp */
+    { "myContent": "<%= value %>" }
+    
+    /* Scenario */
+    http("Template Body").post("my.post.uri")
+      .fileBody("myTemplate", Map("value" -> "myValue")).asJSON
+
+>Note: Instead of `"myValue"`, you can use ELs to insert session values in your template: `Map("value" -> "${mySessionKey}")`
+
+### POST Parameters
+POST requests can have parameters defined in their body. This is typically used for form submission, where all the values are stored as POST parameters in the body of the request.
+
+To add such parameters to a POST request, you must use the method `param(key: String, value: String)` which is actually the same as `queryParam` in **terms of usage** (it has the same signatures).
+
+     http("My Form Data").post("my.form-action.uri")
+      .param("myKey", "myValue")
+
+### Multipart encoded requests
+This applies only for POST requests. When you find forms asking for text values and a file to upload (usually an email attachment), your browser will send a multipart encoded request.
+
+To define such a request, you have to add the parameters as stated above, and the file to be uploaded at the same time with the method `fileUpload(fileName: String, mimeType: String, charset: String)`. The uploaded file must be located in `user-files/request-bodies`. The Content-Type header will be set to "multipart/form-data" and the file added in addition to the parameters.
+
+    http("My Multipart Request").post("my.form-action.uri")
+      .param("myKey", "myValue")
+      .fileUpload("myAttachment.txt")
+
+>Note: The MIME Type and character set of the uploaded file are set to "application/octet-stream" and "UTF-8" by default, don't forget to override them when needed.
