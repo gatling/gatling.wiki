@@ -11,7 +11,7 @@ As we chose to push Gatling on Github, it is likely that other people will want 
  * Eclipse 3.6: http://m2eclipse.sonatype.org/sites/m2e
 * Maven Integration for Scala Plugin. Update Site: http://alchim31.free.fr/m2e-scala/update-site/
 
-## Importing Project in Eclipse
+## Importing Project into Eclipse
 
 Once every software is installed, you can import gatling project in Eclipse. Doing so is really easy:
 
