@@ -75,7 +75,7 @@ This check is applied on the HTTP response body, it will retrieve a value based 
 
 >Note: In scala, you can use escaped strings with this notation: `"""my "non-escaped" string"""`. This simplifies the writing and reading of regular expressions.
 
-## XPath
+## XPath Expressions
 _Multi Valued_ | _Modules: HTTP_
 
 This check is applied on the HTTP response body, it will retrieve a value based on the XPath expression specified by the user. Usage:
