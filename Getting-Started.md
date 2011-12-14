@@ -20,7 +20,7 @@ Installation of Gatling is done in two steps.
  * **Linux users**: Open `~/.bashrc` and add the following line at the end of the file: `export GATLING_HOME=/path/to/your/gatling/folder` with the right path to Gatling.
  * **Windows users**: Open the control panel, then go into `System > Advanced Settings > Environment Variables`. Create a new Environment variable named GATLING_HOME and set to the folder in which Gatling is. 
  
-Restart your terminal, that's it! Now you can run Gatling.
+Type `souce ~/.bashrc` and that's it! Now you can run Gatling.
 
 ## Running Gatling
 
@@ -44,7 +44,7 @@ Once executed, you should see a menu with the sample simulations (to update when
     - sample-script-simulation
         [1] default
 
-To run a simulation, simply type the number of the simulation you want to run and... voila!
+To run a simulation, simply type the number of the simulation you want to run and... voilà!
 
 ## Going further
 
