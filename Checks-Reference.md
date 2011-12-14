@@ -1,5 +1,3 @@
-## Checks 
-
 This page references all the checks available in Gatling. The modules in which an item is present are indicated below the item's name.
 
 Checks are used on a request thanks to the method `check`. For example, on an HTTP request :
@@ -9,7 +7,7 @@ Checks are used on a request thanks to the method `check`. For example, on an HT
 >Note: Almost every check can accept a function as argument of the form `(s: Session) => String`. This can be useful if you want to use values from the session.
 
 
-### Single valued vs Multi valued
+## Single valued vs Multi valued
 
 The Checks API of Gatling allows them to be single valued or multivalued. This means that you can either retrieve one or more results in the response and store them in the session.
 
@@ -31,10 +29,17 @@ All checks presented in this page are at least single valued; some are also mult
 * `find(occurrence)` - when you specify an occurrence, this one will be checked. If it does not exist, check will fail.
 * `findAll` - this method changes the check into a multivalued one. It is not available on every check.
 
+## Saving values
+Apart from their verification purpose, you can use checks to store values in the session. This is achieved using the `saveAs` method. This allows you to use these values later in your scenario, as explained [here](Advanced-Usage).
 
-### Using checks
+Examples:
+    
+    regex( a regex ).findAll.saveAs("allValues")
+    xpath( a xpath expression ).eq("aValue").saveAs("theValue")
 
-To help you understanding the checks, here is a list of examples: 
+## Using checks
+
+To help you understand the checks, here is a list of examples: 
 
     check( regex("""https://(.*)""").findAll.size(5) ) // Verifies that there are exactly 5 HTTPS links in the response
     check( regex("""https://(.*)/.*""").findAll.eq(List("www.google.com", "www.mysecuredsite.com")) // Verifies that there are two secured links pointing at the specified websites.
@@ -43,30 +48,39 @@ To help you understanding the checks, here is a list of examples:
     check( regex( a regex ).find(2).exists) ) // Verifies that there are at least two occurrences of the regex
     check( regex( a regex ).notExists // Verifies that the regex is not matched in the response
 
-### Header checks
-_Modules: HTTP_
-_Single Valued_
+## Header checks
+_Single Valued_ | _Modules: HTTP_
 
-This check is applied on the HTTP Headers of the received response.
+This check is applied on the HTTP Headers of the received response. Usage:
 
-    header(HeaderName: String)
+    header(headerName: String)
     
-The header names are available as constants in the DSL. They all are written in upper case and words are separated with underscores, eg: CONTENT_TYPE
+>Note: The header names are available as constants in the DSL. They all are written in upper case and words are separated with underscores, eg: CONTENT_TYPE
 
-### Regular Expressions (WIP)
-_Modules: HTTP_
-_Multi Valued_
+## Http Status
+_Single Valued_ | _Modules: HTTP_
 
-This check is applied on the HTTP response body.
+This check is used to verify the status of the HTTP response received. Usage:
+
+    status
+    
+>Note: A status check is automatically added to a request when you don't specify one. It checks that the HTTP response has a 2XX status code.
+
+## Regular Expressions (WIP)
+_Multi Valued_ | _Modules: HTTP_
+
+This check is applied on the HTTP response body, it will retrieve a value based on the regular expression specified by the user. Usage:
 
     regex(regularExpression: String)
 
+>Note: In scala, you can use escaped strings with this notation: `"""my "non-escaped" string"""`. This simplifies the writing and reading of regular expressions.
 
-### Http Status
-_Modules: HTTP_
+## XPath
+_Multi Valued_ | _Modules: HTTP_
 
->Note: A status check is automatically added to a request when you don't specify one. It checks that the HTTP response has a 2XX status code.
+This check is applied on the HTTP response body, it will retrieve a value based on the XPath expression specified by the user. Usage:
 
-### XPath
-_Modules: HTTP_
+    xpath(xpathExpression: String)
+
+>Note: You can also use vtdXpath(xpathExpression: String), this check uses VTD as the XPath engine, it is available as a [separate module](https://github.com/excilys/gatling-vtd).
 
