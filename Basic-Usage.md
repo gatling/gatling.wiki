@@ -130,21 +130,57 @@ The last part of the file contains the simulation definition, this is where you 
 
 Here Gatling will simulate **one user** behaving as we did. The protocolConfig is also added to the simulation to set the base URL.
 
+## More users = more load!
+So, this is great, we can load test our server with... one user! We are going to increase the number of users to show you another great feature of Gatling: the feeders.
 
+### Increasing the number of users
+To increase the number of simulated users, all you have to do is to change the configuration of the simulation as follows:
 
+    val scnConf = scn.configure users 10 protocolConfig httpConf
 
+>Note: Here we set only 10 users, because we don't want to flood our test web application.
 
+### Ramping for the win!
+If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually. Gatling provides the `ramp` option to describe this phenomenon. The value of the ramp indicates in how much time the users must be started:
 
+    scn.configure users 10 ramp 10 // One user every second
+    scn.configure users 10 ramp 20 // One user every two seconds
+    scn.configure users 1000 ramp 100 // One user every 100ms
 
-## config simulation ( augmenter le nombre d'users ) 
+In our scenario, we will set a ramp of 10 seconds.
 
-## add Feeder
+### Dynamic values with Feeders
+We have set our simulation to run 10 users, but they all use the same credentials. Wouldn't it be nice if every user could use its own credentials? Gatling provides a way to achieve this with Feeders. Feeders are CSV files containing all the values you want to use in your scenarios, for more information about how to use them, see [Concepts](Concepts).
+
+Here are the feeder we use and the modifications we made to our scenario:
+
+    /* credentials.csv */
+    username,password
+    user1,password1
+    user2,password2
+    ...
+    user10,password10
+
+    /* Scenario */
+    .feeder(csv("credentials.csv"))
+    .exec(
+      http("request_3")
+        .post("/login")
+        .param("username", "${username}")
+        .param("password", "${password}")
+        .headers(headers_3)
+        .check(status.eq(302))
+    )
+
+>Note: the ${...} expression are part of Gatling EL described in [Advanded Usage](Advanced-Usage).
+
+>Note: We could have use `param("username")` as it is a shortcut for `.param("username", "${username}")` as explained in [Gatling HTTP Reference](Gatling-HTTP).
 
 ## add Loop (basic one (times, during))
 
-## put scenario into Gatling
+## put file into Gatling
 
-## Run scenario
+## Run simulation
 
 ## present reports
 
