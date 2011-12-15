@@ -45,17 +45,71 @@ After configuring the recorder, all you have to do is to start it and configure 
 >Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Recorder).
 
 ### Recording the scenario
-All we have to do now is to play our scenario on our application. Gatling Recorder will log every useful request. 
+All we have to do now is to play our scenario on our application. Gatling Recorder will log every useful request. This is what we have done:
+
+1. Go to the website: http://excilys-bank-web.cloudfoundry.com/
+2. Authenticate using these credentials: username = `user1` & password = `password1`
+3. Click on `PERSONNAL_CHECKING`
+4. Click on the previous month (for us it was November as we were in December)
+5. Log out
+
+>Note: Try to act as a user, don't jump from one page to another without taking the time to read; this will make your scenario closer to real user behavior.
+
+When you have finished to play the scenario, you can click on `Stop`, and your first Gatling scenario will be created by the recorder.
+
+The Gatling scenario corresponding to our example is available in the folder `user-files/scenarios` of your Gatling installation under the name `basic-usage-example`.
+
+## Gatling scenario explained
+So now you've got a file with some mysterious dialect written in it. Nice! but... what does this mean? Don't worry, we are going to decrypt these bizarre words for you :-)
+
+The file contains 4 different parts:
+
+* The HTTP protocol configuration
+* The headers definition
+* The scenario
+* The simulation definition
+
+We are going to explain the 
+
+
+
+val headers_1 = Map(
+val scn = scenario("Scenario name")
+	.exec(
+		http("request_1")
+		.get("/")
+		.headers(headers_1)
+		.check(status.eq(302))
+	)
+	.pause(0, 100, MILLISECONDS)
+	.exec(
+		http("request_2")
+		.get("/public/login.html")
+		.headers(headers_1)
+	)
+	.pause(12, 13)
+	.exec(
+		http("request_3")
+		.post("/login")
+		.param("username", "user1")
+		.param("password", "password1")
+		.headers(headers_3)
+		.check(status.eq(302))
+	)
+
+
+val PROTOCOL = "http"
+val HOST = "excilys-bank-web.cloudfoundry.com"
+val urlBase = PROTOCOL + "://" + HOST
+val httpConf = httpConfig.baseURL(urlBase)
+
+val scnConf = scn.configure users 1 protocolConfig httpConf
+runSimulations(scnConf)
 
 
 
 
 
-
-
-
-
-## display output scenario
 
 ## explain scenario ( exec, http, pause, httpConfig )
 
