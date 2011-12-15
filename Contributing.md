@@ -6,7 +6,6 @@ You can file issues on the issue tracker (located here on Github) to:
 
 
 * Say that you've found a bug. Before filing an issue, please check if a similar one doesn't already exist.
-than ours ;)
 * Say that there is a missing feature. We try to think about many things, but your ideas might be better than ours ;)
 * Say that you've found spelling errors in the wiki. We tried to be perfect, but it is incredibly hard...
 
