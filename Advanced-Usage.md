@@ -102,10 +102,10 @@ What if your web application is used by different kind of users? You might have 
 
 To do so, just define another scenario in your simulation file:
 
-   val scn = scenario("Scenario Name")
+    val scn = scenario("Scenario Name")
             ...
 
-   val otherScn = scenario("Other Scenario Name")
+    val otherScn = scenario("Other Scenario Name")
                 ...
 
 There you go, you have defined several scenarios in one simulation file. If you try to run this simulation like this, you'll notice that Gatling won't see the difference; indeed, you need to add this scenario to the runSimulations method:
