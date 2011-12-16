@@ -63,9 +63,42 @@ To do so, we can use the `saveAs(sessionKey: String)` method; it will save the v
 
 As you might have seen, we use an Expression Language to get values from the session. If you have used ELs from other languages, you can recognize the syntax: `${ variable }`. Here, variable represents the key of the session value we want to get.
 
-## doIf, loop (asLongAs), Scala Functions
+## Conditional Execution
+You might have to execute different actions depending on a value in the session; to do so, you can use conditional execution. 
 
-## Multiscenarios simulations
+Conditional execution is achieved with two methods:
+
+* `doIf` - Used as a classical if statement
+* `loop(...).asLongAs` - Used as a classical while statement
+
+As an example, we could simulate that user7 is the only one to click on the logout button:
+
+    .doIf("${username}", "user7",
+      chain
+        .exec(
+          http("request_9")
+            ...
+        )
+        .pause(0, 100, MILLISECONDS)
+        .exec(
+          http("request_10")
+            ...
+        )
+    )
+
+`doIf` and `asLongAs` condition can be expressed using two strings that will be tested for equality (as shown in the previous example). It can also be expressed as a Scala Function of type `Session => Boolean`.
+
+To illustrate this, we can simulate the opposite of the previous example; that is to say every user will click on `logout` except user7:
+
+    .doIf( (s: Session) => s.getAttribute("username") != "user7",
+      chain
+        ...
+    )
+
+>Note: This version will be used in our scenario.
+
+## Multi-Scenarios Simulations
+What if your web application is used by different kind of users? You might want to 
 
 ## Scala scenario + Archetype
 
