@@ -57,7 +57,18 @@ All we have to do now is to play our scenario on our application. Gatling Record
 
 When you have finished to play the scenario, you can click on `Stop`, and your first Gatling scenario will be created by the recorder.
 
-The Gatling scenario corresponding to our example is available in the folder `user-files/scenarios` of your Gatling installation under the name `basic-usage-example`.
+The structure of the file name is and **must** be the following:
+
+    SimulationYYYYMMDDHHMMSS  @   default            .txt
+    ------------------------      --------           ----
+                 |                   |                 |
+         Simulation Group      Simulation Name   Simulation Type
+
+* The simulation group allow you to group simulations by tested application for example
+* The simulation name allow you to easily find and execute the simulation
+* The simulation type can be `txt` or `scala`
+
+The Gatling scenario corresponding to our example is available in the folder `user-files/scenarios` of your Gatling installation under the name `basic-script-example@default.txt`.
 
 ## Gatling scenario explained
 So now you've got a file with some mysterious dialect written in it. Nice! but... what does this mean? Don't worry, we are going to decrypt these bizarre words for you :-)
