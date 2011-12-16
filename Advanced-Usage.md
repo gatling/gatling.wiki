@@ -98,8 +98,70 @@ To illustrate this, we can simulate the opposite of the previous example; that i
 >Note: This version will be used in our scenario.
 
 ## Multi-Scenarios Simulations
-What if your web application is used by different kind of users? You might want to 
+What if your web application is used by different kind of users? You might have administrators, users, advanced users, etc. We can easily simulate the use of the application by each of these groups; with Gatling, you can even simulate the use of the application by all these groups at the same time.
 
-## Scala scenario + Archetype
+To do so, just define another scenario in your simulation file:
 
-## Options (Config files, CLI options, Java options)
+   val scn = scenario("Scenario Name")
+            ...
+
+   val otherScn = scenario("Other Scenario Name")
+                ...
+
+There you go, you have defined several scenarios in one simulation file. If you try to run this simulation like this, you'll notice that Gatling won't see the difference; indeed, you need to add this scenario to the runSimulations method:
+
+    runSimulations(
+      scn.configure users 10 ramp 10 protocolConfig httpConf,
+      otherScn.configure users 5 ramp 20 protocolConfig httpConf
+    )
+
+>Note: As you can see, the httpConfig can be reused for several scenarios.
+
+If you want to delay the beginning of a scenario, you can use the method `delay(duration: Int)`:
+
+    otherScn.configure users 5 ramp 20 delay 30 protocolConfig httpConf
+
+With this configuration `otherScn` will start 30 seconds after `scn`.
+
+## Simulation Modularization
+If you are to reuse scenarios in different simulations, you can modularize it thanks to the `include(fileName: String)` method. For example, in the previous example, we can split the simulation file into 2 scenario files and 1 simulation file:
+
+    user-files/
+    |_ scenarios
+       |_ advanced-script-example
+          |_ scn_scenario.txt
+          |_ otherScn_scenario.txt
+       |_ advanced-script-example@default.txt
+       |_ basic-script-example@default.txt
+
+The content of the files are the following:
+
+    /* advanced-script-example@default.txt */
+    include("scn_scenario")
+    include("otherScn_scenario")
+
+    val baseUrl = "http://excilys-bank-web.cloudfoundry.com"
+    val httpConf = httpConfig.baseURL(baseUrl)
+    
+    runSimulations(
+      scn.configure users 10 ramp 10 protocolConfig httpConf,
+      otherScn.configure users 5 ramp 20 delay 30 protocolConfig httpConf
+    )
+
+    /* advanced-script-example/scn_scenario.txt */
+    val headers_1 = Map(...)
+    ...
+
+    val scn = scenario("Scenario Name")
+          ...
+
+    /* advanced-script-example/otherScn_scenario.txt */
+    val otherScn = scenario("Other Scenario Name")
+           ...
+
+## Scala Simulations and Maven Archetype
+
+## Options in Gatling
+
+
+(Config files, CLI options, Java options)
