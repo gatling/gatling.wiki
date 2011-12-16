@@ -51,6 +51,6 @@ To run a simulation, simply type the number of the simulation you want to run an
 This is how Gatling works, now you have to write your own simulations. We provide you with several resources to learn how to do it.
 
 * The sample simulation scripts in the `user-files` folder will give you a sneak peek of what Gatling scripts look like
-* The [Using Gatling Page](https://github.com/excilys/gatling/wiki/Basic-Usage) explains how to write a simulation and run it
-* The [Advanced Usage Page](https://github.com/excilys/gatling/wiki/Advanced-Usage) goes deeper and describes advanced features of Gatling
-* The [DSL Reference](https://github.com/excilys/gatling/wiki/DSL-Reference) lists (almost) all methods usable in Gatling scripts
+* The [Using Gatling Page](Basic-Usage) explains how to write a simulation and run it
+* The [Advanced Usage Page](Advanced-Usage) goes deeper and describes advanced features of Gatling
+* The [DSL Reference](DSL-Reference) lists (almost) all methods usable in Gatling scripts
