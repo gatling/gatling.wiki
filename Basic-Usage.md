@@ -176,12 +176,79 @@ Here are the feeder we use and the modifications we made to our scenario:
 
 >Note: We could have use `param("username")` as it is a shortcut for `.param("username", "${username}")` as explained in [Gatling HTTP Reference](Gatling-HTTP).
 
-## add Loop (basic one (times, during))
+## Repeating actions
+Most of the users of web applications will repeat actions while navigating. To represent this behavior, Gatling brings you **loops**. These loops can be conditioned by either a number of repetitions, a time limit or a condition:
 
-## put file into Gatling
+    loop(
+      chain // Chains are sequences of actions that can be included in some places of the scenarios
+        .exec( http(...) ... )
+        .pause(...)
+    )
+    .times(10) // Will repeat the actions 10 times
+    OR
+    .during(20, SECONDS) // Will repeat the actions for at least 20s
 
-## Run simulation
+>Note: For more information about conditional loops, you can check the [reference](Scenario-Components).
 
-## present reports
+In our scenario, we will set a loop with 5 iterations after the login:
 
-## Gatling OPTS
+    .exec(
+      http("request_3")
+        ...
+    )
+    .pause(0, 100, MILLISECONDS)
+    .loop(
+      chain
+        .exec(
+          http("request_4")
+            ...
+        )
+        ...
+        .exec(
+          http("request_8")
+            ...
+        )
+        .pause(6, 7)
+    ).times(5)
+
+## Running the simulation
+Great! We have completely defined our first scenario, now we want to run it with Gatling. To do so, all we have to do is to move the file in `$GATLING_HOME/user-files/scenarios/` and run Gatling as seen in [Getting Started](Getting-Started).
+
+Choose your simulation and press **Enter** to run it! Here is what we did:
+
+--> Insert Image here <--
+
+## Analyzing the simulation
+When the simulation is done, Gatling generates reports for you to be able to analyze what happened during the simulation and detect performance caveats in your application.
+
+There are 3 types of reports:
+
+* Active Sessions
+* Number of requests per second
+* A detailed report for each request
+
+### Active Sessions
+This report simply shows the number of active sessions (or active users) per second during the simulation:
+
+--> Insert Screenshot <--
+
+>Note: As we will see in [Advanced Usage](Advanced-Usage), there might be several sessions corresponding to the different scenarios used in the simulation.
+
+### Number of Requests per Second
+This report shows the number of requests per second that Gatling sent to your application. This gives you an idea of the load that was generated during the simulation.
+
+--> Insert Screenshot <--
+
+### Request Details
+These reports contain 3 charts and some statistics about the request they present:
+
+--> Insert Screenshot <--
+
+The first one shows the indicators, a simple chart that gives you a sneak peek of the responsiveness of this request.
+
+The second one represents the evolution of the response time of this request during the simulation.
+
+The last one is bit more sophisticated; it represents the response time over the number of requests sent per second. This gives you an idea about the behavior of your request against the load of your server.
+
+## Going Further
+That's it for the basics, you can now write simple scenarios and load test basic applications, but there is more in Gatling. To discover and learn the advanced features of Gatling, read [Advanced Usage](Advanced-Usage).
