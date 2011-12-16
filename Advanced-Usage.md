@@ -161,7 +161,54 @@ The content of the files are the following:
 
 ## Scala Simulations and Maven Archetype
 
+### Scala Simulations
+We have defined and explained the easiest way to write simulations for Gatling: the `TXT` mode. We also provide a `SCALA` mode, allowing you to develop your simulations as Scala programs. The Scala simulations are stored in the same folder as the text ones, except that they end with `.scala`.
+
+If you want to define several classes/objects to create your simulations, all you have to do is to put them in a folder that has the name of the simulation group; all the Scala compilation rules apply (packages, visibility, etc.):
+
+    user-files/
+    |_ scenarios/
+       |_ my-simulation-group/
+          |_ MyScenario.scala
+       |_ my-simulation-group@default.scala
+
+>**Attention**: You can **NOT** mix `TXT` and `SCALA` simulations in one simulation group.
+
+Every Scala simulation file must contain a class named `Simulation` and extending `com.excilys.ebi.gatling.script.GatlingSimulation`:
+
+    import com.excilys.ebi.gatling.core.Predef._ // Contains all scenario structure methods
+    import com.excilys.ebi.gatling.http.Predef._ // Contains all HTTP related methods
+    import com.excilys.ebi.gatling.script.GatlingSimulation
+
+    class Simulation extends GatlingSimulation {
+        val scn = scenario(...)
+                ...
+
+        runSimulations(...)
+    }
+
+### Maven Archetype
+To help Scala developers with the creation of Gatling simulations in Scala, we provide a Maven Archetype that will create a project with every dependencies set, and the ability to start Gatling Engine and Gatling Recorder from Eclipse.
+
+Using this archetype to create your simulations allows you to use autocompletion while writing the simulations.
+
 ## Options in Gatling
 
+Gatling can be configured and optimized in three ways:
 
-(Config files, CLI options, Java options)
+* By the configuration files
+* By command line options
+* By $JAVA_OPTS environment variable
+
+### Configuration files
+There are two configuration files, the first, `logback.xml` allows you to configure the log level of Gatling. The second one, `gatling.conf` allows you to set configurable values for the Engine and the modules of Gatling; each value is described in the [default configuration file](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/conf/gatling.conf).
+
+### Command Line Options
+Gatling can be started with several options listed below:
+
+* **-nr** (**--no-reports**): Runs simulation but does not generate reports
+* **-ro &lt;folderName&gt;** (**--reports-only &lt;folderName&gt;**): Generates the reports for the simulation in &lt;folderName&gt;
+* **-cf &lt;fileName&gt;** (**--config-file &lt;fileName&gt;**): Uses &lt;fileName&gt; as the configuration file
+* **-df &lt;folderName&gt;** (**--data-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where feeders are stored
+* **-rf &lt;folderName&gt;** (**--results-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where results are stored
+* **-bf &lt;folderName&gt;** (**--request-bodies-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where request bodies are stored
