@@ -159,6 +159,8 @@ The content of the files are the following:
     val otherScn = scenario("Other Scenario Name")
            ...
 
+You can now run the simulation if you want and look at the generated reports. Description of simulation scripts is finished, we are now going to discuss some other features of Gatling.
+
 ## Scala Simulations and Maven Archetype
 
 ### Scala Simulations
