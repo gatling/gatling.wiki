@@ -19,7 +19,7 @@ The main features available in this application are:
 To test the performance of this application, we'd like to create scenarios representative of what really happens when users navigate it. So we tried to imagine what a real user would do with our application, shrank it and we got the following:
 
 1. The user accesses to the application
-2. The user enter its credentials and logs in
+2. The user enters its credentials and logs in
 3. The user accesses to the details of one of its accounts
 4. The user accesses to the operations of the previous month
 5. The user logs out
@@ -33,42 +33,44 @@ To ease the creation of scenarios, we will use Gatling Recorder, a tool provided
 
 This tool is launched with the following command:
 
-    java -jar gatling-recorder-1.0.0.jar
+    java -jar $GATLING_HOME/recorder/gatling-recorder-1.0.0.jar
 
 ### Configuration
 Once launched, you get the following graphical interface, which shows the configuration we used to record our scenario:
 
--->Insert Image<--
+![Gatling Recorder - Configuration Frame](img/recorder-configuration_frame.png)
 
 After configuring the recorder, all you have to do is to start it and configure your browser to use Gatling Recorder's proxy.
 
->Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Recorder).
+>Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Gatling-Recorder).
 
 ### Recording the scenario
 All we have to do now is to play our scenario on our application. Gatling Recorder will log every useful request. This is what we have done:
 
 1. Go to the website: http://excilys-bank-web.cloudfoundry.com/
-2. Authenticate using these credentials: username = `user1` & password = `password1`
+2. Authenticate using these credentials:
+ * username = `user1`
+ * password = `password1`
 3. Click on `PERSONNAL_CHECKING`
 4. Click on the previous month (for us it was November as we were in December)
 5. Log out
 
 >Note: Try to act as a user, don't jump from one page to another without taking the time to read; this will make your scenario closer to real user behavior.
 
-When you have finished to play the scenario, you can click on `Stop`, and your first Gatling scenario will be created by the recorder.
+When you have finished to play the scenario, you can click on `Stop`, and your first Gatling scenario will be created by the recorder. Its name will be `SimulationYYYYMMDDHHMMSS@default_txt.txt`
 
 The structure of the file name is and **must** be the following:
 
-    SimulationYYYYMMDDHHMMSS  @   default      .      txt
-    ------------------------      --------            ---
-                 |                   |                 |
-         Simulation Group      Simulation Name   Simulation Type
+    SimulationYYYYMMDDHHMMSS  @   default_txt      .      txt
+    ------------------------      -----------             ---
+                 |                      |                  |
+         Simulation Group        Simulation Name     Simulation Type
 
-* The simulation group allow you to group simulations by tested application for example
-* The simulation name allow you to easily find and execute the simulation
+* The simulation group allows you to group simulations by tested application for example
+* The simulation name allows you to find and execute the simulation easily
 * The simulation type can be `txt` or `scala`
 
-The Gatling scenario corresponding to our example is available in the folder `user-files/scenarios` of your Gatling installation under the name `basic-script-example@default.txt`.
+The Gatling scenario corresponding to our example is available in the folder `user-files/simulations` of your Gatling installation under the name `basic-script-example@default.txt`.
 
 ## Gatling scenario explained
 So now you've got a file with some mysterious dialect written in it. Nice! but... what does this mean? Don't worry, we are going to decrypt these bizarre words for you :-)
@@ -99,13 +101,13 @@ Headers are declared as Scala Maps:
      )                    | )
 
 ### Scenario definition
-After the headers definition, you'll find the scenario definition. This definition has a name as you can define several scenarios in the same simulation (this is covered in [Advanced Usage](Advanced-Usage)); it is usually stored in a Scala value: `val scn = scenario("Name of my Scenario")...`
+After the headers definition, you'll find the scenario definition. This definition has a name because you can define [several scenarios in the same simulation](Advanced-Usage); it is usually stored in a Scala value: `val scn = scenario("Name of my Scenario")...`
 
 The scenario structure is basically made of two methods: `exec` and `pause`. The first one is used to describe an action, usually a request sent to the tested application; the second one is used to simulate the thinking time of the user between pages. 
 
-The pause time can be fixed, but, in the aim of making the scenario as close to reality as possible, they are set randomly between two values. These values were computed by the recorder as we navigated through the application following the scenario: `pause(12, 13)`
+The pause time can be fixed, but, in the aim of making the scenario as close to reality as possible, it is set randomly between two values. These values were computed by the recorder as we navigated through the application: `pause(12, 13)`
 
->Note: The small pause times that you can see are times between two requests sent automatically by your browser.
+>Note: The short pause durations that you can see are times between two requests sent automatically by your browser.
 
 HTTP requests are defined as follows in a scenario:
 
@@ -136,8 +138,9 @@ The example above produces a POST HTTP request that authenticate the user with i
 ### Simulation definition
 The last part of the file contains the simulation definition, this is where you define the load you want to inject to your server, eg:
 
-    val scnConf = scn.configure users 1 protocolConfig httpConf
-    runSimulations(scnConf)
+    runSimulation(
+        scn.configure users 1 protocolConfig httpConf
+    )
 
 Here Gatling will simulate **one user** behaving as we did. The protocolConfig is also added to the simulation to set the base URL.
 
@@ -147,7 +150,7 @@ So, this is great, we can load test our server with... one user! We are going to
 ### Increasing the number of users
 To increase the number of simulated users, all you have to do is to change the configuration of the simulation as follows:
 
-    val scnConf = scn.configure users 10 protocolConfig httpConf
+    scn.configure users 10 protocolConfig httpConf
 
 >Note: Here we set only 10 users, because we don't want to flood our test web application.
 
@@ -191,10 +194,10 @@ Here are the feeder we use and the modifications we made to our scenario:
 
 >Note: the ${...} expression are part of Gatling EL described in [Advanded Usage](Advanced-Usage).
 
->Note: We could have use `param("username")` as it is a shortcut for `.param("username", "${username}")` as explained in [Gatling HTTP Reference](Gatling-HTTP).
+>Note: We could have used `param("username")` as it is a shortcut for `.param("username", "${username}")` as explained in [Gatling HTTP Reference](Gatling-HTTP).
 
 ## Repeating actions
-Most of the users of web applications will repeat actions while navigating. To represent this behavior, Gatling brings you **loops**. These loops can be conditioned by either a number of repetitions, a time limit or a condition:
+Most of the users of web applications will repeat actions while navigating. To represent this behavior, Gatling brings **loops** to you. These loops can be conditioned by either a number of repetitions, a time limit or a condition:
 
     loop(
       chain // Chains are sequences of actions that can be included in some places of the scenarios
@@ -229,7 +232,7 @@ In our scenario, we will set a loop with 5 iterations after the login:
     ).times(5)
 
 ## Running the simulation
-Great! We have completely defined our first scenario, now we want to run it with Gatling. To do so, all we have to do is to move the file in `$GATLING_HOME/user-files/scenarios/` and run Gatling as seen in [Getting Started](Getting-Started).
+Great! We have completely defined our first scenario, now we want to run it with Gatling. To do so, all we have to do is to move the file in `$GATLING_HOME/user-files/simulations/` and run Gatling as seen in [Getting Started](Getting-Started).
 
 Choose your simulation and press **Enter** to run it! Here is what we did:
 
