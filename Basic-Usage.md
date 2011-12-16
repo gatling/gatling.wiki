@@ -154,15 +154,15 @@ We have set our simulation to run 10 users, but they all use the same credential
 
 Here are the feeder we use and the modifications we made to our scenario:
 
-    /* credentials.csv */
-    username,password
-    user1,password1
-    user2,password2
+    /* user_information.csv */
+    username,password,account_id
+    user1,password1,4
+    user2,password2,7
     ...
-    user10,password10
+    user10,password10,34
 
     /* Scenario */
-    .feeder(csv("credentials.csv"))
+    .feeder(csv("user_information.csv"))
     .exec(
       http("request_3")
         .post("/login")
@@ -170,6 +170,12 @@ Here are the feeder we use and the modifications we made to our scenario:
         .param("password", "${password}")
         .headers(headers_3)
         .check(status.eq(302))
+    )
+    ...
+    .exec(
+      http("request_5")
+        .get("/private/bank/account/ACC${account_id}/operations.html")
+        .headers(headers_5)
     )
 
 >Note: the ${...} expression are part of Gatling EL described in [Advanded Usage](Advanced-Usage).
