@@ -23,7 +23,7 @@ For each type of check, there are different methods for verifying that the captu
   * `eq`        - equality check. Considered verified if `captured == expected` in terms of list elements
   * `size`      - size check. Considered verified if `captured.size == expected`
 
->Note: If no strategy is specified, the `exists` one will be applied
+>Note: If no strategy is specified, the `exists` one will be applied.
 
 All checks presented in this page are at least single valued; some are also multivalued, this will be precised. In the DSL, any check that you'll make will be considered single valued by default; to modify it, you can use the method `find`. Here are the options:
 
