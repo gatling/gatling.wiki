@@ -59,8 +59,8 @@ When you have finished to play the scenario, you can click on `Stop`, and your f
 
 The structure of the file name is and **must** be the following:
 
-    SimulationYYYYMMDDHHMMSS  @   default            .txt
-    ------------------------      --------           ----
+    SimulationYYYYMMDDHHMMSS  @   default      .      txt
+    ------------------------      --------            ---
                  |                   |                 |
          Simulation Group      Simulation Name   Simulation Type
 
