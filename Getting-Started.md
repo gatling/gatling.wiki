@@ -38,10 +38,10 @@ Once executed, you should see a menu with the sample simulations (to update when
     
     Which scenario do you want to execute ?
     
-    - sample-scala-simulation
+    - advanced-script-example
         [0] default
     
-    - sample-script-simulation
+    - basic-script-example
         [1] default
 
 To run a simulation, simply type the number of the simulation you want to run and... voila!
