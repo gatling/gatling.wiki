@@ -30,3 +30,4 @@ Gatling uses several existing libraries. They are listed below along with their 
 * Joda Time - [Apache License v2.0](http://www.apache.org/licenses/LICENSE-2.0.txt)
 * Scalate - [Apache License v2.0](http://www.apache.org/licenses/LICENSE-2.0.txt)
 * Jaxen - [Jaxen License](http://jaxen.codehaus.org/license.html)
+* Arg4j - [MIT License](http://www.opensource.org/licenses/mit-license.php)
