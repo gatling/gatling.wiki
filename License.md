@@ -28,7 +28,7 @@ If Highsoft happens to change its licence policies in a more open-source friendl
 ### VTD-XML based module
 
 VTD-XML is an XPath engine with a much lower memory footprint that the JDK one.
-VTX-XML use a dual licence : GPLv3 and commercial, so we developed the vtd add-on as a separated project : gatling-vtd.
+VTX-XML use a dual licence : GPLv3 and commercial, so we developed the vtd add-on as a separated project : [gatling-vtd](https://github.com/excilys/gatling-vtd).
 This module is particularly convenient if you have to perform XPath parsing on ~100ko XHTML pages. 
 This module is not packaged in the standard bundle. If you want to use it, you simply have to download it and drop it into the lib directory.
 Please be aware of the VTD-XML licence restrictions.
