@@ -68,11 +68,11 @@ Each scenario is defined first, here, we have three scenarios representing _stan
 ![Delay explained](img/delay_explained.png)
 
 ### Session
-For each simulated user, there is a session. This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to store data dynamically and use it in their requests.
+For each simulated user, there is a session. This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
 
 ## Feeders
 
-When the tested application offers the possibility to have an account, tests should take this into consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them.
+When the tested application offers the possibility to authenticate, tests should take this into consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them.
 
 The current supported way to do that is to use **feeders**. A feeder is a CSV file in which the first line contains the name of each column and every other lines the users' data. Once you have generated this file, you can include it in a simulation like this:
 
@@ -87,6 +87,8 @@ The current supported way to do that is to use **feeders**. A feeder is a CSV fi
     scenario("Standard User)
       .feed(userInfo)
       .exec( http("First Request").get("http://my.website.com").queryParam("username", "${username}").queryParam("password", "${password}"))
+
+Everytime `feed` is called, the data from a line is popped from the feeder and injected into the session. The default strategy is a queue, but Gatling also provide other strategies such as random.
 
 ## Checks
 
@@ -103,7 +105,7 @@ For now, Gatling provides checks on:
 * Regular expressions
 * XPath expressions
 
->Use checks parsimoniously as they can cause lower performance.
+>Use checks parsimoniously as they can lower the engine's performance.
 
 ## Reports
 
