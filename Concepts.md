@@ -135,9 +135,10 @@ The details menu displays statistics per request.
 #### Indicators
 ![DetailsIndicators](img/details-indicators.png)
 
-These charts show response time are distributed among standard ranges.
-
+This chart shows response time are distributed among standard ranges.
 > Note: these ranges can be configured in gatling.conf
+
+The right panel shows some standard statistics such as min, max, average and standard deviation.
 
 #### Response Time over time
 ![ResponseTimeOverTime](img/details-response-time.png)
