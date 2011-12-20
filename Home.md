@@ -24,7 +24,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Getting Started](wiki/Getting-Started) - Quick start guide
 
-[Basics](wiki/Basic-Usage) - Everything you need to know to make your first scenario.
+[First Steps with Gatling](wiki/Basic-Usage) - Everything you need to know to make your first scenario.
 
 [Advanced Usage](wiki/Advanced-Usage) - Learn advanced features of Gatling and harness the power of Gatling!
 
