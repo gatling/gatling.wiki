@@ -26,4 +26,10 @@ We chose Github for its community oriented workflow. If you want to provide code
 
 We don't ask for money, but we'd love to know if you spoke about us. If you write a blog post on Gatling, please, let us know!
 
+## Community
+
+The mailing list is hosted on Google Group at https://groups.google.com/forum/#!forum/gatling.
+
+>Note: Before asking the community for help, please read the documentation, the FAQ and look for any existing conversation about your problem before creating a new one :-)
+
 You can use the #gatling hashtag on twitter to talk about it :-)
