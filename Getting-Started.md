@@ -21,7 +21,7 @@ Gatling offers a command line interface (CLI) that can be run using the followin
 
 >**Windows users**: you can double click on the gatling.bat file located in GATLING_HOME/bin
 
-Once executed, you should see a menu with the sample simulations (to update when released):
+Once executed, you should see a menu with the simulation examples:
 
     -----------
     Gatling cli
