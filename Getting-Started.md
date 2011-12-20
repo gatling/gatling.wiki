@@ -1,11 +1,9 @@
 In this quick start guide, you'll follow the minimal steps to have gatling up and running in no time.
 
 ## Getting Gatling
+>_Disclaimer_: As we mainly use Unix environments to work on/with Gatling, Windows documentation may contain errors, please help us have it the right way :)
 
->_Disclaimer 1_: Gatling's first stable release will be available by half-december. You can follow the ongoing development [here](https://github.com/excilys/gatling/issues?milestone=1&state=open).
-
-
->_Disclaimer 2_: As we mainly use Unix environments to work on/with Gatling, Windows documentation may contain errors, please help us have it the right way :)
+You can get Gatling [here](https://github.com/excilys/gatling/downloads) as a `.tar.gz` file or a `.zip` file.
 
 ## Installing Gatling
 
