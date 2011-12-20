@@ -156,6 +156,10 @@ To increase the number of simulated users, all you have to do is to change the c
 
 >Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our CloudFoundry instance ;-)
 
+### Configure your OS
+Depending on your OS, you might have to tweak a few options so that you can massively open new sockets.
+For example, on Linux, you imperatively have to increase the number of files you can open with ulimit -n.
+
 ### Ramping for the win!
 If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually. Gatling provides the `ramp` option to describe this phenomenon. The value of the ramp indicates in how much time the users must be started:
 
