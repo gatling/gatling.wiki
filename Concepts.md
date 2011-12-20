@@ -67,6 +67,8 @@ Each scenario is defined first, here, we have three scenarios representing _stan
 
 ![Delay explained](img/delay_explained.png)
 
+>Note: Using a ramp can be critical for JVM based applications progressively, as they "warm up" as the JIT compiler identify hot spots.
+
 ### Session
 For each simulated user, there is a session. This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
 
