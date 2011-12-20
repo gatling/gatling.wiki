@@ -2,119 +2,50 @@ Gatling is brand new, but why would you choose it? After all, there are lots of 
 
 On this page, we will provide data that shows why we made Gatling, and why we think you should use it.
 
-## The Test Case
+## The Test Protocol
+### The Tested Application
+The tested application is the same as the application hosted on CloundFoundry. It's an e-banking application developed by [eBusiness Information](http://www.ebusinessinformation.fr/), [Excilys Group](http://www.excilys.com). Indeed, it was developed with performance and code quality in mind, which lead to an quite fast and responsive application. It is available here on [Github](https://github.com/excilys/excilys-bank).
 
-## Gatling vs JMeter
+We haven't used our hosted application on CloudFoundry for different reasons; principally to avoid the bandwidth dispersion. The computer which plays the role of the host has the same configuration as the computer which uses the injector (hyper-threaded quad-core processor @ 2.80Ghz & 6Go RAM). The application was the same, except the number of users, and was deployed on an Apache Tomcat 7. The database was a PostgreSQL in version 7 and was reinitialized after each run.
 
+Tomcat was run with specific JVM options:
 
+    -XX:+UseThreadPriorities -XX:ThreadPriorityPolicy=42
+    -Xms512M -Xmx512M -Xmn100M -Xss128k
+    -XX:+HeapDumpOnOutOfMemoryError -XX:+AggressiveOpts
+    -XX:+OptimizeStringConcat -XX:+UseFastAccessorMethods
+    -XX:+UseParNewGC -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled
+    -XX:SurvivorRatio=8 -XX:MaxTenuringThreshold=1 -XX:CMSInitiatingOccupancyFraction=75
+    -XX:+UseCMSInitiatingOccupancyOnly
 
+### The Injector Machine Configurations
 
+To make the benchmark as efficient as possible, we used the injector on two different environments:
 
-
-
-
-
-
-
-
-
-
-
-II. Test
-
-Nous disposons de deux machines similaires. L’une héberge l’application à tester, l’autre est utilisée pour l’outil de test de charge.
-CPU Intel Xeon à 2.80Ghz quadri-core hyperthreadé
-RAM 6 Go
-
-Application téstée
-Nous testons une application de banque en ligne disponible elle aussi sur github développée en Java (Spring, Hibernate, etc.) et déployée sur un Tomcat 6.
-Tomcat est lancé via les options suivantes :
-
--XX:+UseThreadPriorities 
--XX:ThreadPriorityPolicy=42
--Xms512M
--Xmx512M
--Xmn100M
--Xss128k
--XX:+HeapDumpOnOutOfMemoryError
--XX:+AggressiveOpts
--XX:+OptimizeStringConcat
--XX:+UseFastAccessorMethods
--XX:+UseParNewGC
--XX:+UseConcMarkSweepGC
--XX:+CMSParallelRemarkEnabled
--XX:SurvivorRatio=8
--XX:MaxTenuringThreshold=1
--XX:CMSInitiatingOccupancyFraction=75
--XX:+UseCMSInitiatingOccupancyOnly
+* A computer equipped with a hyper-threaded quad-core processor and 6Go RAM.
+* A virtual machine with a dual-core processor and 2.5Go RAM.
 
 
+### The Simulation
+Our scenario is as following:
 
-Scénario
-Notre scénario simule un client se connectant au site, consultant ses comptes, diverses pages puis effectuant des virements. Le script est Gatling est ici (http://pastebin.com/57q0uYv7), nous vous faisons grâce de la version JMeter qui fait tout de même 740 lignes.
-En résumé, il dure en moyenne 320s (nous introduisons des valeurs d’attente aléatoires) et nous simulons 1200 utilisateurs répartis sur une rampe de 300 secondes, soit 4 nouveaux utilisateurs chaque seconde.
+1. The user accesses to the login page
+2. The user enters its credentials and logs in
+3. The user is redirected to its accounts list
+4. The user accesses to the operations of its first listed account
+5. A request is sent by the browser to get these operations
+6. The user accesses to the card operations of the same account
+7. A request is sent by the browser to get these operations
+8. The user accesses the form to perform a transfer
+9. The user enters the required information and performs the transfer
+10. The user is then redirected to its account list
+11. The user logs out
+12. The user is redirected to the login page
 
-
+The resulting simulation, with 1200 users and a ramp of 200s, should be 616 seconds long (without the average response time).
 
-III. Jmeter
+## Gatling's results
 
-JMeter est un projet Apache actuellement en version 2.5. Il est largement utilisé pour faire des tests de performances et propose un GUI très complet (trop ?).
-
-Nous lançons donc le test défini sur JMeter.
-Aucune erreur à remarquer, notre application tient le coup. Jusqu’ici JMeter a l’air de plutôt bien s’en sortir aussi : il a injecté jusqu’à 400 requêtes par seconde.
-
-
-Oui mais voilà, la durée de ce test ne correspond pas à ce que l’on en attend.
-Résumons, nous avons une rampe de 300 secondes. Le dernier utilisateur devrait donc être créé au bout de ce laps de temps. Le scénario que suit cet utilisateur dure 320s. L’ensemble devrait donc durer 620s. Il faut ajouter à cela le temps passé par à attendre la réponse du serveur pour chaque requête. Voici comment nous l’éstimons :
- 	
-Nombre d’iterations	Temps de réponse moyen (en ms)	Temps total moyen d’attente (en ms)
-HTTP Request - Login GET	1	2	2
-HTTP Request - Authenticating	1	4	4
-HTTP Request - Home	1	20	20
-HTTP Request - Operations details	12	10	120
-HTTP Request - Operations data	12	5	60
-HTTP Request - Cards details	12	8	96
-HTTP Request - Cards data	12	4	48
-HTTP Request - Cards pending details	12	8	96
-HTTP Request - Cards pending data	12	4	48
-HTTP Request - Transfers details	12	5	60
-HTTP Request - Transfers data	12	8	96
-HTTP Request - Transfer perform	12	7	84
-HTTP Request - Transfer performing	12	28	336
-HTTP Request - Logout	1	1	1
-Total
-1071
-
-
-
-Le test JMeter devrait donc durer 300 + 320 + 1 =~ 621 secondes (~10min21s).
-
-Dans un même temps, nous monitorons la JVM à l’aide de VisualVM.
-VisualVM nous permet de voir l’état en temps réel de différentes ressources, notamment l’utilisation du processeur, la mémoire et bien d’autres...
-
-Le processeur est utilisé aux alentours des 20%
-
-
-	L’utilisation de la mémoire par JMeter
-
-Pour finir JMeter par du principe que 1 utilisateur = 1 thread, on se trouve donc avec plus de 1200 threads lancés sur notre JVM.
-
-Revenons maintenant au temps mis en pratique par JMeter pour éxécuter notre scénario.
-La première requête est éxécutée à :
-
-Sample Start: 2011-09-30 14:20:56 CEST
-
-Puis la dernière à :
-
-Sample Start: 2011-09-30 14:34:51 CEST
-
-Le calcul est simple, la durée du scénario en pratique est donc de 13 minutes 55 secondes.
-Nous avions calculé un temps théorique de 10 minutes 33 secondes, ce qui nous donne une différence de près de 5 minutes de retard sur l’éxécution du scénario.
-
-Nous tirerons des conclusions dans la dernière partie avec une comparaison des résultats de Gatling.
-
-
-IV. Gatling
 
 Nous avons déjà présenté Gatling en début d’article, nous passons directement aux résultats du même test lancé précédemment sur JMeter.
 
@@ -211,3 +142,75 @@ On a donc l’heure de début de notre test, puis l’on récupère ensuite la d
 La différence entre ces deux instants nous donne une durée de 10 minutes et 21 secondes (les millisecondes n’étant pas présentes).
 Les chiffres parlent d’eux-même !
 Avec Gatling nous avons le durée pratique qui atteint la durée théorique de notre test.
+
+
+## Gatling vs. JMeter
+
+### JMeter
+JMeter is an Apache project currently available in version 2.5. It is one of the most popular stress tool. It's user interface is based solely on a rich GUI.
+
+
+
+
+This scenario has been created for JMeter and Gatling. First notable difference, the Gatling script takes about 120 lines while the JMeter one is about 750 lines long. Our testers, new to both Gatling and JMeter found that JMeter was harder to learn and use than Gatling to create the scenarios, in spite of the use of a proxy for both tools.
+
+
+III. Jmeter
+
+
+Nous lançons donc le test défini sur JMeter.
+Aucune erreur à remarquer, notre application tient le coup. Jusqu’ici JMeter a l’air de plutôt bien s’en sortir aussi : il a injecté jusqu’à 400 requêtes par seconde.
+
+
+Oui mais voilà, la durée de ce test ne correspond pas à ce que l’on en attend.
+Résumons, nous avons une rampe de 300 secondes. Le dernier utilisateur devrait donc être créé au bout de ce laps de temps. Le scénario que suit cet utilisateur dure 320s. L’ensemble devrait donc durer 620s. Il faut ajouter à cela le temps passé par à attendre la réponse du serveur pour chaque requête. Voici comment nous l’éstimons :
+ 	
+Nombre d’iterations	Temps de réponse moyen (en ms)	Temps total moyen d’attente (en ms)
+HTTP Request - Login GET	1	2	2
+HTTP Request - Authenticating	1	4	4
+HTTP Request - Home	1	20	20
+HTTP Request - Operations details	12	10	120
+HTTP Request - Operations data	12	5	60
+HTTP Request - Cards details	12	8	96
+HTTP Request - Cards data	12	4	48
+HTTP Request - Cards pending details	12	8	96
+HTTP Request - Cards pending data	12	4	48
+HTTP Request - Transfers details	12	5	60
+HTTP Request - Transfers data	12	8	96
+HTTP Request - Transfer perform	12	7	84
+HTTP Request - Transfer performing	12	28	336
+HTTP Request - Logout	1	1	1
+Total
+1071
+
+
+
+Le test JMeter devrait donc durer 300 + 320 + 1 =~ 621 secondes (~10min21s).
+
+Dans un même temps, nous monitorons la JVM à l’aide de VisualVM.
+VisualVM nous permet de voir l’état en temps réel de différentes ressources, notamment l’utilisation du processeur, la mémoire et bien d’autres...
+
+Le processeur est utilisé aux alentours des 20%
+
+
+	L’utilisation de la mémoire par JMeter
+
+Pour finir JMeter par du principe que 1 utilisateur = 1 thread, on se trouve donc avec plus de 1200 threads lancés sur notre JVM.
+
+Revenons maintenant au temps mis en pratique par JMeter pour éxécuter notre scénario.
+La première requête est éxécutée à :
+
+Sample Start: 2011-09-30 14:20:56 CEST
+
+Puis la dernière à :
+
+Sample Start: 2011-09-30 14:34:51 CEST
+
+Le calcul est simple, la durée du scénario en pratique est donc de 13 minutes 55 secondes.
+Nous avions calculé un temps théorique de 10 minutes 33 secondes, ce qui nous donne une différence de près de 5 minutes de retard sur l’éxécution du scénario.
+
+Nous tirerons des conclusions dans la dernière partie avec une comparaison des résultats de Gatling.
+
+
+IV. Gatling
+
