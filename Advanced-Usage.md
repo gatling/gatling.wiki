@@ -63,6 +63,8 @@ To do so, we can use the `saveAs(sessionKey: String)` method; it will save the v
 
 As you might have seen, we use an Expression Language to get values from the session. If you have used ELs from other languages, you can recognize the syntax: `${ variable }`. Here, variable represents the key of the session value we want to get.
 
+>Note: We also removed the exists strategy which is actually a default automatically added if you don't explicitaly specify one.
+
 ## Conditional Execution
 You might have to execute different actions depending on a value in the session; to do so, you can use conditional execution. 
 
@@ -164,7 +166,7 @@ You can now run the simulation if you want and look at the generated reports. De
 ## Scala Simulations and Maven Archetype
 
 ### Scala Simulations
-We have defined and explained the easiest way to write simulations for Gatling: the `TXT` mode. We also provide a `SCALA` mode, allowing you to develop your simulations as Scala programs. The Scala simulations are stored in the same folder as the text ones, except that they end with `.scala`.
+We have defined and explained the easiest way to write simulations for Gatling: the `TXT` format. We also provide a `SCALA` format, allowing you to develop your simulations as Scala programs. The Scala simulations are stored in the same folder as the text ones, except that they end with `.scala`.
 
 If you want to define several classes/objects to create your simulations, all you have to do is to put them in a folder that has the name of the simulation group; all the Scala compilation rules apply (packages, visibility, etc.):
 
@@ -193,6 +195,8 @@ Every Scala simulation file must contain a class named `Simulation` and extendin
 To help Scala developers with the creation of Gatling simulations in Scala, we provide a Maven Archetype that will create a project with every dependencies set, and the ability to start Gatling Engine and Gatling Recorder from Eclipse.
 
 Using this archetype to create your simulations allows you to use autocompletion while writing the simulations.
+
+    insert maven dependency
 
 ## Options in Gatling
 
