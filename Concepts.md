@@ -111,4 +111,33 @@ For now, Gatling provides checks on:
 
 ## Reports
 
-We are working very hard to provide our users with good charts and statistical analysis of the simulation. This section will be filled when we will be satisfied with our work.
+### Global charts
+
+The global menu displays consolidated statistics.
+
+#### Active sessions over time
+![ActiveSessions](img/active-sessions.png)
+
+This chart displays the active users along the simulation : total and per scenario.
+
+#### Total requests per second over time
+![RequestsPerSecond](img/requests-per-sec.png)
+
+This chart displays the number of requests per second along the simulation : total, successes and failures.
+
+### Details charts
+
+The details menu displays statistics per request type.
+
+#### Indicators
+![DetailsIndicators](img/details-indicators.png)
+
+These charts show response time are distributed among standard ranges.
+
+> Note: these ranges can be configured in gatling.conf
+
+#### Response Time over time
+![ResponseTimeOverTime](img/details-response-time.png)
+
+#### Response Time over load
+![ResponseTimeOverLoad](img/details-response-time-over-load.png)
