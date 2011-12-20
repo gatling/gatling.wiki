@@ -28,8 +28,10 @@ We don't ask for money, but we'd love to know if you spoke about us. If you writ
 
 ## Community
 
+### Mailing List
 The mailing list is hosted on Google Group at https://groups.google.com/forum/#!forum/gatling.
 
->Note: Before asking the community for help, please read the documentation, the FAQ and look for any existing conversation about your problem before creating a new one :-)
+>Note: Before asking the community for help, please read the [documentation](Basic-Usage), the [FAQ](FAQ) and look for any existing conversation about your problem before creating a new one :-)
 
+### Social networks
 You can use the #gatling hashtag on twitter to talk about it :-)
