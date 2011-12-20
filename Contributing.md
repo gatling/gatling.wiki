@@ -6,7 +6,7 @@ You can file issues on the issue tracker (located here on Github) to:
 
 
 * Say that you've found a bug. Before filing an issue, please check if a similar one doesn't already exist.
-* Say that there is a missing feature. We try to think about many things, but your ideas might be better than ours ;)
+* Say that there is a missing feature. We try to think about many things, but smart ideas are always welcomed and we are eager for user experience.
 * Say that you've found spelling errors in the wiki. We tried to be perfect, but it is incredibly hard...
 
 ## Providing code
@@ -19,6 +19,8 @@ We chose Github for its community oriented workflow. If you want to provide code
 4. Commit and push to your own branch, on your own repository. Try to find a good name for your branch, if your modification is to close an issue, please let us know.
 5. On Github, go to your branch and create a _Pull Request_
 6. We will answer as soon as we can
+
+>Note: Please be aware that you can not provide code for gatling-highcharts due to [license restrictions](License).
 
 ## Support us
 
