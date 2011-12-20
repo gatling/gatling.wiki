@@ -30,6 +30,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Recorder](wiki/Gatling-Recorder) - How the Gatling-Recorder can help you to write scenarios
 
+[FAQ](wiki/FAQ] - A list of Frequently Asked Questions about Gatling
 ### API reference
 
 [DSL Reference](wiki/DSL-reference)
