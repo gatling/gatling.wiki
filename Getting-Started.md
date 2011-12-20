@@ -5,6 +5,11 @@ In this quick start guide, you'll follow the minimal steps to have gatling up an
 
 You can get Gatling [here](https://github.com/excilys/gatling/downloads) as a `.tar.gz` or `.zip` file.
 
+## Requirements
+
+Gatling is compiled with JDK6.
+The launch scripts set up Java/JVM options that may only be available since latest JDK6 versions.
+
 ## Installing Gatling
 
 Installation of Gatling is done in one step:
