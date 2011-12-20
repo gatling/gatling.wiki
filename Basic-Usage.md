@@ -3,9 +3,9 @@ Here you are, waiting to know all about Gatling and all its secrets to achieve i
 Our mission during these two pages will be to test an e-banking application hosted on Cloud Foundry. We will first decide what scenario we want to create, then, we'll create it thanks to the Gatling Recorder and run it to see how the application behaved during the performance test.
 
 ## The tested application
-For you to understand better what we will present in this documentation, we installed an e-banking application named 'excilys-bank' [on Cloud Foundry](http://excilys-bank-web.cloudfoundry.com) to allow you to test Gatling and the scenarios we will build in the next steps.
+For you to understand better what we will present in this documentation, we have deployed an e-banking application named 'excilys-bank' [on Cloud Foundry](http://excilys-bank-web.cloudfoundry.com) to allow you to test Gatling and the scenarios we will build in the next steps.
 
-This application was developed by [eBusiness Information, Excilys Group] (http://www.ebusinessinformation.fr) to serve as a testing base for Gatling's performances. Indeed, it was developed with performance and code quality in mind, which lead to an incredibly fast and responsive application (benchmarks coming soon). It is available [here on Github](https://github.com/excilys/excilys-bank).
+This application was developed by [eBusiness Information, Excilys Group] (http://www.ebusinessinformation.fr) to serve as a testing base for Gatling's performances. Indeed, it was developed with performance and code quality in mind, which lead to an quite fast and responsive application. It is available [here on Github](https://github.com/excilys/excilys-bank).
 
 The main features available in this application are:
 
@@ -34,6 +34,8 @@ To ease the creation of scenarios, we will use Gatling Recorder, a tool provided
 This tool is launched with the following command:
 
     java -jar $GATLING_HOME/recorder/gatling-recorder-1.0.0.jar
+
+>Note: if the jar extension is associated with the java command on your OS, you can simply launch it double clicking on it.
 
 ### Configuration
 Once launched, you get the following graphical interface, which shows the configuration we used to record our scenario:
@@ -152,7 +154,7 @@ To increase the number of simulated users, all you have to do is to change the c
 
     scn.configure users 10 protocolConfig httpConf
 
->Note: Here we set only 10 users, because we don't want to flood our test web application.
+>Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our CloudFoundry instance ;-)
 
 ### Ramping for the win!
 If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually. Gatling provides the `ramp` option to describe this phenomenon. The value of the ramp indicates in how much time the users must be started:
