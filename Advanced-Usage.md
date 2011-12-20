@@ -194,9 +194,15 @@ Every Scala simulation file must contain a class named `Simulation` and extendin
 ### Maven Archetype
 To help Scala developers with the creation of Gatling simulations in Scala, we provide a Maven Archetype that will create a project with every dependencies set, and the ability to start Gatling Engine and Gatling Recorder from Eclipse.
 
-Using this archetype to create your simulations allows you to use autocompletion while writing the simulations.
+Using this archetype to create your simulations allows you to use autocompletion while writing the simulations. Here are the Gatling Maven Archetype information:
 
-    insert maven dependency
+    Catalog:
+    http://repository.excilys.com/content/groups/public/archetype-catalog.xml
+```xml
+    <groupId>com.excilys.ebi.gatling.highcharts</groupId>
+    <artifactId>gatling-highcharts-maven-archetype</artifactId>
+```
+    
 
 ## Options in Gatling
 
