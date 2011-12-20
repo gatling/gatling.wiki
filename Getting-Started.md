@@ -37,7 +37,7 @@ Once executed, you should see a menu with the sample simulations (to update when
 
 To run a simulation, simply type the number of the simulation you want to run and... voila!
 
->Note: If Gatling does not work as expected, see [Troubleshooting](Troubleshooting).
+>Note: If Gatling does not work as expected, see [FAQ](FAQ).
 
 ## Going further
 
