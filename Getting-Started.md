@@ -7,18 +7,11 @@ You can get Gatling [here](https://github.com/excilys/gatling/downloads) as a `.
 
 ## Installing Gatling
 
-Installation of Gatling is done in two steps.
+Installation of Gatling is done in one step:
 
 1. Unzip the downloaded bundle to a folder of your choice.
 
 >**Windows users**: we recommend that you do not put Gatling in _Programs_ folder as there might be permission issues.
-
-2. Set the GATLING_HOME environment variable. GATLING_HOME represents the path to the folder in which Gatling is installed, this folder contains the LICENCE file
-
- * **Linux users**: Open `~/.bashrc` and add the following line at the end of the file: `export GATLING_HOME=/path/to/your/gatling/folder` with the right path to Gatling.
- * **Windows users**: Open the control panel, then go into `System > Advanced Settings > Environment Variables`. Create a new Environment variable named GATLING_HOME and set to the folder in which Gatling is. 
- 
-Restart your terminal, that's it! Now you can run Gatling.
 
 ## Running Gatling
 
@@ -43,6 +36,8 @@ Once executed, you should see a menu with the sample simulations (to update when
         [1] default
 
 To run a simulation, simply type the number of the simulation you want to run and... voila!
+
+>Note: If Gatling does not work as expected, see [Troubleshooting](Troubleshooting).
 
 ## Going further
 
