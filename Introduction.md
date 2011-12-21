@@ -12,18 +12,18 @@ Gatling was born from the observation that the commonly used stress test tools d
 
 ## So, why use Gatling?
 
-### Gatling is efficient :
+### Gatling is efficient
 Gatling use actors and async IO, so it's far more efficient that one-thread-per-user based solutions.
 It give more accurate results with far less memory and CPU usage?
 What's the point in having to run the stress tool with more horse power than the target application?!
 
-### Gatling scripts are elegant and concise :
+### Gatling scripts are elegant and concise
 Scenario scripts should be written in a concise and user-friendly manner so that they can be handled by a version control system.
 Why is that? Because performing perfmance tests should be part of the release process, so a version of a scenario is to be bound to a version of the application sources, and one should be able to perform diffs between versions.
 This can't be achieved if the script are actually huge dumps of XML that can't only be read from a specific GUI.
 Gatling provides a concise, elegant and easy to learn syntax.
 
-### Gatling scripts are code :
+### Gatling scripts are code
 The standard DSL should be sufficient for most use cases.
 However, this DSL is actually written in Scala, on top of an open functional API.
 As a consequence, it can be easily extended with very few basic knowledge, no need to be a Scala hacker.
