@@ -96,7 +96,7 @@ As you navigate through your application, the recorder will log three kinds of e
 * **_Pauses_**: The time between each request
 * **_Tags_**: These are markers that you can set manually
 
-### Request Events
+#### Request Events
 Even though all requests sent by your browser are transfered by the recorder, only those passing through filters are shown in the list of events and will be saved in the scenarios.
 
 When you click on a request, information about this request and its response are respectively shown in the "Request" and "Response" text areas located below the list of events.
@@ -108,7 +108,7 @@ In the list of executed events, requests are displayed like this: `Request Metho
 
 >**Example:** `GET | http://www.ebusinessinformation.fr/`
 
-### Pause Events
+#### Pause Events
 Pauses are automatically calculated during the scenario between two requests logged by the recorder. Depending on the scale of the duration, two types of precision will be used:
 
 * If the pause duration is less than 1 second, the precision will be of +/- 100ms;
@@ -118,14 +118,14 @@ In the list of executed events, pauses are displayed like this: `PAUSE | BETWEEN
 
 >**Example:** `PAUSE | BETWEEN 4s AND 5s`
 
-### Tag Events
+#### Tag Events
 To make your scenario more understandable, you can add tags, they will appear as comments in the scenario: `/* my tag */`
 
 To add a tag, fill in the text field provided and press the `Add` button. After that, the tag will be displayed in the list below.
 
 >**Example:** `TAG | my tag`
 
-### Secured hosts requiring accepting a certificate
+### Secured hosts requiring acceptance of a certificate
 
 The window lists all the hosts that might require accepting a certificate.
 
