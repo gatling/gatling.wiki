@@ -14,7 +14,7 @@ Gatling was born from the observation that the commonly used stress test tools d
 
 ### Gatling is efficient
 Gatling use actors and async IO, so it's far more efficient that one-thread-per-user based solutions.
-It give more accurate results with far less memory and CPU usage?
+It give more accurate results with far less memory and CPU usage.
 What's the point in having to run the stress tool with more horse power than the target application?!
 
 ### Gatling scripts are elegant and concise
