@@ -242,7 +242,7 @@ Great! We have completely defined our first scenario, now we want to run it with
 
 Choose your simulation and press **Enter** to run it! Here is what we did:
 
---> Insert Image here <--
+![Gatling's Command Line](img/cli_gatling_basic_usage.png)
 
 ## Analyzing the simulation
 When the simulation is done, Gatling generates reports for you to be able to analyze what happened during the simulation and detect performance caveats in your application.
@@ -256,19 +256,19 @@ There are 3 types of reports:
 ### Active Sessions
 This report simply shows the number of active sessions (or active users) per second during the simulation:
 
---> Insert Screenshot <--
+![Active Sessions Report](img/active_sessions_basic_usage.png)
 
 >Note: As we will see in [Advanced Usage](Advanced-Usage), there might be several sessions corresponding to the different scenarios used in the simulation.
 
 ### Number of Requests per Second
 This report shows the number of requests per second that Gatling sent to your application. This gives you an idea of the load that was generated during the simulation.
 
---> Insert Screenshot <--
+![Requests per Second Report](img/requests_basic_usage.png)
 
 ### Request Details
 These reports contain 3 charts and some statistics about the request they present:
 
---> Insert Screenshot <--
+![Request Details Report](img/req_details_basic_usage.png)
 
 The first one shows the indicators, a simple chart that gives you a sneak peek of the responsiveness of this request.
 
