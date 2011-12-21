@@ -10,6 +10,31 @@ Gatling was born from the observation that the commonly used stress test tools d
 * JMeter cannot take that much load (strange, isn't it ?), we have to make a cluster of JMeters and monitor the application AND the tool to be sure that the failure doesn't come from JMeter...
 * The Grinder failed because of a memory leak, it's too hard to debug when you're not a Python developer...
 
+## So, why use Gatling?
+
+### Gatling is efficient :
+Gatling use actors and async IO, so it's far more efficient that one-thread-per-user based solutions.
+It give more accurate results with far less memory and CPU usage?
+What's the point in having to run the stress tool with more horse power than the target application?!
+
+### Gatling scripts are elegant and concise :
+Scenario scripts should be written in a concise and user-friendly manner so that they can be handled by a version control system.
+Why is that? Because performing perfmance tests should be part of the release process, so a version of a scenario is to be bound to a version of the application sources, and one should be able to perform diffs between versions.
+This can't be achieved if the script are actually huge dumps of XML that can't only be read from a specific GUI.
+Gatling provides a concise, elegant and easy to learn syntax.
+
+### Gatling scripts are code :
+The standard DSL should be sufficient for most use cases.
+However, this DSL is actually written in Scala, on top of an open functional API.
+As a consequence, it can be easily extended with very few basic knowledge, no need to be a Scala hacker.
+
+### Gatling charts are meaningful
+We try our best to provide charts with meaningful information and will continue to do so with regards to user feedback.
+These charts use javascripts libraries to give a rich user experience.
+
+### Gatling is free
+Even if Gatling is not fully open source (due to dependencies licencing matters), it's completely free of charge!
+
 ## User scenarios
 
 Gatling isn't just a stress tool that sends load to your application. The aim of Gatling is to provide results that mean something: knowing that my application can handle 3000 users doing these actions is better than knowing that it can handle 300 requests per second.
