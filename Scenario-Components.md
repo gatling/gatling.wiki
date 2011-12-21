@@ -1,6 +1,6 @@
 Reference of the different components available to write scenarios with Gatling.
 
-If you are looking for the captures and checks reference, see [this page](Captures-Checks-Reference)
+If you are looking for the checks reference, see [this page](Checks-Reference)
 
 ## scenario
 
@@ -8,7 +8,7 @@ This method is the first one of a scenario. It declares a new scenario with a na
 
     scenario("My Scenario")
 
-You can use any character in the name of the scenario except tabulations: **\t**.
+You can use any character in the name of the scenario **_except_** tabulations: **\t**.
 
 >Note that the method `chain` used in loops and conditional statements can be seen as an anonymous scenario
 
@@ -36,7 +36,7 @@ This method is used to execute an action. Actions are usually requests (HTTP, LD
 
 Any action that will be executed will be called with exec.
 
->Apart from actions, exec can take a function (Session => Unit) as argument. Using this function, you can set a value in the context between two actions, eg: `exec( (s: Session) => s.setAttribute("myKey", "myValue") )`
+>Apart from actions, exec can take a function (Session => Unit) as argument. Using this function, you can set a value in the session between two actions, eg: `exec( (s: Session) => s.setAttribute("myKey", "myValue") )`
 
 ## pause
 
@@ -56,7 +56,7 @@ When a user sees a page he/she often reads what is shown and then chooses to cli
 
 ## doIf
 
-Gatling's DSL has conditional execution support. If you want to execute a specific chain of actions, you can do so using the doIf method. It will check if a value in the session equals the one you specified:
+Gatling's DSL has conditional execution support. If you want to execute a specific chain of actions only when some condition is satisfied, you can do so using the doIf method. It will check if a value in the session equals the one you specified:
 
     doIf("${myKey}", "myValue",
         chain.exec( http("...") ... ) // executed if the session value stored in "myKey" equals "myValue"
