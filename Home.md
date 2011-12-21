@@ -42,11 +42,11 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 ## Developing Gatling
 
-As Gatling is an Open Source project, some developers might want to contribute new features. To help them understand how Gatling works, we try to document the whole application, particularly the APIs that were created to extend Gatling easily.
+As Gatling is an Open Source project, you, as a developer might want to contribute new features. To help you understand how Gatling works and how to modify the code, we gathered as much documentation as possible here. 
 
 ### General information
 * [Development Environment](wiki/Development-Environment) - All you need to develop Gatling
-* [Gatling's Architecture](wiki/Gatling-Architecture)
+* [Gatling's Architecture](wiki/Gatling-Architecture) - A sneak peek to the organization of the code
 
 ### APIs
 * Checks API
