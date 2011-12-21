@@ -5,11 +5,11 @@ As we chose to push Gatling on Github, it is likely that other people will want 
 * Java Development Kit 6 or later.
 * Git 1.7 or later. (really ? ;))
 * Eclipse 3.6 (Helios) or later. We recommend Eclipse 3.7 (Indigo) as the Maven integration is better.
-* Scala IDE plugin. Update Site: [http://download.scala-ide.org/releases-29/stable/site](http://download.scala-ide.org/releases-29/stable/site)
+* Scala IDE plugin. Update Site: http://download.scala-ide.org/releases-29/stable/site
 * Maven Integration for Eclipse Plugin. Update Site:
  * Eclipse 3.7: Indigo Update Site > Collaboration > m2e
- * Eclipse 3.6: [http://m2eclipse.sonatype.org/sites/m2e](http://m2eclipse.sonatype.org/sites/m2e)
-* Maven Integration for Scala Plugin. Update Site: [http://alchim31.free.fr/m2e-scala/update-site](http://alchim31.free.fr/m2e-scala/update-site)
+ * Eclipse 3.6: http://m2eclipse.sonatype.org/sites/m2e
+* Maven Integration for Scala Plugin. Update Site: http://alchim31.free.fr/m2e-scala/update-site
 
 ## Importing Project into Eclipse
 
@@ -25,11 +25,9 @@ Once every software is installed, you can import Gatling project into Eclipse. D
 
 Gatling is made to run as a standalone program, thus most users will want to download a tarball containing all the binaries required to execute Gatling.
 
-As a developer, you'd like to run Gatling from Eclipse, sparing the long process of tarball creation. These are the steps required:
+As a developer, you'll want to run Gatling from Eclipse, sparing the long process of tarball creation. These are the steps required:
 
-`GATLING_HOME` is, from a developer point of view, the folder in which you'll find the folders: assets, bin, results, etc.
-
-It could be defined as follows: `GATLING_HOME=${where-you-cloned-gatling}/gatling/gatling-bundle/src/main/assembly/assembly-structure`
+>Note: `GATLING_HOME` is, from a developer point of view, the folder in which you'll find the folders: assets, bin, results, etc. It could be defined as follows: `GATLING_HOME=${where-you-cloned-gatling}/gatling/gatling-bundle/src/main/assembly/assembly-structure`
 
 1. Create a new **running configuration** in the _Scala Application_ category
 2. Choose a name, _Gatling_ is a good one
@@ -41,7 +39,8 @@ It could be defined as follows: `GATLING_HOME=${where-you-cloned-gatling}/gatlin
     -XX:+UseParNewGC  -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:SurvivorRatio=8 
     -XX:MaxTenuringThreshold=1 -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly
 5. Set `GATLING_HOME` in the environment tab
-6. Ready to launch !
+6. Add the folder `$GATLING_HOME/conf` to the classpath **before** `gatling-app`
+7. Ready to launch !
 
 ## Going further
 
