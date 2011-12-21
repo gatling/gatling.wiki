@@ -53,7 +53,7 @@ To do so, we can use the `saveAs(sessionKey: String)` method; it will save the v
 
     /* Old Scenario */                                      |  /* New Scenario */
     -------------------------------------------------------------------------------------------------------
-    feed(csv("user_information.csv"))                      |  feed(csv("user_credentials.csv"))
+    feed(csv("user_information.csv"))                       |  feed(csv("user_credentials.csv"))
     ...                                                     |  ...
     .check(                                                 |  .check(
       regex("""<td class="number">ACC${account_id}</td>""") |    regex("""<td class="number">ACC(\d+)</td>""")
