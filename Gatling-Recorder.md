@@ -125,6 +125,14 @@ To add a tag, fill in the text field provided and press the `Add` button. After 
 
 >**Example:** `TAG | my tag`
 
+### Secured hosts requiring accepting a certificate
+
+The window lists all the hosts that might require accepting a certificate.
+
+The browser will automatically prompt asking for accepting the certificate for the main url. However, it won't for the resources loaded in the page, such as images hosted on a external CDN.
+
+In this case, you have to copy and go to this url so that the browser can prompt for accepting the certificate. You then have to restart recording from scratch.
+
 ### Clear
 The `Clear` button removes all logged events. It allows you to restart the recording from scratch.
 
