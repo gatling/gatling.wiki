@@ -59,14 +59,14 @@ All we have to do now is to play our scenario on our application. Gatling Record
 
 >Note: Try to act as a user, don't jump from one page to another without taking the time to read; this will make your scenario closer to real user behavior.
 
-When you have finished to play the scenario, you can click on `Stop`, and your first Gatling scenario will be created by the recorder. Its name will be `SimulationYYYYMMDDHHMMSS@default_txt.txt`
+When you have finished to play the scenario, you can click on `Stop`, and your first Gatling scenario will be created by the recorder. Its name will be `YYYYMMDDHHMMSS_scenario@default_txt.txt`
 
 The structure of the file name is and **must** be the following:
 
-    SimulationYYYYMMDDHHMMSS  @   default_txt      .      txt
-    ------------------------      -----------             ---
-                 |                      |                  |
-         Simulation Group        Simulation Name     Simulation Type
+    YYYYMMDDHHMMSS_scenario  @   default_txt      .      txt
+    -----------------------      -----------             ---
+                 |                     |                  |
+         Simulation Group       Simulation Name     Simulation Type
 
 * The simulation group allows you to group simulations by tested application for example
 * The simulation name allows you to find and execute the simulation easily
