@@ -5,11 +5,11 @@ As we chose to push Gatling on Github, it is likely that other people will want 
 * Java Development Kit 6 or later.
 * Git 1.7 or later. (really ? ;))
 * Eclipse 3.6 (Helios) or later. We recommend Eclipse 3.7 (Indigo) as the Maven integration is better.
-* Scala IDE plugin. Update Site: http://download.scala-ide.org/releases-29/2.0.0-beta
+* Scala IDE plugin. Update Site: [http://download.scala-ide.org/releases-29/stable/site](http://download.scala-ide.org/releases-29/stable/site)
 * Maven Integration for Eclipse Plugin. Update Site:
  * Eclipse 3.7: Indigo Update Site > Collaboration > m2e
- * Eclipse 3.6: http://m2eclipse.sonatype.org/sites/m2e
-* Maven Integration for Scala Plugin. Update Site: http://alchim31.free.fr/m2e-scala/update-site/
+ * Eclipse 3.6: [http://m2eclipse.sonatype.org/sites/m2e](http://m2eclipse.sonatype.org/sites/m2e)
+* Maven Integration for Scala Plugin. Update Site: [http://alchim31.free.fr/m2e-scala/update-site](http://alchim31.free.fr/m2e-scala/update-site)
 
 ## Importing Project into Eclipse
 
