@@ -12,9 +12,10 @@ The launch scripts set up JVM options that may only be available since latest JD
 
 ## Installing Gatling
 
-Installation of Gatling is done in one step:
+Installation of Gatling is done in two steps:
 
 1. Unzip the downloaded bundle to a folder of your choice.
+2. Add **execution** right on bin/gatling.sh (Unix only): `chmod +x bin/gatling.sh`
 
 >**Windows users**: we recommend that you do not put Gatling in _Programs_ folder as there might be permission issues.
 
