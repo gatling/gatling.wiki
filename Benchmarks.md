@@ -22,12 +22,11 @@ Tomcat was run with specific JVM options:
 
 To make the benchmark as efficient as possible, we used the injector on two different environments:
 
-* A computer equipped with a hyper-threaded quad-core processor and 6Go RAM.
-* A virtual machine with a dual-core processor and 2.5Go RAM.
-
+* A desktop class computer equipped with a hyper-threaded quad-core processor and 6Go RAM.
+* A laptop class computer equipped with a dual-core processor and 4Go RAM.
 
 ### The Simulation
-Our scenario is as following:
+Our scenario is the following:
 
 1. The user accesses to the login page
 2. The user enters its credentials and logs in
@@ -42,16 +41,16 @@ Our scenario is as following:
 11. The user logs out
 12. The user is redirected to the login page
 
-The resulting simulation, with 1200 users and a ramp of 200s, should be 616 seconds (10'16") long (without the average response time).
+The resulting simulation, with 1500 users and a ramp of 200s, should be 716 seconds (11'56") long (without the average response time).
 
 ## Gatling's results
 The first step was to create the scenario. You can see it here, to appreciate its simplicity.
 
 Once the simulation finished, we measured its duration and got the following results:
 
-                        |    OS   |    VM   |   Theoretical duration |
-    --------------------|---------|---------|------------------------|
-    Simulation duration |  10'16" |  10'17" |          10'16"        |
+                        | Desktop | Laptop |   Theoretical duration |
+    --------------------|---------|--------|------------------------|
+    Simulation duration |  10'16" | 10'17" |          11'56"        |
 
 As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one.
 
