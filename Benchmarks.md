@@ -4,9 +4,11 @@ On this page, we will provide data that shows why we made Gatling, and why we th
 
 ## The Test Protocol
 ### The Tested Application
-The tested application is the same as the application hosted on CloundFoundry. It's an e-banking application developed by [eBusiness Information](http://www.ebusinessinformation.fr/), [Excilys Group](http://www.excilys.com). Indeed, it was developed with performance and code quality in mind, which lead to an quite fast and responsive application. It is available here on [Github](https://github.com/excilys/excilys-bank).
+The tested application is the same as the application hosted on CloundFoundry. It's an e-banking application developed by [eBusiness Information](http://www.ebusinessinformation.fr/), [Excilys Group](http://www.excilys.com). Indeed, it was developed with performance and code quality in mind, which lead to a quite fast and responsive application. It is available here on [Github](https://github.com/excilys/excilys-bank).
 
-We haven't used our hosted application on CloudFoundry for different reasons; principally to avoid the bandwidth dispersion. The computer which plays the role of the host has the same configuration as the computer which uses the injector (hyper-threaded quad-core processor @ 2.80Ghz & 6Go RAM). The application was the same, except the number of users, and was deployed on an Apache Tomcat 7. The database was a PostgreSQL in version 7 and was reinitialized after each run.
+We haven't used our hosted application on CloudFoundry for different reasons; principally to avoid the bandwidth dispersion. 
+
+The computer which plays the role of the host has the same configuration as the computer which uses the injector (hyper-threaded quad-core processor @ 2.80Ghz & 6Go RAM). The application was the same, except the number of users, and was deployed on an Apache Tomcat 7. The database was a PostgreSQL in version 7 and was reinitialized after each run.
 
 Tomcat was run with specific JVM options:
 
@@ -20,7 +22,7 @@ Tomcat was run with specific JVM options:
 
 ### The Injector Machine Configurations
 
-To make the benchmark as efficient as possible, we used the injector on two different environments:
+To make the benchmark as representative as possible, we used the injector on two different configurations:
 
 * A desktop class computer equipped with a hyper-threaded quad-core processor and 6Go RAM.
 * A laptop class computer equipped with a dual-core processor and 4Go RAM.
