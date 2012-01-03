@@ -1,34 +1,33 @@
 Gatling is brand new, but why would you choose it? After all, there are lots of tools out there that are well known: JMeter, LoadUI, The Grinder, Tsung, etc.
 
-On this page, we will provide data that shows why we made Gatling, and why we think you should use it.
+This page, provides data that shows why we made Gatling, and why we think you should use it.
 
 ## The Test Protocol
 ### The Tested Application
-The tested application is the same as the application hosted on CloundFoundry. It's an e-banking application developed by [eBusiness Information](http://www.ebusinessinformation.fr/), [Excilys Group](http://www.excilys.com). Indeed, it was developed with performance and code quality in mind, which lead to a quite fast and responsive application. It is available here on [Github](https://github.com/excilys/excilys-bank).
+The tested application is the same as the one from our documentation (which was hosted on [CloudFoundry](http://excilys-bank-web.cloudfoundry.com)). It's an e-banking application developed by [eBusiness Information](http://www.ebusinessinformation.fr/), [Excilys Group](http://www.excilys.com). It was developed with performance and code quality in mind, which lead to a quite fast and responsive application. It is available here on [Github](https://github.com/excilys/excilys-bank).
 
-We haven't used our hosted application on CloudFoundry for different reasons; principally to avoid the bandwidth dispersion. 
+To be able to test the different stress tools with the best conditions possible, the tests were made in a private gigabit network. The tested application has been deployed on Apache Tomcat 7 with a PostgreSQL 9.1 database reset after each run. 
 
-The computer which plays the role of the host has the same configuration as the computer which uses the injector (hyper-threaded quad-core processor @ 2.80Ghz & 6Go RAM). The application was the same, except the number of users, and was deployed on an Apache Tomcat 7. The database was a PostgreSQL in version 7 and was reinitialized after each run.
+All of this was installed on a Dell desktop class computer with an hyper-threaded quad-core processor @ 2.80GHz and 6GB of RAM.
 
-Tomcat was run with specific JVM options:
+### Injector Computer Configurations
 
-    -XX:+UseThreadPriorities -XX:ThreadPriorityPolicy=42
-    -Xms512M -Xmx512M -Xmn100M -Xss128k
-    -XX:+HeapDumpOnOutOfMemoryError -XX:+AggressiveOpts
-    -XX:+OptimizeStringConcat -XX:+UseFastAccessorMethods
-    -XX:+UseParNewGC -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled
-    -XX:SurvivorRatio=8 -XX:MaxTenuringThreshold=1 -XX:CMSInitiatingOccupancyFraction=75
-    -XX:+UseCMSInitiatingOccupancyOnly
+To make the benchmark as representative as possible, we used the injectors on two different configurations:
 
-### The Injector Machine Configurations
+* A desktop class computer equipped with an Intel Xeon W3520 @ 2.67GHz @ 2.80GHz (4 cores + Hyper Threading) and 6Go RAM.
+* A laptop class computer equipped with an Intel Core 2 Duo P8600 @ 2.40GHz (2 cores) and 4Go RAM.
 
-To make the benchmark as representative as possible, we used the injector on two different configurations:
+>Note: Each configuration will be referenced by either **Desktop** or **Laptop** in the results
 
-* A desktop class computer equipped with a hyper-threaded quad-core processor and 6Go RAM.
-* A laptop class computer equipped with a dual-core processor and 4Go RAM.
+### The Simulations
 
-### The Simulation
-Our scenario is the following:
+Two simulations have been used to test the injectors; both simulations use the scenario defined below, the same ramp (200 seconds) and a different number of users: 1500 or 2000. 
+
+Pauses in the scenario represent a duration of 518s. There are 184 requests executed in the scenario, with a mean response time of 14ms, this represents a duration of 3s approximately.
+
+The theoretical simulation duration is then **721s (12'01")**
+
+The scenario is the following:
 
 1. The user accesses to the login page
 2. The user enters its credentials and logs in
@@ -42,8 +41,6 @@ Our scenario is the following:
 10. The user is then redirected to its account list
 11. The user logs out
 12. The user is redirected to the login page
-
-The resulting simulation, with 1500 users and a ramp of 200s, should be 716 seconds (11'56") long (without the average response time).
 
 ## Gatling's results
 The first step was to create the scenario. You can see it here, to appreciate its simplicity.
