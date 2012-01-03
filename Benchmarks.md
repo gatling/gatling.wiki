@@ -57,8 +57,8 @@ The simulations have been run without any problem, their results are shown below
 
 App    | Nb of Users | Allocated Memory | Theoretical duration | Desktop | Laptop |
 ------ |-------------|------------------|----------------------|---------|--------|
-Normal |    1500     |      512 MB      |  12'00"  |  12'02" **(+0'01")** | 12'00" **(+0'00")** |
-Normal |    2000     |      512 MB      |  12'00"  |  12'03" **(+0'02")** | 12'03" **(+0'02")** |
+Normal |    1500     |      512 MB      |  12'00"  |  12'02" **(+0'02")** | 12'00" **(+0'00")** |
+Normal |    2000     |      512 MB      |  12'02"  |  12'03" **(+0'01")** | 12'03" **(+0'01")** |
 
 As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one which is what we, as Gatling developers, wanted to achieve.
 
