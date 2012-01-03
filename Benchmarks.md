@@ -42,16 +42,16 @@ The theoretical simulation duration is then **720s (12'00")**. The more the stre
 12. The user is redirected to the login page
 
 ## Gatling's results
-The first step was to create the scenario. You can see it [here](http://put-a-link-here), to appreciate its simplicity.
+Gatling's simulation has been created using [Gatling Recorder](Gatling-Recorder) and modified by the testers afterwards. You can see the result [here](http://add-a-link-to-the-simulation-here).
 
-Once the simulation finished, we measured its duration and got the following results:
+The simulations have been run without any problem, their results are shown below:
 
     Application | Nb of Users | Allocated Memory |      Desktop         |      Laptop         |
     ------------|-------------|------------------|----------------------|---------------------|
         APP1    |     1500    |      512 MB      |  12'02" **(+0'01")** | 12'00" **(+0'00")** |
         APP1    |     2000    |      512 MB      |  12'03" **(+0'02")** | 12'03" **(+0'02")** |
 
-As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one.
+As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one which is what we, as Gatling developers, wanted to achieve.
 
 ## Gatling vs. JMeter
 
@@ -59,24 +59,26 @@ As you can see, the duration of the simulation run by Gatling is almost identica
 JMeter is an Apache project currently available in version 2.5.1. It is one of the most popular stress tool. It's user interface is based solely on a rich GUI.
 
 ### User Experience
-The testers, new to both Gatling and JMeter found that JMeter was harder to learn and use than Gatling to create the scenarios, in spite of the use of a proxy for both tools.
+The testers, new to both Gatling and JMeter found that JMeter was harder to learn and use than Gatling to create the simulations, despite the use of a proxy.
 
-Having a GUI seems to be an advantage over scripts or even code. The problem with JMeter's GUI is its richness: functionalities are hard to find.
+Having a GUI seems to be an advantage over scripts or even code. But the problem with JMeter's GUI is its richness: functionalities are too hard to find.
 
 ### JMeter's results
-JM
+JMeter creates one thread per user simulated. If there is not enough memory allocated to the JVM, it can crash trying to create these threads. For instance, JMeter could not run 1500 users with 512 MB (what was used for Gatling even with 2000 users); OutOfMemoryErrors are recorded in the table as **OOM**.
+
+Another problem occurred with the 2000 users simulations; it seems that JMeter can not simulate more than 1514 users independently from the memory that was allocated to the JVM. These reached user limits are recorded as **UL** in the table.
+
+To be able to run a simulation with 2000 users, we had to use the cluster mode of JMeter. It consists in launching several nodes, two in our case, each node executing half of the users. Using 2 nodes worked but it needs 5 commands to be run at the same time, makes use of jmeter as a server; this already is advanced usage of JMeter for a simple simulation which needs to run more than 1514 users.
 
     Application | Nb of Users | Nodes | Allocated Memory |      Desktop         |      Laptop          |
     ------------|-------------|-------|------------------|----------------------|----------------------|
         APP1    |     1500    |   1   |     512 MB       |        **OOM**       |        **OOM**       |
         APP1    |     1500    |   1   |     768 MB       |  12'02" **(+0'01")** | 12'05" **(+0'05")**  |
-        APP1    |     2000    |   1   |     768 MB       |          NT          |         **KO**       |
-        APP1    |     2000    |   1   |    1024 MB       |          NT          |         **KO**       |
-        APP1    |     2000    |   1   |    1536 MB       |          NT          |         **KO**       |
-        APP1    |     2000    |   1   |    2048 MB       |          NT          |         **KO**       |
+        APP1    |     2000    |   1   |     768 MB       |          NT          |         **UL**       |
+        APP1    |     2000    |   1   |    1024 MB       |          NT          |         **UL**       |
+        APP1    |     2000    |   1   |    1536 MB       |          NT          |         **UL**       |
+        APP1    |     2000    |   1   |    2048 MB       |          NT          |         **UL**       |
         APP1    |     2000    |   2   |   2x768 MB       |  12'08" **(+0'08")** | 32'19" **(+20'19")** |
-
->Note: **KO** means that the run simulation was not what we wanted; for instance, the number of run users was 1514 and not 2000.
 
 >Note: NT means Not Tested. When we saw that JMeter couldn't launch more than 1514 users with one node, we skipped these simulations.
 
