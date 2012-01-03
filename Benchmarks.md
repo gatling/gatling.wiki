@@ -23,12 +23,11 @@ To make the benchmark as representative as possible, we used the injectors on tw
 
 Two simulations have been used to test the injectors; both simulations use the scenario defined below, the same ramp (200 seconds) and a different number of users: 1500 or 2000. 
 
-Pauses in the scenario represent a duration of 518s. There are 184 requests executed in the scenario, with a mean response time of 14ms, this represents a duration of 3s approximately.
+Pauses in the scenario represent a duration of 518s. There are 184 requests executed in the scenario, with a mean response time of 14ms, this represents a duration of 2s approximately.
 
-The theoretical simulation duration is then **721s (12'01")**
+The theoretical simulation duration is then **720s (12'00")**. The more the stress tool's simulation duration is close to this value, the more it is accurate.
 
-The scenario is the following:
-
+#### The scenario
 1. The user accesses to the login page
 2. The user enters its credentials and logs in
 3. The user is redirected to its accounts list
@@ -43,37 +42,45 @@ The scenario is the following:
 12. The user is redirected to the login page
 
 ## Gatling's results
-The first step was to create the scenario. You can see it here, to appreciate its simplicity.
+The first step was to create the scenario. You can see it [here](http://put-a-link-here), to appreciate its simplicity.
 
 Once the simulation finished, we measured its duration and got the following results:
 
-                        | Desktop | Laptop |   Theoretical duration |
-    --------------------|---------|--------|------------------------|
-    Simulation duration |  10'16" | 10'17" |          11'56"        |
+    Application | Nb of Users |      Desktop         |      Laptop         |
+    ------------|-------------|----------------------|---------------------|
+        APP1    |     1500    |  12'02" **(+0'01")** | 12'00" **(+0'00")** |
+        APP1    |     2000    |  12'03" **(+0'02")** | 12'03" **(+0'02")** |
 
 As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one.
 
 ## Gatling vs. JMeter
 
 ### JMeter
-JMeter is an Apache project currently available in version 2.5. It is one of the most popular stress tool. It's user interface is based solely on a rich GUI.
+JMeter is an Apache project currently available in version 2.5.1. It is one of the most popular stress tool. It's user interface is based solely on a rich GUI.
 
 ### User Experience
-This scenario has been created for JMeter and Gatling. First notable difference, the Gatling script takes about 120 lines while the JMeter one is about 750 lines long. 
-
-Our testers, new to both Gatling and JMeter found that JMeter was harder to learn and use than Gatling to create the scenarios, in spite of the use of a proxy for both tools.
+The testers, new to both Gatling and JMeter found that JMeter was harder to learn and use than Gatling to create the scenarios, in spite of the use of a proxy for both tools.
 
 Having a GUI seems to be an advantage over scripts or even code. The problem with JMeter's GUI is its richness: functionalities are hard to find.
 
 ### JMeter's results
-Once the simulation finished, we measured its duration and got the following results:
+JM
 
-                        |    OS   |    VM   |   Theoretical duration |
-    --------------------|---------|---------|------------------------|
-    JMeter with 2 nodes |  10'19" |  32'26" |          10'16"        |
-    Gatling             |  10'16" |  10'17" |          10'16"        |
+    Application | Nb of Users | Nodes | Allocated Memory |      Desktop         |      Laptop          |
+    ------------|-------------|-------|------------------|----------------------|----------------------|
+        APP1    |     1500    |   1   |     512 MB       |        **OOM**       |        **OOM**       |
+        APP1    |     1500    |   1   |     768 MB       |  12'02" **(+0'01")** | 12'05" **(+0'05")**  |
+        APP1    |     2000    |   1   |     768 MB       |          NT          |         **KO**       |
+        APP1    |     2000    |   1   |    1024 MB       |          NT          |         **KO**       |
+        APP1    |     2000    |   1   |    1536 MB       |          NT          |         **KO**       |
+        APP1    |     2000    |   1   |    2048 MB       |          NT          |         **KO**       |
+        APP1    |     2000    |   2   |   2x768 MB       |  12'08" **(+0'08")** | 32'19" **(+20'19")** |
 
-As you can see, the duration of the simulation run by JMeter on a powerful machine is quite good, even if we can see the beginning of a time drift. As a matter of fact, the drift got really bigger on a less powerful machine: more than 22 minutes late!
+>Note: **KO** means that the run simulation was not what we wanted; for instance, the number of run users was 1514 and not 2000.
+
+>Note: NT means Not Tested. When we saw that JMeter couldn't launch more than 1514 users with one node, we skipped these simulations.
+
+As you can see, the duration of the simulation run by JMeter on a powerful machine is quite good, even if we can see the beginning of a time drift when the number of users increases. As a matter of fact, the drift gets really bigger on a less powerful machine: more than 20 minutes late!
 
 ### Conclusions
-JMeter can load test your application, no doubts about it; it has helped many people for many years. The problem with JMeter is the validity of the results. You might think that everything went well, your application handled the 1200 users without crashing. But the time drift of JMeter - due to the 1 user = 1 Thread paradigm - led to a perceived load smaller than what you expected before launching the simulation.
+JMeter can load test your application, no doubts about it; it has helped many people for many years. The problem with JMeter is the validity of the results. You might think that everything went well, your application handled the 1200 users without crashing. But the time drift of JMeter - due to the 1 user = 1 Thread paradigm - led to a load smaller than what you expected before launching the simulation.
