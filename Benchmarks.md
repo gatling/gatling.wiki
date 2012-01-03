@@ -6,9 +6,16 @@ This page, provides data that shows why we made Gatling, and why we think you sh
 ### The Tested Application
 The tested application is the same as the one from our documentation (which was hosted on [CloudFoundry](http://excilys-bank-web.cloudfoundry.com)). It's an e-banking application developed by [eBusiness Information](http://www.ebusinessinformation.fr/), [Excilys Group](http://www.excilys.com). It was developed with performance and code quality in mind, which lead to a quite fast and responsive application. It is available here on [Github](https://github.com/excilys/excilys-bank).
 
-To be able to test the different stress tools with the best conditions possible, the tests were made in a private gigabit network. The tested application has been deployed on Apache Tomcat 7 with a PostgreSQL 9.1 database reset after each run. 
+To be able to test the different stress tools with the best conditions possible, the tests were made in a private gigabit network. The tested applications have been deployed on Apache Tomcat 7 with a PostgreSQL 9.1 database reset after each run. 
 
 All of this was installed on a Dell desktop class computer with an hyper-threaded quad-core processor @ 2.80GHz and 6GB of RAM.
+
+In the following benchmarks, we will use two versions of the same application:
+
+* Normal - The application as is
+* Lagged - The same application with a filter executing a `Thread.sleep(500)` to increase the response time
+
+>Note: Increasing the response time allows us to see how the stress tool reacts under heavy load.
 
 ### Injector Computer Configurations
 
@@ -23,9 +30,11 @@ To make the benchmark as representative as possible, we used the injectors on tw
 
 Two simulations have been used to test the injectors; both simulations use the scenario defined below, the same ramp (200 seconds) and a different number of users: 1500 or 2000. 
 
-Pauses in the scenario represent a duration of 518s. There are 184 requests executed in the scenario, with a mean response time of 14ms, this represents a duration of 2s approximately.
+Pauses in the scenario represent a duration of 518s. 
 
-The theoretical simulation duration is then **720s (12'00")**. The more the stress tool's simulation duration is close to this value, the more it is accurate.
+There are 184 requests executed in the scenario, the response time of each request is important in the computation of the theoretical duration of the simulation. Therefore, this duration will be computed for each simulation.
+
+The more the stress tool's simulation duration is close to the theoretical duration of the simulation, the more it is accurate.
 
 #### The scenario
 1. The user accesses to the login page
@@ -46,10 +55,10 @@ Gatling's simulation has been created using [Gatling Recorder](Gatling-Recorder)
 
 The simulations have been run without any problem, their results are shown below:
 
-    Application | Nb of Users | Allocated Memory |      Desktop         |      Laptop         |
-    ------------|-------------|------------------|----------------------|---------------------|
-        APP1    |     1500    |      512 MB      |  12'02" **(+0'01")** | 12'00" **(+0'00")** |
-        APP1    |     2000    |      512 MB      |  12'03" **(+0'02")** | 12'03" **(+0'02")** |
+App    | Nb of Users | Allocated Memory | Theoretical duration | Desktop | Laptop |
+------ |-------------|------------------|----------------------|---------|--------|
+Normal |    1500     |      512 MB      |  12'00"  |  12'02" **(+0'01")** | 12'00" **(+0'00")** |
+Normal |    2000     |      512 MB      |  12'00"  |  12'03" **(+0'02")** | 12'03" **(+0'02")** |
 
 As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one which is what we, as Gatling developers, wanted to achieve.
 
@@ -72,13 +81,13 @@ To be able to run a simulation with 2000 users, we had to use the cluster mode o
 
     Application | Nb of Users | Nodes | Allocated Memory |      Desktop         |      Laptop          |
     ------------|-------------|-------|------------------|----------------------|----------------------|
-        APP1    |     1500    |   1   |     512 MB       |        **OOM**       |        **OOM**       |
-        APP1    |     1500    |   1   |     768 MB       |  12'02" **(+0'01")** | 12'05" **(+0'05")**  |
-        APP1    |     2000    |   1   |     768 MB       |          NT          |         **UL**       |
-        APP1    |     2000    |   1   |    1024 MB       |          NT          |         **UL**       |
-        APP1    |     2000    |   1   |    1536 MB       |          NT          |         **UL**       |
-        APP1    |     2000    |   1   |    2048 MB       |          NT          |         **UL**       |
-        APP1    |     2000    |   2   |   2x768 MB       |  12'08" **(+0'08")** | 32'19" **(+20'19")** |
+       Normal   |     1500    |   1   |     512 MB       |        **OOM**       |        **OOM**       |
+       Normal   |     1500    |   1   |     768 MB       |  12'02" **(+0'01")** | 12'05" **(+0'05")**  |
+       Normal   |     2000    |   1   |     768 MB       |          NT          |         **UL**       |
+       Normal   |     2000    |   1   |    1024 MB       |          NT          |         **UL**       |
+       Normal   |     2000    |   1   |    1536 MB       |          NT          |         **UL**       |
+       Normal   |     2000    |   1   |    2048 MB       |          NT          |         **UL**       |
+       Normal   |     2000    |   2   |   2x768 MB       |  12'08" **(+0'08")** | 32'19" **(+20'19")** |
 
 >Note: NT means Not Tested. When we saw that JMeter couldn't launch more than 1514 users with one node, we skipped these simulations.
 
