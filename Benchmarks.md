@@ -46,10 +46,10 @@ The first step was to create the scenario. You can see it [here](http://put-a-li
 
 Once the simulation finished, we measured its duration and got the following results:
 
-    Application | Nb of Users |      Desktop         |      Laptop         |
-    ------------|-------------|----------------------|---------------------|
-        APP1    |     1500    |  12'02" **(+0'01")** | 12'00" **(+0'00")** |
-        APP1    |     2000    |  12'03" **(+0'02")** | 12'03" **(+0'02")** |
+    Application | Nb of Users | Allocated Memory |      Desktop         |      Laptop         |
+    ------------|-------------|------------------|----------------------|---------------------|
+        APP1    |     1500    |      512 MB      |  12'02" **(+0'01")** | 12'00" **(+0'00")** |
+        APP1    |     2000    |      512 MB      |  12'03" **(+0'02")** | 12'03" **(+0'02")** |
 
 As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one.
 
