@@ -24,7 +24,7 @@ When done, the configuration interface will appear, allowing you to set the diff
 ### Local ports
 The recorder can log HTTP and HTTPS requests, therefore, it can listen on two ports, one for each protocol.
 
-**_<a name="browser_config"></a>Configuring your browser_**
+**_Configuring your browser <a name="browser-config">#</a>_**
 
 To use the recorder, you have to configure your browser so that it uses the recorder as a proxy. To do so, use the "Settings" menu of the browser.
 
