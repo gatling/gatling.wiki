@@ -44,7 +44,7 @@ Once launched, you get the following graphical interface, which shows the config
 
 After configuring the recorder, all you have to do is to start it and configure your browser to use Gatling Recorder's proxy.
 
->Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Gatling-Recorder#wiki-browser_config).
+>Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Gatling-Recorder#wiki-browser-config).
 
 ### Recording the scenario
 All we have to do now is to play our scenario on our application. Gatling Recorder will log every useful request. This is what we have done:
