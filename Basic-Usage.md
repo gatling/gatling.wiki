@@ -29,7 +29,7 @@ To test the performance of this application, we'd like to create scenarios repre
 Now that we have decided what would be the common use of our application, we can create the scenario for Gatling.
 
 ## Gatling Recorder
-To ease the creation of scenarios, we will use Gatling Recorder, a tool provided with Gatling that allows you to record your actions on a web application and export them as Gatling scenarios.
+To ease the creation of scenarios, we will use [Gatling Recorder](Gatling-Recorder), a tool provided with Gatling that allows you to record your actions on a web application and export them as Gatling scenarios.
 
 This tool is launched with the following command:
 
@@ -44,7 +44,7 @@ Once launched, you get the following graphical interface, which shows the config
 
 After configuring the recorder, all you have to do is to start it and configure your browser to use Gatling Recorder's proxy.
 
->Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Gatling-Recorder).
+>Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Gatling-Recorder#wiki-browser_config).
 
 ### Recording the scenario
 All we have to do now is to play our scenario on our application. Gatling Recorder will log every useful request. This is what we have done:
@@ -103,7 +103,7 @@ Headers are declared as Scala Maps:
      )                    | )
 
 ### Scenario definition
-After the headers definition, you'll find the scenario definition. This definition has a name because you can define [several scenarios in the same simulation](Advanced-Usage); it is usually stored in a Scala value: `val scn = scenario("Name of my Scenario")...`
+After the headers definition, you'll find the scenario definition. This definition has a name because you can define [several scenarios in the same simulation](Advanced-Usage#wiki-multi-scenario); it is usually stored in a Scala value: `val scn = scenario("Name of my Scenario")...`
 
 The scenario structure is basically made of two methods: `exec` and `pause`. The first one is used to describe an action, usually a request sent to the tested application; the second one is used to simulate the thinking time of the user between pages. 
 
@@ -170,7 +170,7 @@ If you want to simulate 3 000 users, you don't want them to start at the same ti
 In our scenario, we will set a ramp of 10 seconds.
 
 ### Dynamic values with Feeders
-We have set our simulation to run 10 users, but they all use the same credentials. Wouldn't it be nice if every user could use its own credentials? Gatling provides a way to achieve this with Feeders. Feeders are CSV files containing all the values you want to use in your scenarios, for more information about how to use them, see [Concepts](Concepts).
+We have set our simulation to run 10 users, but they all use the same credentials. Wouldn't it be nice if every user could use its own credentials? Gatling provides a way to achieve this with Feeders. Feeders are CSV files containing all the values you want to use in your scenarios, for more information about how to use them, see [Concepts](Concepts#wiki-feeders).
 
 Here are the feeder we use and the modifications we made to our scenario:
 
@@ -198,9 +198,9 @@ Here are the feeder we use and the modifications we made to our scenario:
         .headers(headers_5)
     )
 
->Note: the ${...} expression are part of Gatling EL described in [Advanded Usage](Advanced-Usage).
+>Note: the ${...} expression are part of Gatling EL described in [Advanded Usage](Advanced-Usage#wiki-session).
 
->Note: We could have used `param("username")` as it is a shortcut for `.param("username", "${username}")` as explained in [Gatling HTTP Reference](Gatling-HTTP).
+>Note: We could have used `param("username")` as it is a shortcut for `.param("username", "${username}")` as explained in [Gatling HTTP Reference](Gatling-HTTP#wiki-post-parameters).
 
 ## Repeating actions
 Most of the users of web applications will repeat actions while navigating. To represent this behavior, Gatling brings **loops** to you. These loops can be conditioned by either a number of repetitions, a time limit or a condition:
@@ -214,7 +214,7 @@ Most of the users of web applications will repeat actions while navigating. To r
     OR
     .during(20, SECONDS) // Will repeat the actions for at least 20s
 
->Note: For more information about conditional loops, you can check the [reference](Scenario-Components).
+>Note: For more information about conditional loops, you can check the [reference](Scenario-Components#wiki-loop).
 
 In our scenario, we will set a loop with 5 iterations after the login:
 
@@ -238,7 +238,7 @@ In our scenario, we will set a loop with 5 iterations after the login:
     ).times(5)
 
 ## Running the simulation
-Great! We have completely defined our first scenario, now we want to run it with Gatling. To do so, all we have to do is to move the file in `$GATLING_HOME/user-files/simulations/` and run Gatling as seen in [Getting Started](Getting-Started).
+Great! We have completely defined our first scenario, now we want to run it with Gatling. To do so, all we have to do is to move the file in `user-files/simulations/` and run Gatling as seen in [Getting Started](Getting-Started).
 
 Choose your simulation and press **Enter** to run it! Here is what we did:
 
@@ -258,7 +258,7 @@ This report simply shows the number of active sessions (or active users) per sec
 
 ![Active Sessions Report](img/active_sessions_basic_usage.png)
 
->Note: As we will see in [Advanced Usage](Advanced-Usage), there might be several sessions corresponding to the different scenarios used in the simulation.
+>Note: As we will see in [Advanced Usage](Advanced-Usage#wiki-multi-scenario), there might be several sessions corresponding to the different scenarios used in the simulation.
 
 ### Number of Requests per Second
 This report shows the number of requests per second that Gatling sent to your application. This gives you an idea of the load that was generated during the simulation.
