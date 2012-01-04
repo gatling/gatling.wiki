@@ -76,7 +76,7 @@ HTTP protocol uses headers to exchange information between client and server tha
       // Overrides the Content-Type header
       .header("Content-Type", "application/json")
 
->**Note**: headers keys are defined as constants usable in the scenario, for example: CONTENT_TYPE. You can find a list [here](https://excilys.github.com/gatling/api/gatling-http/#com.excilys.ebi.gatling.http.Predef).
+>**Note**: headers keys are defined as constants usable in the scenario, for example: CONTENT_TYPE. You can find a list [here](http://excilys.github.com/gatling/api/gatling-http/#com.excilys.ebi.gatling.http.Predef$).
 
 >**Note**: There are two handful methods to help you deal with JSON requests and XML requests: `asJSON` and `asXML`. 
 
