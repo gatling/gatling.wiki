@@ -133,7 +133,7 @@ The third one lets you include the output of a template as the body of the reque
 
 >Note: Instead of `"myValue"`, you can use ELs to insert session values in your template: `Map("value" -> "${mySessionKey}")`
 
-### POST Parameters
+### POST Parameters <a href="#wiki-post-parameters" name="post-parameters">#</a>
 POST requests can have parameters defined in their body. This is typically used for form submission, where all the values are stored as POST parameters in the body of the request.
 
 To add such parameters to a POST request, you must use the method `param(key: String, value: String)` which is actually the same as `queryParam` in **terms of usage** (it has the same signatures).
