@@ -32,7 +32,7 @@ All checks presented in this page are at least single valued; some are also mult
 * `findAll` - this method changes the check into a multivalued one. It is not available on every check.
 
 ## Saving values
-Apart from their verification purpose, you can use checks to store values in the session. This is achieved using the `saveAs` method. This allows you to use these values later in your scenario, as explained [here](Advanced-Usage).
+Apart from their verification purpose, you can use checks to store values in the session. This is achieved using the `saveAs` method. This allows you to use these values later in your scenario, as explained [here](Advanced-Usage#wiki-session).
 
 Examples:
     
