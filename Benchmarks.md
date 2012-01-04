@@ -50,15 +50,28 @@ The more the stress tool's simulation duration is close to the theoretical durat
 11. The user logs out
 12. The user is redirected to the login page
 
+### The results
+For each simulation, we gathered specific information to try to explain what worked well, and what didn't during the simulation. The results will show:
+
+* The application on which the simulation was run (**Normal** or **Lagged**)
+* The number of users asked for the simulation
+* The memory allocated for the tool
+* The theoretical duration of the simulation (depending on the response times recorded during the simulation)
+* The simulation duration on the **Desktop** machine
+* The simulation duration on the **Laptop** machine
+
+
 ## Gatling's results
 Gatling's simulation has been created using [Gatling Recorder](Gatling-Recorder) and modified by the testers afterwards. You can see the result [here](http://add-a-link-to-the-simulation-here).
 
 The simulations have been run without any problem, their results are shown below:
 
-App    | Nb of Users | Allocated Memory | Theoretical duration | Desktop | Laptop |
------- |-------------|------------------|----------------------|---------|--------|
-Normal |    1500     |      512 MB      |  12'00"  |  12'02" **(+0'02")** | 12'00" **(+0'00")** |
-Normal |    2000     |      512 MB      |  12'02"  |  12'03" **(+0'01")** | 12'03" **(+0'01")** |
+App | Nb of Users | Allocated Memory | Theoretical duration | Desktop | Laptop |
+----|-------------|------------------|----------------------|---------|--------|
+Normal | 1500 | 512 MB | 12'00" | 12'02" **(+0'02")** _E: 0_ | 12'00" **(+0'00")** _E: 2_ |
+Normal | 2000 | 512 MB | 12'02" | 12'03" **(+0'01")** _E: 11_ | 12'03" **(+0'01")** _E: 13_ |
+Lagged | 1500 | 512 MB | 14'56" | 16'06" **(+1'10")** _E: 22_ | 15'28" **(+0'32")** _E: 15_ |
+Lagged | 2000 | 512 MB | 18'09" | 20'00" **(+1'51")** _E: 675_ | 19'44" **(+1'35")** _E: 321_ |
 
 As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one which is what we, as Gatling developers, wanted to achieve.
 
@@ -79,15 +92,17 @@ Another problem occurred with the 2000 users simulations; it seems that JMeter c
 
 To be able to run a simulation with 2000 users, we had to use the cluster mode of JMeter. It consists in launching several nodes, two in our case, each node executing half of the users. Using 2 nodes worked but it needs 5 commands to be run at the same time, makes use of jmeter as a server; this already is advanced usage of JMeter for a simple simulation which needs to run more than 1514 users.
 
-    Application | Nb of Users | Nodes | Allocated Memory |      Desktop         |      Laptop          |
-    ------------|-------------|-------|------------------|----------------------|----------------------|
-       Normal   |     1500    |   1   |     512 MB       |        **OOM**       |        **OOM**       |
-       Normal   |     1500    |   1   |     768 MB       |  12'02" **(+0'01")** | 12'05" **(+0'05")**  |
-       Normal   |     2000    |   1   |     768 MB       |          NT          |         **UL**       |
-       Normal   |     2000    |   1   |    1024 MB       |          NT          |         **UL**       |
-       Normal   |     2000    |   1   |    1536 MB       |          NT          |         **UL**       |
-       Normal   |     2000    |   1   |    2048 MB       |          NT          |         **UL**       |
-       Normal   |     2000    |   2   |   2x768 MB       |  12'08" **(+0'08")** | 32'19" **(+20'19")** |
+App | Nb of Users | Nodes | Allocated Memory | Theoretical duration | Desktop | Laptop |
+----|-------------|-------|------------------|----------------------|---------|--------|
+Normal | 1500 | 1 |   512 MB | 12'00" |        **OOM**             |        **OOM**              |
+Normal | 1500 | 1 |   768 MB | 12'00" | 12'02" **(+0'02")** _E: 0_ | 12'05" **(+0'05")**  _E: 0_ |
+Normal | 2000 | 1 |   768 MB | 12'02" |          NT                |         **UL**              |
+Normal | 2000 | 1 |  1024 MB | 12'02" |          NT                |         **UL**              |
+Normal | 2000 | 1 |  1536 MB | 12'02" |          NT                |         **UL**              |
+Normal | 2000 | 1 |  2048 MB | 12'02" |          NT                |         **UL**              |
+Normal | 2000 | 2 | 2x768 MB | 12'02" | 12'08" **(+0'08")** _E: 149_ | 32'19" **(+20'19")** _E: 17_ |
+Lagged | 1500 | 1 |   768 MB | 14'11" | 15'56" **(+1'45")** _E: 81_ | 15'18" **(+1'07")**  _E: 30039_ |
+Lagged | 2000 | 2 | 2x768 MB | 15'49" | 20'52" **(+5'03")** _E: 251_ | 33'40" **(+17'51")** _E: 15_ |
 
 >Note: NT means Not Tested. When we saw that JMeter couldn't launch more than 1514 users with one node, we skipped these simulations.
 
