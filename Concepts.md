@@ -5,7 +5,7 @@
 ### What is a scenario?
 To represent users' behaviors, testers will have to define scenarios which will be written as scripts given to Gatling. These scenarios can be the result of measurements on the running application with analytics tools, or expected behavior from the future users of a new application. In any case, the creation of these scenarios is the key to meaningful results of the stress test.
 
-A scenario represents a typical user's behavior, for example, in an e-business application. A standard scenario could be: 
+A scenario represents a typical user's behavior, for example, in an e-commerce application. A standard scenario could be: 
 
 1. Access home page
 2. Select a category of product
@@ -22,7 +22,7 @@ A scenario represents a typical user's behavior, for example, in an e-business a
 This is a functional scenario, understandable by anyone. There can be as many scenarios as different use cases of the application. We can imagine a product comparator in the previous application, an admin panel too; each use case can be described as a scenario.
 
 ### Scenarios in Gatling
-In Gatling, scenarios are represented as easy-to-maintain scripts in conjunction with a DSL ([Domain Specific Language](http://en.wikipedia.org/wiki/Domain-specific_language)). This allows fast writing of scenarios and easy understanding of existing scenarios. Here is a simple example of scenario written for Gatling:
+In Gatling, scenarios are represented as easy-to-maintain scripts in conjunction with a [DSL](DSL-Reference) ([Domain Specific Language](http://en.wikipedia.org/wiki/Domain-specific_language)). This allows fast writing of scenarios and easy understanding of existing scenarios. Here is a simple example of scenario written for Gatling:
 
     scenario("Standard User")
       .exec( http("Access Github").get("http://github.com") )
@@ -72,7 +72,7 @@ Each scenario is defined first, here, we have three scenarios representing _stan
 ### Session
 For each simulated user, there is a session. This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
 
-## Feeders
+## Feeders <a href="#wiki-feeders" name="feeders">#</a>
 
 When the tested application offers the possibility to authenticate, tests should take this into consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them.
 
