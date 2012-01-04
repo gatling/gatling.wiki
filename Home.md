@@ -16,6 +16,8 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Concepts](wiki/Concepts) - Introducing the (simple) concepts of Gatling
 
+[Benchmarks](wiki/Benchmarks) - Comparison between Gatling and other stress tools
+
 [Contributing](wiki/Contributing) - How to contribute to Gatling
 
 [Licence](wiki/License) - Licence and Copyright
