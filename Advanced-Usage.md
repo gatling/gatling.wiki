@@ -65,7 +65,7 @@ As you might have seen, we use an Expression Language to get values from the ses
 
 >Note: We also removed the exists strategy which is actually a default automatically added if you don't explicitaly specify one.
 
-## Conditional Execution
+## Conditional Execution <a href="#wiki-conditional-execution" name="conditional-execution">#</a>
 You might have to execute different actions depending on a value in the session; to do so, you can use conditional execution. 
 
 Conditional execution is achieved with two methods:
@@ -88,6 +88,7 @@ As an example, we could simulate that user7 is the only one to click on the logo
         )
     )
 
+### Using Scala Functions <a href="#wiki-scala-functions" name="scala-functions">#</a>
 `doIf` and `asLongAs` condition can be expressed using two strings that will be tested for equality (as shown in the previous example). It can also be expressed as a Scala Function of type `Session => Boolean`.
 
 To illustrate this, we can simulate the opposite of the previous example; that is to say every user will click on `logout` except user7:
