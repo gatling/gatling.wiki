@@ -82,7 +82,7 @@ If you want to test other conditions than equality, you'll have to use a scala f
 
 Scala functions may seem complex, but they are really useful. Their usage is covered in [Advanced usage of Gatling](Advanced-Usage).
 
-## loop
+## loop <a href="#wiki-loop" name="loop">#</a>
 
 Often, you'll want to have your simulated users repeat several tasks. To help you with these iterative actions, Gatling provides 3 loop structures based on: a fixed number of iterations, a duration or a stop condition.
 
