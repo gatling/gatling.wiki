@@ -6,14 +6,14 @@ This page, provides data that shows why we made Gatling, and why we think you sh
 ### The Tested Application
 The tested application is the same as the one from our documentation (which was hosted on [CloudFoundry](http://excilys-bank-web.cloudfoundry.com)). It's an e-banking application developed by [eBusiness Information](http://www.ebusinessinformation.fr/), [Excilys Group](http://www.excilys.com). It was developed with performance and code quality in mind, which lead to a quite fast and responsive application. It is available here on [Github](https://github.com/excilys/excilys-bank).
 
-To be able to test the different stress tools with the best conditions possible, the tests were made in a private gigabit network. The tested applications have been deployed on Apache Tomcat 7 with a PostgreSQL 9.1 database reset after each run. 
+To be able to test the different stress tools with the best conditions possible, the tests were made in a private gigabit network. The tested application has been deployed on Apache Tomcat 7 with a PostgreSQL 9.1 database reset after each run. 
 
 All of this was installed on a Dell desktop class computer with an hyper-threaded quad-core processor @ 2.80GHz and 6GB of RAM.
 
 In the following benchmarks, we will use two versions of the same application:
 
 * Normal - The application as is
-* Lagged - The same application with a filter executing a `Thread.sleep(500)` to increase the response time
+* Lagged - The same application with a filter executing a `Thread.sleep(500)` to increase the response time of at least 500ms
 
 >Note: Increasing the response time allows us to see how the stress tool reacts under heavy load.
 
@@ -30,11 +30,13 @@ To make the benchmark as representative as possible, we used the injectors on tw
 
 Two simulations have been used to test the injectors; both simulations use the scenario defined below, the same ramp (200 seconds) and a different number of users: 1500 or 2000. 
 
-Pauses in the scenario represent a duration of 518s. 
+Pauses in the scenario represent a duration of 518s.
 
 There are 184 requests executed in the scenario, the response time of each request is important in the computation of the theoretical duration of the simulation. Therefore, this duration will be computed for each simulation.
 
-The more the stress tool's simulation duration is close to the theoretical duration of the simulation, the more it is accurate.
+The more the stress tool's simulation duration is close to the theoretical duration of the simulation, the more it can be considered accurate.
+
+>Note: The accuracy of the tool also depends on the number of failed requests
 
 #### The scenario
 1. The user accesses to the login page
@@ -57,8 +59,8 @@ For each simulation, we gathered specific information to try to explain what wor
 * The number of users asked for the simulation
 * The memory allocated for the tool
 * The theoretical duration of the simulation (depending on the response times recorded during the simulation)
-* The simulation duration on the **Desktop** machine
-* The simulation duration on the **Laptop** machine
+* The simulation duration on the **Desktop** machine and the number of errors
+* The simulation duration on the **Laptop** machine and the number of errors
 
 
 ## Gatling's results
@@ -73,7 +75,9 @@ Normal | 2000 | 512 MB | 12'02" | 12'03" **(+0'01")** _E: 11_ | 12'03" **(+0'01"
 Lagged | 1500 | 512 MB | 14'56" | 16'06" **(+1'10")** _E: 22_ | 15'28" **(+0'32")** _E: 15_ |
 Lagged | 2000 | 512 MB | 18'09" | 20'00" **(+1'51")** _E: 675_ | 19'44" **(+1'35")** _E: 321_ |
 
-As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one which is what we, as Gatling developers, wanted to achieve.
+As you can see, the duration of the simulation run by Gatling is almost identical to the theoretical one for the normal application. This is what we, as Gatling developers, expected when we developed it.
+
+For the lagged application, things change a little, indeed, the nature of the application (long and irregular response times) forces the stress tool to manage several connections and to process responses in a more chaotic manner. Gatling's asynchronous and memory efficient nature allows it to manage the load imposed by the simulation, but it can't help being delayed.
 
 ## Gatling vs. JMeter
 
@@ -90,7 +94,7 @@ JMeter creates one thread per user simulated. If there is not enough memory allo
 
 Another problem occurred with the 2000 users simulations; it seems that JMeter can not simulate more than 1514 users independently from the memory that was allocated to the JVM. These reached user limits are recorded as **UL** in the table.
 
-To be able to run a simulation with 2000 users, we had to use the cluster mode of JMeter. It consists in launching several nodes, two in our case, each node executing half of the users. Using 2 nodes worked but it needs 5 commands to be run at the same time, makes use of jmeter as a server; this already is advanced usage of JMeter for a simple simulation which needs to run more than 1514 users.
+To be able to run a simulation with 2000 users, we had to use the cluster mode of JMeter. It consists in launching several nodes, two in our case, each node executing half of the users, and a master process to control them. Using 2 nodes worked but it needs 5 commands to be run at the same time and makes use of jmeter as a server; this already is advanced usage of JMeter for a simple simulation which needs to run more than 1514 users.
 
 App | Nb of Users | Nodes | Allocated Memory | Theoretical duration | Desktop | Laptop |
 ----|-------------|-------|------------------|----------------------|---------|--------|
@@ -100,13 +104,19 @@ Normal | 2000 | 1 |   768 MB | 12'02" |          NT                |         **U
 Normal | 2000 | 1 |  1024 MB | 12'02" |          NT                |         **UL**              |
 Normal | 2000 | 1 |  1536 MB | 12'02" |          NT                |         **UL**              |
 Normal | 2000 | 1 |  2048 MB | 12'02" |          NT                |         **UL**              |
-Normal | 2000 | 2 | 2x768 MB | 12'02" | 12'08" **(+0'08")** _E: 149_ | 32'19" **(+20'19")** _E: 17_ |
+Normal | 2000 | 2 | 3x768 MB | 12'02" | 12'08" **(+0'08")** _E: 149_ | 32'19" **(+20'19")** _E: 17_ |
 Lagged | 1500 | 1 |   768 MB | 14'11" | 15'56" **(+1'45")** _E: 81_ | 15'18" **(+1'07")**  _E: 30039_ |
-Lagged | 2000 | 2 | 2x768 MB | 15'49" | 20'52" **(+5'03")** _E: 251_ | 33'40" **(+17'51")** _E: 15_ |
+Lagged | 2000 | 2 | 3x768 MB | 15'49" | 20'52" **(+5'03")** _E: 251_ | 33'40" **(+17'51")** _E: 15_ |
+
+>Note: For X nodes, X+1 JVMs will be launched, that is why the allocated memory for 2 nodes is 3x768 MB
 
 >Note: NT means Not Tested. When we saw that JMeter couldn't launch more than 1514 users with one node, we skipped these simulations.
 
-As you can see, the duration of the simulation run by JMeter on a powerful machine is quite good, even if we can see the beginning of a time drift when the number of users increases. As a matter of fact, the drift gets really bigger on a less powerful machine: more than 20 minutes late!
+As you can see, for the normal application, the duration of the simulation run by JMeter on a powerful machine is quite good; even if we can see the beginning of a time drift when the number of users increases. As a matter of fact, the drift gets really bigger on a less powerful machine: more than 20 minutes late!
+
+For the lagged application, we can see that JMeter is longer than Gatling to run the simulations, and its drift increases faster. Concerning the Laptop's duration for 1500 users, it has been fast but this is explained by the 30,000 requests that failed during the simulation.
 
 ### Conclusions
 JMeter can load test your application, no doubts about it; it has helped many people for many years. The problem with JMeter is the validity of the results. You might think that everything went well, your application handled the 1200 users without crashing. But the time drift of JMeter - due to the 1 user = 1 Thread paradigm - led to a load smaller than what you expected before launching the simulation.
+
+If you want to use JMeter, having a powerful computer might save you life ;-)
