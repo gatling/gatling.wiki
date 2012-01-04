@@ -46,7 +46,7 @@ To define the query parameters of an HTTP request, you can use the method named 
       .queryParam("milestone", "1")
       .queryParam("state", "open")
 
-You can use ELs (defined in [this page](Advanced-Usage)) to get values from the session:
+You can use ELs (defined [here](Advanced-Usage#wiki-session)) to get values from the session:
 
     // GET https://github.com/excilys/gatling?myKey={valueFromSession}
     http("Value from session example").get("https://github.com/excilys/gatling")
