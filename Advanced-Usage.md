@@ -36,7 +36,7 @@ Here, we verify that the string `"""<td class="number">ACC${account_id}</td>"""`
 
 `exists` is the strategy of the Check; there are several ones: `notExists`, `eq`, `neq`, etc. For more information about Checks, see their [reference](Checks-Reference).
 
-## The Session
+## The Session <a href="#wiki-session" name="session">#</a>
 When a simulation is run, each user has its own session in Gatling. It is used by the engine to exchange data between requests, but you can also benefit from this session.
 
 What if you want to make your scenario more dynamic? For now, we store the `account_id` in our Feeder, this is quite annoying, and could lead to heavy file generation. We want to remove the `account_id` from our feeder and get it directly from the `Account Page`.
