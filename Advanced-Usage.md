@@ -99,7 +99,7 @@ To illustrate this, we can simulate the opposite of the previous example; that i
 
 >Note: This version will be used in our scenario.
 
-## Multi-Scenarios Simulations
+## Multi-Scenarios Simulations <a href="#wiki-multi-scenario" name="multi-scenario">#</a>
 What if your web application is used by different kind of users? You might have administrators, users, advanced users, etc. We can easily simulate the use of the application by each of these groups; with Gatling, you can even simulate the use of the application by all these groups at the same time.
 
 To do so, just define another scenario in your simulation file:
