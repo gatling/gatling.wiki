@@ -89,6 +89,10 @@ The testers, new to both Gatling and JMeter found that JMeter was harder to lear
 
 Having a GUI seems to be an advantage over scripts or even code. But the problem with JMeter's GUI is its richness: functionalities are too hard to find.
 
+You can see the simulation [here](https://gist.github.com/1564548) and appreciate the difference with Gatling's scenario file.
+
+>Note: JMeter's developers didn't plan that a user might want to edit the file with a text editor; the proposed comparison is just here to show how readable Gatling's scenarios are.
+
 ### JMeter's results
 JMeter creates one thread per user simulated. If there is not enough memory allocated to the JVM, it can crash trying to create these threads. For instance, JMeter could not run 1500 users with 512 MB (what was used for Gatling even with 2000 users); OutOfMemoryErrors are recorded in the table as **OOM**.
 
