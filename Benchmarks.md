@@ -64,7 +64,7 @@ For each simulation, we gathered specific information to try to explain what wor
 
 
 ## Gatling's results
-Gatling's simulation has been created using [Gatling Recorder](Gatling-Recorder) and modified by the testers afterwards. You can see the result [here](http://add-a-link-to-the-simulation-here).
+Gatling's simulation has been created using [Gatling Recorder](Gatling-Recorder) and modified by the testers afterwards. You can see the result [here](https://gist.github.com/1564504).
 
 The simulations have been run without any problem, their results are shown below:
 
