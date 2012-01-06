@@ -216,7 +216,7 @@ Gatling can be configured and optimized in three ways:
 ### Configuration files
 There are two configuration files, the first, `logback.xml` allows you to configure the log level of Gatling. The second one, `gatling.conf` allows you to set configurable values for the Engine and the modules of Gatling; each value is described in the [default configuration file](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/conf/gatling.conf).
 
-### Command Line Options
+### Command Line Options <a href="#wiki-cli-options" name="cli-options">#</a>
 Gatling can be started with several options listed below:
 
 * **-nr** (**--no-reports**): Runs simulation but does not generate reports
