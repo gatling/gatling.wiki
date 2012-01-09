@@ -20,6 +20,8 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Contributing](wiki/Contributing) - How to contribute to Gatling
 
+[Changelog](wiki/Changelog) - Change log
+
 [Licence](wiki/License) - Licence and Copyright
 
 ### Using Gatling
