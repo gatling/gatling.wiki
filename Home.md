@@ -6,9 +6,9 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 >While Gatling is close to a stable version, some APIs or DSL methods may change until version 1.0 is released. This documentation may miss some of these modifications, even if we do our best to keep it up to date. Feel free to create an issue if you find any mistake, thank you.
 
-## User Documentation
+# User Documentation
 
-### General information
+## General information
 
 [Introduction](wiki/Introduction) - Presentation of Gatling
 
@@ -24,7 +24,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 
 [Licence](wiki/License) - Licence and Copyright
 
-### Using Gatling
+## Using Gatling
 
 [Getting Started](wiki/Getting-Started) - Quick start guide
 
@@ -35,7 +35,7 @@ This wiki holds the (currently being written) documentation of Gatling.
 [Recorder](wiki/Gatling-Recorder) - How the Gatling-Recorder can help you to write scenarios
 
 [FAQ](wiki/FAQ) - A list of Frequently Asked Questions about Gatling
-### API reference
+## API reference
 
 [DSL Reference](wiki/DSL-reference)
 
@@ -44,15 +44,15 @@ This wiki holds the (currently being written) documentation of Gatling.
 * [Gatling HTTP](wiki/Gatling-HTTP) - HTTP protocol specific methods
 
 
-## Developing Gatling
+# Developing Gatling
 
 As Gatling is an Open Source project, you, as a developer might want to contribute new features. To help you understand how Gatling works and how to modify the code, we gathered as much documentation as possible here. 
 
-### General information
+## General information
 * [Development Environment](wiki/Development-Environment) - All you need to develop Gatling
 * [Gatling's Architecture](wiki/Gatling-Architecture) - A sneak peek to the organization of the code
 
-### APIs
+## APIs
 * Checks API
 * Config API
 * Feeder API
