@@ -244,7 +244,7 @@ Choose your simulation and press **Enter** to run it! Here is what we did:
 
 ![Gatling's Command Line](img/cli_gatling_basic_usage.png)
 
-## Analyzing the simulation
+## Analyzing the simulation <a href="#wiki-analyze-simulation" name="analyze-simulation">#</a>
 When the simulation is done, Gatling generates reports for you to be able to analyze what happened during the simulation and detect performance caveats in your application.
 
 There are 3 types of reports:
