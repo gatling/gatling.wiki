@@ -1,6 +1,6 @@
-# [v1.1.0](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=open&page=1&milestone=2) - Planned
+## [v1.1.0](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=open&page=1&milestone=2) - Planned
 
-# [v1.0.1](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=3) - Bug fix
+## [v1.0.1](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=3) - Bug fix
 
 * Bugs
   * [Issue #334](https://github.com/excilys/gatling/issues/334) - Fixes reports template resolution under Windows
@@ -10,6 +10,6 @@
 * Enhancements
   * Better CLI feedback
 
-# [v1.0.0](https://github.com/excilys/gatling/issues?milestone=1&state=closed)
+## [v1.0.0](https://github.com/excilys/gatling/issues?milestone=1&state=closed)
 
 * Initial Release
