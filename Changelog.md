@@ -1,4 +1,4 @@
-## [v1.1.0](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=open&page=1&milestone=2) - In progress
+## [v1.1.0](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=open&page=1&milestone=2) - Planned
 
 ## [v1.0.1](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=3) - Bug fix
 
