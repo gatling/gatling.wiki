@@ -34,4 +34,11 @@ The mailing list is hosted on Google Group at https://groups.google.com/forum/#!
 >Note: Before asking the community for help, please read the [documentation](Basic-Usage), the [FAQ](FAQ) and look for any existing conversation about your problem before creating a new one :-)
 
 ### Social networks
-You can use the #gatling hashtag on twitter to talk about it :-)
+
+Gatling is present on some social networks, follow us for updates about releases and tips.
+
+#### Twitter
+Follow [@GatlingTool](http://twitter.com/GatlingTool). You can also use the #gatling hashtag when talking about Gatling.
+
+#### Google+
+Add [Gatling](http://plus.google.com/101883104222712053693/) to your Circles.
