@@ -3,7 +3,7 @@
 We try as much as possible to distribute Gatling and its side projects under Apache Licence v2.0.
 As much as possible means that we sometimes have to cope with some dependencies that are not Apache Licence v2.0 compatible or even not open source friendly.
 
-Copyright of the source code and the Gatling logos belongs to eBusiness Information, an Excilys Group company.
+Copyright of the source code and the Gatling logos belongs to [eBusiness Information](http://www.ebusinessinformation.fr), an [Excilys Group](http://www.excilys.com) company.
 
 ## Main Gatling project :
 
