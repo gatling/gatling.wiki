@@ -82,7 +82,7 @@ For the lagged application, things change a little, indeed, the nature of the ap
 ## Gatling vs. JMeter
 
 ### JMeter
-JMeter is an Apache project currently available in version 2.5.1. It is one of the most popular stress tool. It's user interface is based solely on a rich GUI.
+[JMeter](http://jmeter.apache.org) is an Apache project currently available in version 2.5.1. It is one of the most popular stress tool. It's user interface is based solely on a rich GUI.
 
 ### User Experience
 The testers, new to both Gatling and JMeter found that JMeter was harder to learn and use than Gatling to create the simulations, despite the use of a proxy.
@@ -123,4 +123,4 @@ For the lagged application, we can see that JMeter is longer than Gatling to run
 ### Conclusions
 JMeter can load test your application, no doubts about it; it has helped many people for many years. The problem with JMeter is the validity of the results. You might think that everything went well, your application handled the 1200 users without crashing. But the time drift of JMeter - due to the 1 user = 1 Thread paradigm - led to a load smaller than what you expected before launching the simulation.
 
-If you want to use JMeter, having a powerful computer might save you life ;-)
+If you want to use JMeter, having a powerful computer with lots of cores might save you life ;-)
