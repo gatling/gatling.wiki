@@ -10,6 +10,4 @@
 * Enhancements
   * Better CLI feedback
 
-## [v1.0.0](https://github.com/excilys/gatling/issues?milestone=1&state=closed)  <a href="#wiki-1.0.0" name="1.0.0">#</a>
-
-* Initial Release
+## [v1.0.0](https://github.com/excilys/gatling/issues?milestone=1&state=closed) - Initial Release  <a href="#wiki-1.0.0" name="1.0.0">#</a>
