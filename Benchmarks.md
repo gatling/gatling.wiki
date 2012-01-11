@@ -21,7 +21,7 @@ In the following benchmarks, we will use two versions of the same application:
 
 To make the benchmark as representative as possible, we used the injectors on two different configurations:
 
-* A desktop class computer equipped with an Intel Xeon W3520 @ 2.67GHz @ 2.80GHz (4 cores + Hyper Threading) and 6Go RAM.
+* A desktop class computer equipped with an Intel Xeon W3520 @ 2.67GHz (4 cores + Hyper Threading) and 6Go RAM.
 * A laptop class computer equipped with an Intel Core 2 Duo P8600 @ 2.40GHz (2 cores) and 4Go RAM.
 
 >Note: Each configuration will be referenced by either **Desktop** or **Laptop** in the results
