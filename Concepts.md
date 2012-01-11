@@ -19,7 +19,7 @@ A scenario represents a typical user's behavior, for example, in an e-commerce a
 10. Pay
 11. Log out
 
-This is a functional scenario, understandable by anyone. There can be as many scenarios as different use cases of the application. We can imagine a product comparator in the previous application, an admin panel too; each use case can be described as a scenario.
+This is a functional scenario, understandable by anyone. There can be as many scenarios as different use cases of the application. We can also imagine the use of a product comparator or an admin panel; each use case can be described as a scenario.
 
 ### Scenarios in Gatling
 In Gatling, scenarios are represented as easy-to-maintain scripts in conjunction with a [DSL](DSL-Reference) ([Domain Specific Language](http://en.wikipedia.org/wiki/Domain-specific_language)). This allows fast writing of scenarios and easy understanding of existing scenarios. Here is a simple example of scenario written for Gatling:
@@ -36,7 +36,7 @@ As we can easily guess, this scenario:
 * Contains 2 HTTP Requests
 * Contains 2 pauses
 
-Pauses are here to simulate the reading or thinking time of the user. As a matter of fact, when a user clicks on a link, the page has to be loaded and the user will read and decide what to do next.
+Pauses are here to simulate the reading or thinking time of the user. Indeed, when a user clicks on a link, the page has to be loaded and the user will read it and decide what to do next.
 
 The HTTP requests are the ones which are actually sent to the tested application when a user clicks on a button or a link. Each HTTP Request is easily read:
 
@@ -59,7 +59,7 @@ A simulation is a load test. It is made of different scenarios, each representin
       admUser.configure.users(5).ramp(400).delay(60),
       advUser.configure.users(500).ramp(200))
 
-Each scenario is defined first, here, we have three scenarios representing _standard users_, _advanced users_ and _administrators_. For each population of users, the **Number of users** is defined along with a **Ramp** and a **Delay**.
+Each scenario is defined first; here, we have three scenarios representing _standard users_, _advanced users_ and _administrators_. For each population of users, the **Number of users** is defined along with a **Ramp** and a **Delay**.
 
 * The **number of users** is self explanatory: it represents the number of users that will be simulated using this scenario.
 * The **ramp** is used to simulate the progressive arriving of user on the application. _ramp(60)_ indicates that all users must be started within 60 seconds. Gatling will start each user at regular intervals; for example, if we have 60 users and a ramp of 60 seconds, a user will be started each second.
@@ -67,10 +67,10 @@ Each scenario is defined first, here, we have three scenarios representing _stan
 
 ![Delay explained](img/delay_explained.png)
 
->Note: Using a ramp can be critical for JVM based applications progressively, as they "warm up" as the JIT compiler identify hot spots.
+>Note: Using a ramp can be critical for JVM based applications as the JIT compiler identifies hot spots. (The JVM "warms up")
 
 ### Session
-For each simulated user, there is a session. This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
+For each simulated user, there is a [session](Advanced-Usage#wiki-session). This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
 
 ## Feeders <a href="#wiki-feeders" name="feeders">#</a>
 
@@ -94,7 +94,7 @@ Everytime `feed` is called, the data from a line is popped from the feeder and i
 
 ## Checks
 
-Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyze this response with checks.
+Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyze this response with [checks](Checks-Reference).
 
 A check is a response processor that captures some part of it and verifies that it is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can verify that the status of the response is actually a 30X code.
 
@@ -111,8 +111,7 @@ For now, Gatling provides checks on:
 
 ## Reports
 
-By default, the reports are automatically generated at the end of the simulation run.
-They consists of static html files.
+By default, the reports are automatically generated at the end of the simulation run. They consists in static html files.
 
 ### Global charts
 
