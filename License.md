@@ -1,15 +1,15 @@
-### General motivations
+## General motivations
 
 We try as much as possible to distribute Gatling and its side projects under Apache Licence v2.0.
 As much as possible means that we sometimes have to cope with some dependencies that are not Apache Licence v2.0 compatible or even not open source friendly.
 
 Copyright of the source code and the Gatling logos belongs to eBusiness Information, an Excilys Group company.
 
-### Main Gatling project :
+## Main Gatling project :
 
 Gatling is licensed under the Apache License v2.0 available here: [HTML](http://www.apache.org/licenses/LICENSE-2.0.html) | [TXT](http://www.apache.org/licenses/LICENSE-2.0.txt)
 
-### Highcharts based modules
+## Highcharts based modules
 
 The default report generation module makes use of Highcharts and Highstock, two great javascript librairies developed by Highsoft. These libraries are neither open source, nor free for our use case.
 
@@ -25,7 +25,7 @@ For more information, please refer to the [gatling-highcharts licence](https://g
 
 If Highsoft happens to change its licensing policy in a more open-source friendly manner, we'd gladly change our own.
 
-### VTD-XML based module
+## VTD-XML based module
 
 VTD-XML is an XPath engine with a much lower memory footprint that the JDK one.
 VTX-XML use a dual licence : GPLv2 and commercial, so we developed the vtd add-on as a separated project : [gatling-vtd](https://github.com/excilys/gatling-vtd).
@@ -33,7 +33,7 @@ This module is particularly convenient if you have to perform XPath parsing on ~
 This module is not packaged in the standard bundle. If you want to use it, you simply have to download it and drop it into the lib directory.
 Please be aware of the [VTD-XML licence restrictions](https://github.com/excilys/gatling-vtd/blob/master/src/main/resources/META-INF/LICENCE).
 
-### Third-party libraries
+## Third-party libraries
 
 Gatling uses several existing libraries. They are listed below along with their respective licenses.
 
