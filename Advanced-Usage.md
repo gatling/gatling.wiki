@@ -126,7 +126,7 @@ If you want to delay the beginning of a scenario, you can use the method `delay(
 
 With this configuration `otherScn` will start 30 seconds after `scn`.
 
-## Simulation Modularization
+## Simulation Modularization <a href="#wiki-modularization" name="modularization">#</a>
 If you are to reuse scenarios in different simulations, you can modularize it thanks to the `include(fileName: String)` method. For example, in the previous example, we can split the simulation file into 2 scenario files and 1 simulation file:
 
     user-files/
