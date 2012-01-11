@@ -9,6 +9,10 @@ You have to set the GATLING_HOME environment variable. GATLING_HOME represents t
  
 Restart your terminal, that's it! Now you can run Gatling.
 
-**<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, what can I do?**
+**<a href="#wiki-stack-overflow" name="stack-overflow">Q</a>: When I launch my simulation, I get a StackOverflowError, What can I do?**
+
+It is likely that your simulation contains a very long method chain. You can follow this [advice](https://github.com/excilys/gatling/issues/345#issuecomment-3449721) and cut your simulation or increase the stack memory size with the `-Xss` switch.
+
+**<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
