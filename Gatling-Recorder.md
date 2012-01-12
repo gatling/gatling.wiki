@@ -152,6 +152,6 @@ For those who prefer the command line, command line options can be passed to the
 * **_-text_**: Save scenario as Text (default if nothing specified)
 * **_-scala_**: Save scenario as Scala
 * **_-run_**: Skip the configuration frame (need to set '**_-of_**', listens on 8000 & 8001)
-* **_-eclipse_**: Define the package for the projet which will use the gatling archetype (advanced usage)
+* **_-ide_**: Define the package for the projet which will use the gatling archetype (advanced usage)
 
 >Note: Command line options override saved preferences.

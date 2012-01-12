@@ -51,7 +51,7 @@ When a simulation is run, each user has its own session in Gatling. It is used b
 
 What if you want to make your scenario more dynamic? For now, we store the `account_id` in our Feeder, this is quite annoying, and could lead to heavy file generation. We want to remove the `account_id` from our feeder and get it directly from the `Account Page`.
 
-To do so, we can use the `saveAs(sessionKey: String)` method; it will save the value captured by the check into the session under the key `sessionKey`. Thanks to this feature, we can now change our feeder:
+To do so, we can use the `saveAs(sessionKey: String)` method; it will save the value captured by the check into the session under the key `sessionKey`. Thanks to this feature, we can now change our [feeder](Feeders-Reference):
 
     /* user_credentials.csv */
     username,password

@@ -83,6 +83,7 @@ There's currently only one feeder source implementation that takes a CSV file pl
     -----------------
     username,password
     user1,password1
+    user2,password2
     ...
 
     // Scenario
@@ -91,7 +92,9 @@ There's currently only one feeder source implementation that takes a CSV file pl
       .feed(userInfo)
       .exec( http("First Request").get("http://my.website.com").queryParam("username", "${username}").queryParam("password", "${password}"))
 
-Everytime `feed` is called, the data from a line is popped from the feeder and injected into the session. The default strategy is a queue, but Gatling also provide other strategies such as random.
+Everytime `feed` is called, the data from a line is popped from the feeder and injected into the session. The default strategy is a queue, but Gatling also provide other strategies such as `random` or `circular`.
+
+Feeders are explained in details in the [Feeders-Reference](Feeders-Reference).
 
 ## Checks
 

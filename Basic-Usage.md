@@ -189,8 +189,10 @@ If you want to simulate 3 000 users, you don't want them to start at the same ti
 
 In our scenario, we will set a ramp of 10 seconds.
 
-### Dynamic values with Feeders
-We have set our simulation to run 10 users, but they all use the same credentials. Wouldn't it be nice if every user could use its own credentials? Gatling provides a way to achieve this with Feeders. Feeders are CSV files containing all the values you want to use in your scenarios, for more information about how to use them, see [Concepts](Concepts#wiki-feeders).
+### Dynamic values with Feeders <a href="#wiki-dynamic-values-feeders" name="dynamic-values-feeders">#</a>
+We have set our simulation to run 10 users, but they all use the same credentials. Wouldn't it be nice if every user could use its own credentials? Gatling provides a way to achieve this with Feeders. 
+
+Feeders are data sources containing all the values you want to use in your scenarios. There are several types of Feeders, the simpliest being the CSV Feeder: this is the one we will use in our test. Feeders will be explained in details in the [Feeders Reference](Feeders-Reference). 
 
 Here are the feeder we use and the modifications we made to our scenario:
 
