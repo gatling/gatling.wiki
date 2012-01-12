@@ -146,6 +146,26 @@ The last part of the file contains the simulation definition, this is where you 
 
 Here Gatling will simulate **one user** behaving as we did. The protocolConfig is also added to the simulation to set the base URL.
 
+### Long scenarios
+>Since v1.0.2
+
+In case of long scenarios (more than 50 requests), the recorder will split them in chains:
+
+```scala
+[...]
+
+val chain_1 = chain.exec(...)...
+val chain_2 = chain.exec(...)...
+
+val scn = scenario("My Scenario")
+            .insertChain( chain_1 )
+            .insertChain( chain_2 )
+
+[...]
+```
+
+You should be aware that if you have a long chain of methods, the Scala compiler will need more stack memory to be able to compile it (See [FAQ](FAQ#wiki-stack-overflow)). That is why the recorder splits the scenario when saving it.
+
 ## More users = more load!
 So, this is great, we can load test our server with... one user! We are going to increase the number of users to show you another great feature of Gatling: the feeders.
 
