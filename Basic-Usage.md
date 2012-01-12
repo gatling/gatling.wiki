@@ -146,7 +146,7 @@ The last part of the file contains the simulation definition, this is where you 
 
 Here Gatling will simulate **one user** behaving as we did. The protocolConfig is also added to the simulation to set the base URL.
 
-### Long scenarios
+### Long scenarios <a href="#wiki-long-scenarios" name="long-scenarios">#</a>
 >Since v1.0.2
 
 In case of long scenarios (more than 50 requests), the recorder will split them in chains:
