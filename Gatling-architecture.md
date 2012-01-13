@@ -9,4 +9,4 @@ There are three projects because of licensing issues as explained [here](Licensi
 * Gatling VTD is under the GPL
 * Gatling Highcharts is **not** Open Source
 
-Therefore, you can only contribute code to **Gatling** and **Gatling VTD**. Concerning Gatling Highcharts, you can still file issues if you find any bug.
+Therefore, you can only contribute code to **Gatling** and **Gatling VTD**. Concerning Gatling Highcharts, you can still [file issues](https://github.com/excilys/gatling/issues) if you find any bug.
