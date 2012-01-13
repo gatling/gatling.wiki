@@ -1,3 +1,6 @@
+## How Gatling Works
+The next illustration shows how a simulation is handled by Gatling.
+
 ## Projects and Modules
 The complete Gatling suite is made of 3 Maven projects and 9 Maven modules as illustrated below.
 
