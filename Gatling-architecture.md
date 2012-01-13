@@ -12,3 +12,6 @@ There are three projects because of licensing issues as explained [here](Licensi
 Therefore, you can only contribute code to **Gatling** and **Gatling VTD**. Concerning Gatling Highcharts, you can still [file issues](https://github.com/excilys/gatling/issues) if you find any bug.
 
 ## Application Programming Interfaces (APIs)
+Gatling APIs allows developers to add components or even plugins to Gatling easily; they are shown below.
+
+![Gatling APIs](img/gatling-api.png)
