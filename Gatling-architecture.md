@@ -15,3 +15,5 @@ Therefore, you can only contribute code to **Gatling** and **Gatling VTD**. Conc
 Gatling APIs allows developers to add components or even plugins to Gatling easily; they are shown below.
 
 ![Gatling APIs](img/gatling-api.png)
+
+As you can see, there are no more than 7 APIs, some are more important than others of course. The 4 most notable APIs of Gatling are the [Charting API](Charting-API), the [Request API](Request-API), the [Feeder API]() and the [Check API]() as they allow you to create plugins for Gatling. The 3 others offer functionalities that you can use in your plugins.
