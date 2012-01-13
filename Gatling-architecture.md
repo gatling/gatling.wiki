@@ -1,5 +1,15 @@
 ## How Gatling Works
-The next illustration shows how a simulation is handled by Gatling.
+
+## Process Overview
+Gatling's process is divided in three parts: 
+
+1. Simulation Compilation
+2. Run Simulation
+3. Generate Reports
+
+Next picture illustrates the global process and the tasks done during each part (Open in new windows if you cannot read):
+
+![Gatling Process Overview](img/gatling-process-overview.png)
 
 ## Projects and Modules
 The complete Gatling suite is made of 3 Maven projects and 9 Maven modules as illustrated below.
