@@ -53,8 +53,8 @@ As Gatling is an Open Source project, you, as a developer might want to contribu
 ## APIs
 
 * Plugins
-  * [Checks API](Checks-API)
-  * [Charting API](Charting-API)
-  * [Feeder API](Feeder-API)
-  * [Request API](Request-API)
-* [Other APIs](Other-APIs)
+  * [Checks API](wiki/Checks-API)
+  * [Charting API](wiki/Charting-API)
+  * [Feeder API](wiki/Feeder-API)
+  * [Request API](wiki/Request-API)
+* [Other APIs](wiki/Other-APIs)
