@@ -51,13 +51,10 @@ As Gatling is an Open Source project, you, as a developer might want to contribu
 * [Gatling's Architecture](wiki/Gatling-Architecture) - A sneak peek to the organization of the code
 
 ## APIs
-* Checks API
-* Config API
-* Feeder API
 
-* Various API
- * Resources
- * Logging
-
-* Request API
-* Charting API
+* Plugins
+  * [Checks API](Checks-API)
+  * [Charting API](Charting-API)
+  * [Feeder API](Feeder-API)
+  * [Request API](Request-API)
+* [Other APIs](Other-APIs)
