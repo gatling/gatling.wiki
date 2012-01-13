@@ -52,7 +52,7 @@ The source is the place from where data will be retrieved; the strategy defines 
 
 ### Separated Values Files
 
->Since Gatling 1.0
+>Since v1.0
 
 #### Using CSV files as feeders
 Gatling Feeders provide support for separated values files. There are three types of separated values files supported:
@@ -82,7 +82,7 @@ john,doe43
 These labels will be used as keys to the values stored in the session, for example `${username}`.
 
 #### Using Escaping Character
->Since Gatling 1.1
+>Since v1.1
 
 If you choose to create a CSV file but some values contain the `,` character, you can escape them with the `\` character: Gatling uses OpenCSV to parse separated values files.
 
@@ -93,7 +93,7 @@ val userCredentials = csv("user_credentials.csv", '#')
 ```
 
 ### JDBC
->Since Gatling 1.1
+>Since v1.1
 
 Gatling feeders provide support for JDBC data. You can ask a feeder to get values from a database instead of a file. The method signatures are all the same for every supported database:
 
@@ -121,7 +121,7 @@ The `databaseURL` must be a JDBC URL (ie: `jdbc:postgresql:gatling`), the `usern
 Once the values have been retrieved from the source, the feeder can be consumed. The way it is consumed depends on the strategy used.
 
 ### Queue strategy
->Since Gatling 1.0
+>Since v1.0
 
 The default strategy (ie: if you don't specify one) is the queue strategy. Each time `feed` is called, the first record of the feeder is removed from the queue and injected into the session.
 
@@ -134,13 +134,13 @@ csv("user_credentials.csv")        // It is the same as above since queue is the
 ```
 
 ### Random strategy
->Since Gatling 1.0
+>Since v1.0
 
 For this strategy, each time `feed` is called, a random record is picked inside the feeder and injected into the session.
 
 The records are not removed from the feeder when injected.
 
 ### Circular strategy
->Since Gatling 1.1
+>Since v1.1
 
 The circular strategy will loop on the values contained in the feeder. If there are N values in the feeder and the `feed` method has been called N+1 times, then, the record #1 will be injected.
