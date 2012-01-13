@@ -19,7 +19,8 @@ Once every software is installed, you can import Gatling project into Eclipse. D
 2. Click on File > Import... > Maven > Existing Maven Project
 3. Select gatling folder
 4. Finish the import
-5. All Done !
+5. Repeat the process for [gatling-highcharts](https://github.com/excilys/gatling-highcharts)
+6. All Done !
 
 ## Getting Gatling to run in Eclipse
 
@@ -40,7 +41,8 @@ As a developer, you'll want to run Gatling from Eclipse, sparing the long proces
     -XX:MaxTenuringThreshold=1 -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly
 5. Set `GATLING_HOME` in the environment tab
 6. Add the folder `$GATLING_HOME/conf` to the classpath **before** `gatling-app`
-7. Ready to launch !
+7. Add the project `gatling-charts-highcharts` to the classpath **before** `gatling-app`
+8. Ready to launch !
 
 ## Going further
 
