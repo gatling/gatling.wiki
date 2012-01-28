@@ -1,6 +1,8 @@
 ## [v1.1.0](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=open&page=1&milestone=2) - Planned <a href="#wiki-1.1.0" name="1.1.0">#</a>
 
-## [v1.0.3](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=5) - Fix a bug  in the recorder introduced in 1.0.2 that prevent from recording scenarios with less than 100 requests <a href="#wiki-1.0.3" name="1.0.3">#</a>
+## [v1.0.3](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=5) - Bug fix <a href="#wiki-1.0.3" name="1.0.3">#</a>
+
+* Fix a bug  in the recorder introduced in 1.0.2 that prevent from recording scenarios with less than 100 requests
 
 ## [v1.0.2](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=4) - Bug fix <a href="#wiki-1.0.2" name="1.0.2">#</a>
 
