@@ -18,6 +18,8 @@ The `check` method is used to add Checks on the current request. A check capture
 * HTTP Body with Regular Expressions
 * HTTP Body with XPath Expressions
 
+_Please note that if you don't explicitly specify a status check, Gatling will automatically perform a status.in(200 to 210)._
+
 ### Making sure that the scenario goes well
 What if the login process succeeded (we actually got our 302 status code), but the page shown is an error page? (Custom 404 for example).
 
