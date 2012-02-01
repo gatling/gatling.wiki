@@ -76,7 +76,8 @@ For each simulated user, there is a [session](Advanced-Usage#wiki-session). This
 
 When the tested application offers the possibility to authenticate, tests should take this into consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them.
 
-The current supported way to do that is to use **feeders**. A feeder is a CSV file in which the first line contains the name of each column and every other lines the users' data. Once you have generated this file, you can include it in a simulation like this:
+The current supported way to do that is to use **feeders**.
+There's currently only one feeder source implementation that takes a CSV file placed in the data directory, in which the first line contains the name of each column and every other lines the users' data. Once you have generated this file, you can include it in a simulation like this:
 
     user_info.csv
     -----------------
