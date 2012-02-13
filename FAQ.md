@@ -3,7 +3,9 @@ If you are here, chances are that Gatling does not work as expected. To help you
 **<a href="#gatling-highcharts-split" name="gatling-highcharts-split">Q</a>: Why the hell did you move gatling-highcharts into a dedicated project?**
 
 Highcharts and Highstock are javascript libraries whose licence is not open-source friendly. We pay licence fees so that we can package and distribute them and let people use them **for free**, but this module can't be open sourced.
+
 We really want to keep as much code as possible under Apache 2, so we move the reports generation library implementation into a separate project.
+
 If anyone can come with an Apache 2 licenced solution that's as sexy and plug-and-play as Highcharts and Highstock, we'd gladly make it the default implementation and integrate it into the main project!
 
 See [Licence section](https://github.com/excilys/gatling/wiki/License)
