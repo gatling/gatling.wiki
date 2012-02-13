@@ -10,8 +10,6 @@ If anyone can come with an Apache 2 licenced solution that's as sexy and plug-an
 
 See [Licence section](https://github.com/excilys/gatling/wiki/License)
 
-gatling-highcharts-split 
-
 **<a href="#wiki-gatling-home-missing" name="gatling-home-missing">Q</a>: Gatling gives me the following message: '_GATLING_HOME environnement variable is not set and could not be guessed automatically. Please set GATLING_HOME and try to launch Gatling again._'**
 
 You have to set the GATLING_HOME environment variable. GATLING_HOME represents the path to the folder in which Gatling is installed, this folder contains the `bin` folder.
