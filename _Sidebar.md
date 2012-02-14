@@ -4,24 +4,26 @@
     * [Introduction](wiki/Introduction)
     * [Sponsors](wiki/Sponsors)
     * [Concepts](wiki/Concepts)
-    * [Benchmarks](wiki/Benchmarks) - Comparison between Gatling and other stress tools
-    * [Contributing](wiki/Contributing) - How to contribute to Gatling
-    * [Changelog](wiki/Changelog) - Change log
-    * [Licence](wiki/License) - Licence and Copyright
+    * [Benchmarks](wiki/Benchmarks)
+    * [Contributing](wiki/Contributing)
+    * [Changelog](wiki/Changelog)
+    * [Licence](wiki/License)
   * Using Gatling
     * [Getting Started](wiki/Getting-Started)
     * [First Steps with Gatling](wiki/Basic-Usage)
     * [Advanced Usage](wiki/Advanced-Usage)
     * [Recorder](wiki/Gatling-Recorder)
-    * [FAQ](wiki/FAQ) - A list of Frequently Asked Questions about Gatling
+    * [FAQ](wiki/FAQ)
   * [DSL Reference](wiki/DSL-reference)
-    * [Scenario Components](wiki/Scenario-Components) - Common scenario methods
-    * [Checks](wiki/Checks-Reference) - All the checks available in Gatling
-    * [Gatling HTTP](wiki/Gatling-HTTP) - HTTP protocol specific methods
+    * [Scenario Components](wiki/Scenario-Components)
+    * [Checks](wiki/Checks-Reference)
+    * [Gatling HTTP](wiki/Gatling-HTTP)
+
 ### Developing Gatling
+
   * General information
-    * [Development Environment](wiki/Development-Environment) - All you need to develop Gatling
-    * [Gatling's Architecture](wiki/Gatling-Architecture) - A sneak peek to the organization of the code
+    * [Development Environment](wiki/Development-Environment)
+    * [Gatling's Architecture](wiki/Gatling-Architecture)
   * APIs
     * Plugins
       * [Checks API](wiki/Checks-API)
