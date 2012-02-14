@@ -1,7 +1,7 @@
 ## Contents
 ### User Documentation
   * General Information
-    * [Introduction](wiki/Introduction)
+    * [[Introduction]]
     * [Sponsors](wiki/Sponsors)
     * [Concepts](wiki/Concepts)
     * [Benchmarks](wiki/Benchmarks)
