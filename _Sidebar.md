@@ -1,5 +1,5 @@
-## Content
-* User Documentation
+## Contents
+### User Documentation
   * General Information
     * [Introduction](wiki/Introduction)
     * [Sponsors](wiki/Sponsors)
@@ -18,7 +18,7 @@
     * [Scenario Components](wiki/Scenario-Components) - Common scenario methods
     * [Checks](wiki/Checks-Reference) - All the checks available in Gatling
     * [Gatling HTTP](wiki/Gatling-HTTP) - HTTP protocol specific methods
-* Developing Gatling
+### Developing Gatling
   * General information
     * [Development Environment](wiki/Development-Environment) - All you need to develop Gatling
     * [Gatling's Architecture](wiki/Gatling-Architecture) - A sneak peek to the organization of the code
