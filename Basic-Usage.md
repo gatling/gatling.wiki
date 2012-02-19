@@ -202,7 +202,7 @@ Here are the feeder we use and the modifications we made to our scenario:
     user10,password10,34
 
     /* Scenario */
-    .feeder(csv("user_information.csv"))
+    .feed(csv("user_information.csv"))
     .exec(
       http("request_3")
         .post("/login")
