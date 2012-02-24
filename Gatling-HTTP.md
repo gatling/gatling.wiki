@@ -99,7 +99,7 @@ This is due to the cookie handling of Async HTTP Client when it follows redirect
 ## Method specific methods
 _Sorry for this bizarre title ;-)_
 
-### Adding a body to a request
+### Adding a body to a request <a href="#wiki-request-body" name="request-body">#</a>
 When the request's method is POST, PUT or DELETE, it can contain a body. If you want to define the body of a request in Gatling, here are the methods you can use:
 
 * `body(body: String)`
