@@ -14,7 +14,7 @@
     * [[Advanced Usage]]
     * [[Recorder|Gatling-Recorder]]
     * [[FAQ]]
-  * [[DSL Reference]]
+  * DSL Reference
     * [[Scenario Components]]
     * [[Checks|Checks-Reference]]
     * [[Gatling HTTP]]
