@@ -10,7 +10,7 @@
     * [[License]]
   * Using Gatling
     * [[Getting Started]]
-    * [[First Steps with Gatling|Basic-Usage]]
+    * [[First Steps with Gatling]]
     * [[Advanced Usage]]
     * [[Recorder|Gatling-Recorder]]
     * [[FAQ]]
