@@ -1,11 +1,18 @@
-Here you are, waiting to know all about Gatling and all its secrets to achieve incredibly powerful performance testing. This page and the next one will guide you through most of the features of Gatling. You'll learn about simulations, scenarios, feeders, recorder, loops, scala functions, etc. But don't worry, this won't be painful, we'll take care of you during this journey through the amazing Gatling!
+Here you are, waiting to know all about Gatling and all its secrets to achieve incredibly powerful performance testing.
+
+This page and the next one will guide you through most of the features. You'll learn about simulations, scenarios, feeders, recorder, loops, scala functions, etc. But don't worry, this won't be painful, we'll take care of you during this journey through the amazing Gatling!
 
 Our mission during these two pages will be to test an e-banking application hosted on Cloud Foundry. We will first decide what scenario we want to create, then, we'll create it thanks to the Gatling Recorder and run it to see how the application behaved during the performance test.
 
-## The tested application
-For you to understand better what we will present in this documentation, we have deployed an e-banking application named 'excilys-bank' [on Cloud Foundry](http://excilys-bank-web.cloudfoundry.com) to allow you to test Gatling and the scenarios we will build in the next steps.
+## The application under test
 
-This application was developed by [eBusiness Information, Excilys Group] (http://www.ebusinessinformation.fr) to serve as a testing base for Gatling's performances. Indeed, it was developed with performance and code quality in mind, which lead to an quite fast and responsive application. It is available [here on Github](https://github.com/excilys/excilys-bank).
+In this documentation, you'll be playing with an e-banking application named 'excilys-bank' deployed on Cloud Foundry at the following url:
+
+[http://excilys-bank-web.cloudfoundry.com](http://excilys-bank-web.cloudfoundry.com)
+
+This application was developed by [eBusiness Information, Excilys Group] (http://www.ebusinessinformation.fr) to serve as a testing base for Gatling's performances.
+
+Indeed, it was developed with performance and code quality in mind, which lead to an quite fast and responsive application. The source is available [here on Github](https://github.com/excilys/excilys-bank).
 
 The main features available in this application are:
 
@@ -29,26 +36,26 @@ To test the performance of this application, we'd like to create scenarios repre
 Now that we have decided what would be the common use of our application, we can create the scenario for Gatling.
 
 ## Gatling Recorder
-To ease the creation of scenarios, we will use [Gatling Recorder](Gatling-Recorder), a tool provided with Gatling that allows you to record your actions on a web application and export them as Gatling scenarios.
 
-This tool is launched with the following command:
+To ease the creation of scenarios, we will use the [[Recorder]], a tool provided with Gatling that allows you to record your actions on a web application and export them as Gatling scenarios.
 
-    java -jar $GATLING_HOME/recorder/gatling-recorder-1.0.0.jar
+This tool is launched with a script located in the bin directory along the gatling one:
 
->Note: if the jar extension is associated with the java command on your OS, you can simply launch it double clicking on it.
+    ~$ $GATLING_HOME/bin/recorder.sh
 
 ### Configuration
-Once launched, you get the following graphical interface, which shows the configuration we used to record our scenario:
+
+Once launched, you get the following GUI, which lets use configure how requests and response will be recorded:
 
 ![Gatling Recorder - Configuration Frame](img/recorder-configuration_frame.png)
 
 After configuring the recorder, all you have to do is to start it and configure your browser to use Gatling Recorder's proxy.
 
->Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Gatling-Recorder#wiki-browser-config).
+>Note: For information about how to configure your browser, you can check out the [Recorder's documentation](Recorder#wiki-browser-config).
 
 ### Recording the scenario
-All we have to do now is to play our scenario on our application. Gatling Recorder will log every useful request. This is what we have done:
 
+All you have to do now is to browse the application:
 1. Go to the website: http://excilys-bank-web.cloudfoundry.com/
 2. Authenticate using these credentials:
  * username = `user1`
@@ -59,25 +66,14 @@ All we have to do now is to play our scenario on our application. Gatling Record
 
 >Note: Try to act as a user, don't jump from one page to another without taking the time to read; this will make your scenario closer to real user behavior.
 
-When you have finished to play the scenario, you can click on `Stop`, and your first Gatling scenario will be created by the recorder. Its name will be `YYYYMMDDHHMMSS_scenario@default_txt.txt`
+When you have finished to play the scenario, you can click on `Stop`, and your first Gatling scenario will be created by the recorder. Its name will be `SimulationYYYYMMDDHHMMSS.scala`
 
-The structure of the file name is and **must** be the following:
-
-    YYYYMMDDHHMMSS_scenario  @   default_txt      .      txt
-    -----------------------      -----------             ---
-                 |                     |                  |
-         Simulation Group       Simulation Name     Simulation Type
-
-* The simulation group allows you to group simulations by tested application for example
-* The simulation name allows you to find and execute the simulation easily
-* The simulation type can be `txt` or `scala`
-
-The Gatling scenario corresponding to our example is available in the folder `user-files/simulations` of your Gatling installation under the name `basic-script-example@default.txt`.
+The Gatling scenario corresponding to our example is available in the folder `user-files/simulations/basic` of your Gatling installation under the name `BasicExampleSimulation.scala`.
 
 ## Gatling scenario explained
 So now you've got a file with some mysterious dialect written in it. Nice! but... what does this mean? Don't worry, we are going to decrypt these bizarre words for you :-)
 
-The file contains 4 different parts:
+This file is a real Scala class, whose unique method `apply` contains 4 different parts:
 
 * The HTTP protocol configuration
 * The headers definition
@@ -85,11 +81,15 @@ The file contains 4 different parts:
 * The simulation definition
 
 ### HTTP protocol configuration
-The first part of the file contains the configuration of the HTTP protocol. As it is a basic one, it just defines the base URL that will be prepended to all paths in the scenario definition. Here, the base URL is `http://excilys-bank-web.cloudfoundry.com`.
+
+The first element is the configuration of the HTTP protocol.
+In this example, this configuration is very basic and just defines the base URL that will be prepended to all the relative paths in the scenario definition.
+Here, the base URL is `http://excilys-bank-web.cloudfoundry.com`.
 
 The HTTP Configuration is stored as a Scala value so that we can set it later in the simulation definition.
 
 ### Headers definition
+
 As you'll see later, when we define the scenario for Gatling, we can provide the headers used for each request sent to the server. As the file was generated by the recorder, all headers are declared in the beginning of the file and used in the scenario definition.
 
 Headers are declared as Scala Maps:
@@ -103,13 +103,12 @@ Headers are declared as Scala Maps:
      )                    | )
 
 ### Scenario definition
+
 After the headers definition, you'll find the scenario definition. This definition has a name because you can define [several scenarios in the same simulation](Advanced-Usage#wiki-multi-scenario); it is usually stored in a Scala value: `val scn = scenario("Name of my Scenario")...`
 
 The scenario structure is basically made of two methods: `exec` and `pause`. The first one is used to describe an action, usually a request sent to the tested application; the second one is used to simulate the thinking time of the user between pages. 
 
 The pause time can be fixed, but, in the aim of making the scenario as close to reality as possible, it is set randomly between two values. These values were computed by the recorder as we navigated through the application: `pause(12, 13)`
-
->Note: The short pause durations that you can see are times between two requests sent automatically by your browser.
 
 HTTP requests are defined as follows in a scenario:
 
@@ -137,10 +136,11 @@ The example above produces a POST HTTP request that authenticate the user with i
 
     username=user1&password=password1
 
-### Simulation definition
+### Simulation definitions
+
 The last part of the file contains the simulation definition, this is where you define the load you want to inject to your server, eg:
 
-    runSimulation(
+    List(
         scn.configure users 1 protocolConfig httpConf
     )
 

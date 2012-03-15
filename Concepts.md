@@ -1,5 +1,3 @@
-# Concepts
-
 ## Scenarios 
 
 ### What is a scenario?

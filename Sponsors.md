@@ -1,5 +1,3 @@
-# Sponsors
-
 ## eBusiness Information
 
 ![eBusiness Information](img/ebi_logo.png)
