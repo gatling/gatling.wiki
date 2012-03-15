@@ -1,1 +1,0 @@
-This page presents the API used to add a new protocol to Gatling.

@@ -3,31 +3,31 @@
   * General Information
     * [[Introduction]]
     * [[Sponsors]]
-    * [[Concepts]]
+    * [[Underlying Technologies]]
     * [[Benchmarks]]
-    * [[Contributing]]
     * [[Changelog]]
     * [[License]]
   * Using Gatling
     * [[Getting Started]]
+    * [[Concepts]]
     * [[First Steps with Gatling]]
     * [[Advanced Usage]]
-    * [[Recorder|Gatling-Recorder]]
+    * [[Recorder]]
     * [[FAQ]]
   * DSL Reference
     * [[Scenario Components]]
-    * [[Checks|Checks-Reference]]
-    * [[Gatling HTTP]]
+    * [[Checks]]
+    * [[HTTP]]
+  * Community
+    * [[Contributing]]
 
 ### Developing Gatling
 
   * General information
     * [[Development Environment]]
-    * [[Gatling's Architecture|Gatling-Architecture]]
+    * [[Gatling's Architecture|Architecture]]
   * APIs
-    * Plugins
-      * [[Checks API]]
-      * [[Charting API]]
-      * [[Feeder API]]
-      * [[Request API]]
-    * [[Other APIs]]
+    * [[Checks API]]
+    * Request API
+    * Charting API
+    * Feeder API
