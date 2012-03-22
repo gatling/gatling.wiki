@@ -41,21 +41,24 @@ The HTTP requests are the ones which are actually sent to the tested application
 1. **Access Github** is a **GET** request pointing at **http://github.com**
 2. **Search for 'gatling'** is a **GET** request pointing at **http://github.com/search?q=gatling**
 
-For a complete description of scenarios, see [DSL Reference](https://github.com/excilys/gatling/wiki/DSL-Reference)
+For a complete description of scenarios, see the Reference articles
 
 ## Simulation
 
 ### Definition
 A simulation is a load test. It is made of different scenarios, each representing a typical user behavior. Here is an example of simulation definition:
 
-    val stdUser = scenario("Standard User")...
-    val admUser = scenario("Admin User")...
-    val advUser = scenario("Advanced User")...
-    
-    runSimulations(
-      stdUser.configure.users(2000).ramp(60),
-      admUser.configure.users(5).ramp(400).delay(60),
-      advUser.configure.users(500).ramp(200))
+```scala
+val stdUser = scenario("Standard User")...
+val admUser = scenario("Admin User")...
+val advUser = scenario("Advanced User")...
+
+List(
+  stdUser.configure.users(2000).ramp(60),
+  admUser.configure.users(5).ramp(400).delay(60),
+  advUser.configure.users(500).ramp(200)
+)
+```
 
 Each scenario is defined first; here, we have three scenarios representing _standard users_, _advanced users_ and _administrators_. For each population of users, the **Number of users** is defined along with a **Ramp** and a **Delay**.
 
@@ -72,25 +75,9 @@ For each simulated user, there is a [session](Advanced-Usage#wiki-session). This
 
 ## Feeders <a href="#wiki-feeders" name="feeders">#</a>
 
-When the tested application offers the possibility to authenticate, tests should take this into consideration and use data to test log in, log out, actions allowed only for certain users, and so on. Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them.
+When the tested application offers the possibility to authenticate, tests should take this into consideration and use data to test log in, log out, actions allowed only for certain users, and so on. 
 
-The current supported way to do that is to use **feeders**.
-There's currently only one feeder source implementation that takes a CSV file placed in the data directory, in which the first line contains the name of each column and every other lines the users' data. Once you have generated this file, you can include it in a simulation like this:
-
-    user_info.csv
-    -----------------
-    username,password
-    user1,password1
-    user2,password2
-    ...
-
-    // Scenario
-    val userInfo = csv("user_info.csv")
-    scenario("Standard User)
-      .feed(userInfo)
-      .exec( http("First Request").get("http://my.website.com").queryParam("username", "${username}").queryParam("password", "${password}"))
-
-Everytime `feed` is called, the data from a line is popped from the feeder and injected into the session. The default strategy is a queue, but Gatling also provide other strategies such as `random` or `circular`.
+Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them thanks to Feeders
 
 Feeders are explained in details in the [Feeders-Reference](Feeders-Reference).
 
@@ -102,51 +89,8 @@ A check is a response processor that captures some part of it and verifies that 
 
 These checks allow you to be sure that the results obtained during the simulation are not related to server malfunctions. For example, Gatling could retrieve responses with good response times, but these responses may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
 
-For now, Gatling provides checks on:
-
-* HTTP headers
-* HTTP status
-* Regular expressions
-* XPath expressions
-
->Use checks parsimoniously as they can lower the engine's performance.
-
 ## Reports
 
-By default, the reports are automatically generated at the end of the simulation run. They consists in static html files.
+By default, Gatling automatically generates reports at the end of a simulation. They consist in HTML files, therefore, they are portable and they can be viewed on any device with a web browser.
 
-### Global charts
-
-The global menu displays consolidated statistics.
-
-#### Active sessions over time
-![ActiveSessions](img/active-sessions.png)
-
-This chart displays the active users along the simulation : total and per scenario.
-
-#### Total requests per second over time
-![RequestsPerSecond](img/requests-per-sec.png)
-
-This chart displays the number of requests per second over time : total, successes and failures.
-
-### Details charts
-
-The details menu displays statistics per request.
-
-#### Indicators
-![DetailsIndicators](img/details-indicators.png)
-
-This chart shows response time are distributed among standard ranges.
-> Note: these ranges can be configured in the `gatling.conf` file.
-
-The right panel shows some standard statistics such as min, max, average and standard deviation.
-
-#### Response Time over time
-![ResponseTimeOverTime](img/details-response-time.png)
-
-This chart shows the number of requests per second over time for the given request.
-
-#### Response Time over load
-![ResponseTimeOverLoad](img/details-response-time-over-load.png)
-
-This chart shows how the response time for the given request is distributed, depending on the total load of the application at the same time.
+Reports are detailed in the [[corresponding page|Reports]]

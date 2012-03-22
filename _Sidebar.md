@@ -22,6 +22,7 @@
     * [[Checks]]
     * [[HTTP]]
     * [[Recorder]]
+    * [[Reports]]
 
 ### Developing Gatling
 
