@@ -2,8 +2,8 @@ Gatling is brand new, but why would you choose it? After all, there are lots of 
 
 This page, provides data that shows why we made Gatling, and why we think you should use it.
 
-## The Test Protocol
-### The Tested Application
+## The Test Protocol <a href="#wiki-test-protocol" name="test-protocol">#</a>
+### The Tested Application <a href="#wiki-tested-application" name="tested-application">#</a>
 The tested application is the same as the one from our documentation (which was hosted on [CloudFoundry](http://excilys-bank-web.cloudfoundry.com)). It's an e-banking application developed by [eBusiness Information](http://www.ebusinessinformation.fr/), [Excilys Group](http://www.excilys.com). It was developed with performance and code quality in mind, which lead to a quite fast and responsive application. It is available here on [Github](https://github.com/excilys/excilys-bank).
 
 To be able to test the different stress tools with the best conditions possible, the tests were made in a private gigabit network. The tested application has been deployed on Apache Tomcat 7 with a PostgreSQL 9.1 database reset after each run. 
@@ -26,7 +26,7 @@ To make the benchmark as representative as possible, we used the injectors on tw
 
 >Note: Each configuration will be referenced by either **Desktop** or **Laptop** in the results
 
-### The Simulations
+### The Simulations <a href="#wiki-protocol-simulations" name="protocol-simulations">#</a>
 
 Two simulations have been used to test the injectors; both simulations use the scenario defined below, the same ramp (200 seconds) and a different number of users: 1500 or 2000. 
 
@@ -38,7 +38,7 @@ The more the stress tool's simulation duration is close to the theoretical durat
 
 >Note: The accuracy of the tool also depends on the number of failed requests
 
-#### The scenario
+#### The scenario <a href="#wiki-protocol-scenario" name="protocol-scenario">#</a>
 1. The user accesses to the login page
 2. The user enters its credentials and logs in
 3. The user is redirected to its accounts list
@@ -52,7 +52,7 @@ The more the stress tool's simulation duration is close to the theoretical durat
 11. The user logs out
 12. The user is redirected to the login page
 
-### The results
+### The results <a href="#wiki-protocol-results" name="protocol-results">#</a>
 For each simulation, we gathered specific information to try to explain what worked well, and what didn't during the simulation. The results will show:
 
 * The application on which the simulation was run (**Normal** or **Lagged**)
@@ -63,7 +63,7 @@ For each simulation, we gathered specific information to try to explain what wor
 * The simulation duration on the **Laptop** machine and the number of errors
 
 
-## Gatling's results
+## Gatling's results <a href="#wiki-gatling-results" name="gatling-results">#</a>
 Gatling's simulation has been created using [Gatling Recorder](Gatling-Recorder) and modified by the testers afterwards. You can see the result [here](https://gist.github.com/1564504).
 
 The simulations have been run without any problem, their results are shown below:
@@ -79,12 +79,12 @@ As you can see, the duration of the simulation run by Gatling is almost identica
 
 For the lagged application, things change a little, indeed, the nature of the application (long and irregular response times) forces the stress tool to manage several connections and to process responses in a more chaotic manner. Gatling's asynchronous and memory efficient nature allows it to manage the load imposed by the simulation, but it can't help being delayed.
 
-## Gatling vs. JMeter
+## Gatling vs. JMeter <a href="#wiki-vs-jmeter" name="vs-jmeter">#</a>
 
 ### JMeter
 [JMeter](http://jmeter.apache.org) is an Apache project currently available in version 2.5.1. It is one of the most popular stress tool. It's user interface is based solely on a rich GUI.
 
-### User Experience
+### User Experience <a href="#wiki-jmeter-ux" name="jmeter-ux">#</a>
 The testers, new to both Gatling and JMeter found that JMeter was harder to learn and use than Gatling to create the simulations, despite the use of a proxy.
 
 Having a GUI seems to be an advantage over scripts or even code. But the problem with JMeter's GUI is its richness: functionalities are too hard to find.
@@ -93,7 +93,7 @@ You can see the simulation [here](https://gist.github.com/1564548) and appreciat
 
 >Note: JMeter's developers didn't plan that a user might want to edit the file with a text editor; the proposed comparison is just here to show how readable Gatling's scenarios are.
 
-### JMeter's results
+### JMeter's results <a href="#wiki-jmeter-results" name="jmeter-results">#</a>
 JMeter creates one thread per user simulated. If there is not enough memory allocated to the JVM, it can crash trying to create these threads. For instance, JMeter could not run 1500 users with 512 MB (what was used for Gatling even with 2000 users); OutOfMemoryErrors are recorded in the table as **OOM**.
 
 Another problem occurred with the 2000 users simulations; it seems that JMeter can not simulate more than 1514 users independently from the memory that was allocated to the JVM. These reached user limits are recorded as **UL** in the table.
