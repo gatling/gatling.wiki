@@ -27,16 +27,16 @@ This part is specific to a given Check implementation.
 
 The HTTP Check implementation provides the following built-ins:
 
-* HTTP status:
-  * `status`
+### HTTP status:
+`status`
 
-* HTTP header:
-  * `header(headerName)`
+### HTTP header:
+`header(headerName)`
 
 `headerName` can be a simple String, an evaluatable String containing expression, or a (Session => String) function.
 
-* HTTP response body:
-  * `regex(expression)`
+### HTTP response body:
+* `regex(expression)`
 
 Defines a Java regular expression to be applied on any text response body.
 
@@ -50,7 +50,7 @@ regex("""<td class="number">ACC${account_id}</td>""")
 regex("""<a href="/excilys-bank-web/private/bank/account/(ACC[0-9]*)/operations.html">""")
 ```
 
-  * `xpath(expression, namespaces)`
+* `xpath(expression, namespaces)`
 
 Defines an XPath 1.0 expression to be applied on an XML response body.
 
@@ -62,7 +62,7 @@ Defines an XPath 1.0 expression to be applied on an XML response body.
 xpath("//input[@id='text1']/@value")
 ```
 
-  * `jsonPath(expression)`
+* `jsonPath(expression)`
 
 Similar to XPath 1.0, but to be applied on a JSON response body. It is intended for capturing leaves of the JSON tree, so only a subset of XPath is supported.
 
