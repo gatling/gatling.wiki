@@ -6,6 +6,11 @@ Checks are used on a request thanks to the method `check`. For example, on an HT
     
 >Note: Almost every check can accept a function as argument of the form `(s: Session) => String`. This can be useful if you want to use values from the session.
 
+>If you want to apply several checks on a response, you can pass all your checks as arguments of the `check`method:
+
+```scala
+check(status.eq(200), regex("""<td class="number">ACC${account_id}</td>""").exists)
+```
 
 ## Single valued vs Multi valued
 
@@ -85,4 +90,3 @@ This check is applied on the HTTP response body, it will retrieve a value based 
     xpath(xpathExpression: String)
 
 >Note: You can also use vtdXpath(xpathExpression: String), this check uses VTD as the XPath engine, it is available as a [separate module](https://github.com/excilys/gatling-vtd).
-
