@@ -16,6 +16,9 @@
     * [[First Steps with Gatling]]
     * [[Advanced Usage]]
   * Cookbooks
+    * [[Aborting Simulation]]
+    * [[Webservices]]
+    * [[Manipulating the Session]] 
   * Reference
     * [[Configuration]]
     * [[Scenario Components]]
