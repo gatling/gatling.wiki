@@ -4,7 +4,7 @@ In this quick start guide, you'll follow the minimal steps to have Gatling up an
 
 You can get Gatling [here](https://github.com/excilys/gatling/downloads) **bundles** as a `.tar.gz` or `.zip` file.
 
->_Warning_: Don't get confused, the links `Download as zip` and `Download as tar.gz` are for downloading the sources! For downloading binaries, use the links below.
+>**Warning**: Don't get confused, the buttons `Download as zip` and `Download as tar.gz` are for downloading the sources! To download the binaries, use the links below them.
 
 ## Requirements
 
@@ -30,18 +30,14 @@ Gatling offers a command line interface (CLI) that can be run using the followin
 
 Once executed, you should see a menu with the simulation examples:
 
-    -----------
-    Gatling cli
-    -----------
-    
-    Which scenario do you want to execute ?
+   Which scenario do you want to execute ?
     
       [0] advanced.AdvancedExampleSimulation
       [1] basic.BasicExampleSimulation
 
-To run a simulation, simply type the number of the simulation you want to run.
+To run a simulation, simply type the number of the simulation you want to run, choose a name for the folder where the results will be generated, and a description for the run.
 
-You're then asked for a name for the folder where the results will be generated, and a description for the run and... voila!
+And... voila!
 
 >Note: If Gatling does not work as expected, see our [FAQ](FAQ).
 
