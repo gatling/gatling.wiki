@@ -158,7 +158,9 @@ check(regex("""https://(.*)""").count.is(5))
 Verifies that there are exactly 5 HTTPS links in the response
 
 ```scala
-check(regex("""https://(.*)/.*""").findAll.eq(List("www.google.com", "www.mysecuredsite.com"))
+check(regex("""https://(.*)/.*""")
+      .findAll
+      .eq(List("www.google.com", "www.mysecuredsite.com"))
 ```
 Verifies that there are two secured links pointing at the specified websites.
 
@@ -173,11 +175,11 @@ check(status.in(200 to 210))
 Verifies that the status is one of: 200, 201, 202, ..., 209, 210
 
 ```scala
-check(regex( a regex ).find(1).exists))
+check(regex("aWord").find(1).exists))
 ```
-Verifies that there are at least two occurrences of the regex
+Verifies that there are at least **two** occurrences of "aWord"
 
 ```scala
-check(regex( a regex ).notExists)
+check(regex("aWord").notExists)
 ```
-Verifies that the regex is not matched in the response
+Verifies that the response contains "aWord"
