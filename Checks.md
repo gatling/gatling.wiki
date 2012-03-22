@@ -30,9 +30,12 @@ The HTTP Check implementation provides the following built-ins:
 ### HTTP status:
 `status`
 
+Targets the HTTP response status code.
+
 ### HTTP header:
 `header(headerName)`
 
+Targets the HTTP response header of the given name.
 `headerName` can be a simple String, an evaluatable String containing expression, or a (Session => String) function.
 
 ### HTTP response body:
