@@ -1,20 +1,19 @@
 If you want to contribute to Gatling, you can do so by different ways.
 
-## Filing issues
+## Filing issues <a href="#wiki-issues" name="issues">#</a>
 
 You can file issues on the issue tracker (located here on Github) to:
 
-
 * **Say that you've found a bug**. Before filing an issue, please check if a similar one doesn't already exist.
 * **Say that there is a missing feature**. We try to think about many things, but smart ideas are always welcomed and we are eager for user experience.
-* **Say that you've found spelling errors in the wiki**. We tried to be perfect, but it is incredibly hard...
+* **Say that you've found spelling errors in the wiki**. We tried to be perfect, but it is incredibly hard... ;-)
 
-## Providing code
+## Providing code <a href="#wiki-code" name="code">#</a>
 
 We chose Github for its community oriented workflow. If you want to provide code for Gatling, please follow Github's way.
 
 1. Fork the project onto your own account
-2. Read [Development Environment](https://github.com/excilys/gatling/wiki/Development-Environment) to install what is needed on your computer
+2. Read [[Development Environment]] to install what is needed on your computer
 3. Code
 4. Commit and push to your own branch, on your own repository. Try to find a good name for your branch, if your modification is to close an issue, please let us know.
 5. On Github, go to your branch and create a _Pull Request_
@@ -22,11 +21,11 @@ We chose Github for its community oriented workflow. If you want to provide code
 
 >Note: Please be aware that you can not provide code for gatling-highcharts due to [license restrictions](License).
 
-## Support us
+## Support us <a href="#wiki-support" name="support">#</a>
 
 We don't ask for money, but we'd love to know if you spoke about us. If you write a blog post on Gatling, please, let us know!
 
-## Community
+## Community <a href="#wiki-community" name="community">#</a>
 
 ### Mailing List
 The mailing list is hosted on Google Group at https://groups.google.com/forum/#!forum/gatling.
