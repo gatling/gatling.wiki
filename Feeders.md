@@ -1,12 +1,12 @@
 This page references all the feeders available in Gatling.
 
-## Understanding Feeders
+## Understanding Feeders <a href="#wiki-understanding" name="understanding">#</a>
 
-### Why use feeders?
+### Why use feeders? <a href="#wiki-why-feeders" name="why-feeders">#</a>
 
 If you want to simulate 100 users, each with its own credentials for example, you need to inject data in the simulation for each user. Another similar use case could be requests consuming data to simulate the creation of records in the database via the tested application (new products, carts, etc.)
 
-This is what feeders are made for. They are used in the simulation thanks to the method `feed`. Each time the `feed` method is called, a record from the feeder is injected in the session (overriding the previous ones if any).
+This is what feeders are made for. They are used in the simulation thanks to the method `feed`. Each time the `feed` method is called, a record from the feeder is injected in the session (overriding the previous one if any).
 
 Depending on where you place the `feed` method, the data injected in the session won't be the same. Imagine the following scenario extract:
 
@@ -23,12 +23,12 @@ val scn = scenario("My Scenario")
   ).times(20)
   // End of Scenario
   
-runSimulation(
+List(
   scn.configure.users(100)
 )
 ```
 
-At the `End of Scenario` point, the data contained in the session for one user is half predictible:
+At the `End of Scenario` line, the data contained in the session for one user is half predictible:
 
 * The data from the `userCredentials` feeder will match the userId of the session (the first launched scenario will get the first value from the file and so on)
 * The data from the `recordsInformation` feeder could be anything. Indeed, each user will get values from the feeder simultaneously (because of the loop). Therefore, one cannot predict what records will be created by which user.
@@ -37,9 +37,9 @@ At the `End of Scenario` point, the data contained in the session for one user i
 
 Do not forget that feeders are accessed **concurrently** during the simulation.
 
-### What compose a feeder?
+### What compose a feeder? <a href="#wiki-made-of" name="made-of">#</a>
 
-Feeders are made of two parts: the source and the strategy. In the following example, the source is `csv("my_feeder.csv")` and the strategy is `queue`.
+From a user point of view, feeders are made of two parts: the source and the strategy. In the following example, the source is `csv("my_feeder.csv")` and the strategy is `queue`.
 
 ```scala
 scenario("My Scenario")
@@ -98,7 +98,7 @@ val userCredentials = csv("user_credentials.csv", '#')
 Gatling feeders provide support for JDBC data. You can ask a feeder to get values from a database instead of a file. The method signatures are all the same for every supported database:
 
 ```scala
-<db_name>Feeder( databaseURL: String, username: String, password: String, sql: String)
+<db_code>Feeder( databaseURL: String, username: String, password: String, sql: String)
 ```
 
 The `databaseURL` must be a JDBC URL (ie: `jdbc:postgresql:gatling`), the `username` and `password` are the credentials to access the database and `sql` is the request that will get the values needed. Here are the supported Databases along with the method to use and the JDBC connector to use
@@ -115,7 +115,7 @@ The `databaseURL` must be a JDBC URL (ie: `jdbc:postgresql:gatling`), the `usern
  | PostgreSQL | `postgresqlFeeder` |
  | Sybase     | `sybaseFeeder`     |
  
->Note: Do not forget to add the required connector jar in the classpath
+>Note: Do not forget to add the required connector jar in the classpath (`lib/` folder in the bundle)
 
 ## Feeder Strategies
 Once the values have been retrieved from the source, the feeder can be consumed. The way it is consumed depends on the strategy used.
@@ -143,4 +143,8 @@ The records are not removed from the feeder when injected.
 ### Circular strategy
 >Since v1.1
 
-The circular strategy will loop on the values contained in the feeder. If there are N values in the feeder and the `feed` method has been called N+1 times, then, the record #1 will be injected.
+The circular strategy will loop on the values contained in the feeder. If there are N values in the feeder and the `feed` method has been called N+1 times, then, the record #1 will be 
+
+## Custom Feeders
+
+Coming soon...
