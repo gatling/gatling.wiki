@@ -18,7 +18,7 @@
   * Reference
     * [[Configuration]]
     * [[Scenario Components]]
-    * [[Feeders|Feeders-Reference]]
+    * [[Feeders]]
     * [[Checks]]
     * [[HTTP]]
     * [[Recorder]]
