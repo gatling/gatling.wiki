@@ -1,18 +1,18 @@
 In this quick start guide, you'll follow the minimal steps to have Gatling up and running in no time.
 
-## Getting Gatling
+## Getting Gatling <a href="#wiki-get" name="get">#</a>
 
 You can get Gatling [here](https://github.com/excilys/gatling/downloads) **bundles** as a `.tar.gz` or `.zip` file.
 
 >**Warning**: Don't get confused, the buttons `Download as zip` and `Download as tar.gz` are for downloading the sources! To download the binaries, use the links below them.
 
-## Requirements
+## Requirements <a href="#wiki-requirements" name="requirements">#</a>
 
 Gatling is compiled with JDK6.
 The launch scripts set up JVM options that may only be available since latest JDK6 versions.
 Considering upgrading, or editing the scripts for removing the unsupported options.
 
-## Installing Gatling
+## Installing Gatling <a href="#wiki-install" name="install">#</a>
 
 Just unzip the downloaded bundle to a folder of your choice.
 
@@ -20,7 +20,7 @@ Just unzip the downloaded bundle to a folder of your choice.
 
 >**Windows users**: we recommend that you do not put Gatling in _Programs_ folder as there might be permission issues.
 
-## Running Gatling
+## Running Gatling <a href="#wiki-run" name="run">#</a>
 
 Gatling offers a command line interface (CLI) that can be run using the following command:
 
@@ -30,10 +30,12 @@ Gatling offers a command line interface (CLI) that can be run using the followin
 
 Once executed, you should see a menu with the simulation examples:
 
-   Which scenario do you want to execute ?
-    
-      [0] advanced.AdvancedExampleSimulation
-      [1] basic.BasicExampleSimulation
+```
+Collecting simulations...
+Choose a simulation number:
+  [0] advanced.AdvancedExampleSimulation
+  [1] basic.BasicExampleSimulation
+```
 
 To run a simulation, simply type the number of the simulation you want to run, choose a name for the folder where the results will be generated, and a description for the run.
 
@@ -41,11 +43,11 @@ And... voila!
 
 >Note: If Gatling does not work as expected, see our [FAQ](FAQ).
 
-## Going further
+## Going further <a href="#wiki-going-further" name="going-further">#</a>
 
-This is how Gatling works, now you have to write your own simulations. We provide you with several resources to learn how to do it.
+This is how Gatling works, now you have to write your own simulations. We provide you with several resources to learn how to do it:
 
 * The sample simulation scripts in the `user-files` folder will give you a sneak peek of what Gatling scripts look like
 * The [[First Steps with Gatling]] explains how to write a simulation and run it
 * The [[Advanced Usage]] page goes deeper and describes advanced features of Gatling
-* The DSL Reference lists (almost) all methods usable in Gatling scripts
+* The Reference articles explain Gatling components in details
