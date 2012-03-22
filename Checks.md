@@ -87,10 +87,15 @@ jsonPath("//foo/bar[2]/baz")
 
 ## Extracting
 
-* `find`: find the first occurrence
-* `find(occurrence)`: find the occurrence of the given rank
-* `findAll`: find all the occurrences
-* `count`: count all the occurrences
+* `find`: return the first occurrence
+
+* `find(occurrence)`: return the occurrence of the given rank
+
+>Note: Ranks start at 0.
+
+* `findAll`: return a List of all the occurrences
+
+* `count`: return the number of occurrences
 
 find(occurrence), findAll and count are only available on check types that might produce multiple results. For example, status only has find.
 
@@ -147,9 +152,9 @@ _key_ is a String
 
 To help you understand the checks, here is a list of examples: 
 
-    check( regex("""https://(.*)""").findAll.size(5) ) // Verifies that there are exactly 5 HTTPS links in the response
+    check( regex("""https://(.*)""").count.is(5) ) // Verifies that there are exactly 5 HTTPS links in the response
     check( regex("""https://(.*)/.*""").findAll.eq(List("www.google.com", "www.mysecuredsite.com")) // Verifies that there are two secured links pointing at the specified websites.
-    check( status.eq(200) ) // Verifies that the status is equal to 200
+    check( status.is(200) ) // Verifies that the status is equal to 200
     check( status.in(200 to 210) ) // Verifies that the status is one of: 200, 201, 202, ..., 209, 210
-    check( regex( a regex ).find(2).exists) ) // Verifies that there are at least two occurrences of the regex
+    check( regex( a regex ).find(1).exists) ) // Verifies that there are at least two occurrences of the regex
     check( regex( a regex ).notExists // Verifies that the regex is not matched in the response
