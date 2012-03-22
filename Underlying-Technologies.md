@@ -19,7 +19,7 @@ The Actor implementation used in Gatling is [Akka](http://akka.io).
 
 Scala is a powerful language that sits on the JVM. It puts together Object and Functional paradigms.
 
-The reason why Scala was chosen for developping Gatling was, in the first place, for being the language of choice for working with Akka.
+The reason why Scala was chosen for developping Gatling was, in the first place, for it being the language of choice for working with Akka.
 In the end, the Scala language was a huge help for building powerful and yet clean an simple APIs and DSLs.
 
 ## Asynchronous HTTP Client and Netty
