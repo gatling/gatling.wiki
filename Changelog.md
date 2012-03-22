@@ -3,7 +3,7 @@
 ### API changes:
 * Simulations:
   * txt format dropped, please convert to regular Scala classes
-  * Simulation no longer extend App, but has an apply method returning a List of ScenarioConfiguration
+  * Simulation no longer extends App, but has an apply method returning a List of ScenarioConfiguration
 * Checks:
   * eq becomes is
   * neq becomes not
