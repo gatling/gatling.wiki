@@ -182,4 +182,4 @@ Verifies that there are at least **two** occurrences of "aWord"
 ```scala
 check(regex("aWord").notExists)
 ```
-Verifies that the response contains "aWord"
+Verifies that the response doesn't contain "aWord"
