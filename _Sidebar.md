@@ -14,8 +14,10 @@
     * [[Advanced Usage]]
     * [[Recorder]]
     * [[FAQ]]
-  * DSL Reference
+  * Reference
+    * [[Configuration]]
     * [[Scenario Components]]
+    * [[Feeders|Feeders-Reference]]
     * [[Checks]]
     * [[HTTP]]
   * Community
