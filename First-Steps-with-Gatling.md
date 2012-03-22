@@ -4,7 +4,10 @@ This page and the next one will guide you through most of the features. You'll l
 
 Our mission during these two pages will be to test an e-banking application hosted on Cloud Foundry. We will first decide what scenario we want to create, then, we'll create it thanks to the Gatling Recorder and run it to see how the application behaved during the performance test.
 
-> You can see the resulting simulation files in the Gatling bundle, they are stored under two folders named `basic` and `advanced` in `user-files/simulations`.
+> **You can see the resulting simulation files in the Gatling bundle, they are stored under `user-files/simulations`:**
+
+** [`basic`](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/user-files/simulations/basic/BasicExampleSimulation.scala)
+** [`advanced`](https://github.com/excilys/gatling/tree/master/gatling-bundle/src/main/assembly/assembly-structure/user-files/simulations/advanced)
 
 ## The application under test <a href="#wiki-app-under-test" name="app-under-test">#</a>
 
