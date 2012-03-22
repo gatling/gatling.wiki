@@ -2,14 +2,17 @@ This page references all the checks available in Gatling. The modules in which a
 
 Checks are used on a request thanks to the method `check`. For example, on an HTTP request :
 
-    http("My Request") get("My Url") check( status.eq(200) )
-    
->Note: Almost every check can accept a function as argument of the form `(s: Session) => String`. This can be useful if you want to use values from the session.
+```scala
+http("My Request") get("My Url") check( status.eq(200) )
+```
 
->If you want to apply several checks on a response, you can pass all your checks as arguments of the `check`method:
+Several checks can be applied on a response:
 
 ```scala
-check(status.eq(200), regex("""<td class="number">ACC${account_id}</td>""").exists)
+check(
+  status.eq(200), 
+  regex("""<td class="number">ACC${account_id}</td>""").exists
+)
 ```
 
 ## Single valued vs Multi valued
@@ -19,13 +22,13 @@ The Checks API of Gatling allows them to be single valued or multivalued. This m
 For each type of check, there are different methods for verifying that the captured content is what it should be. Here is the list of the current strategies that can be applied to check values:
 
 * Single-valued checks
-  * `eq`        - equality check. Considered verified if `captured == expected`
-  * `neq`       - difference check. Considered verified if `captured != expected`
+  * `is`        - equality check. Considered verified if `captured == expected`
+  * `not`       - difference check. Considered verified if `captured != expected`
   * `exists`    - existence check. Considered verified if `captured != ∅`
   * `notExists` - non existence check. Considered verified if `captured == ∅`
   * `in`        - in-range check. Considered verified if `captured ∈ expected`
 * Multi-valued checks
-  * `eq`        - equality check. Considered verified if `captured == expected` in terms of list elements
+  * `is`        - equality check. Considered verified if `captured == expected` in terms of list elements
   * `size`      - size check. Considered verified if `captured.size == expected`
 
 >Note: If no strategy is specified, the `exists` one will be applied.
