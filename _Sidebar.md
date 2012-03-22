@@ -15,6 +15,7 @@
     * [[Getting Started]]
     * [[First Steps with Gatling]]
     * [[Advanced Usage]]
+  * Cookbooks
   * Reference
     * [[Configuration]]
     * [[Scenario Components]]
@@ -23,6 +24,7 @@
     * [[HTTP]]
     * [[Recorder]]
     * [[Reports]]
+  * Extensions
 
 ### Developing Gatling
 
