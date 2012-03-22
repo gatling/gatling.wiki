@@ -1,4 +1,4 @@
-## Scenarios 
+## Scenarios <a href="#wiki-scenario" name="scenario">#</a>
 
 ### What is a scenario?
 To represent users' behaviors, testers will have to define scenarios which will be written as scripts given to Gatling. These scenarios can be the result of measurements on the running application with analytics tools, or expected behavior from the future users of a new application. In any case, the creation of these scenarios is the key to meaningful results of the stress test.
@@ -43,7 +43,7 @@ The HTTP requests are the ones which are actually sent to the tested application
 
 For a complete description of scenarios, see the Reference articles
 
-## Simulation
+## Simulation <a href="#wiki-simulation" name="simulation">#</a>
 
 ### Definition
 A simulation is a load test. It is made of different scenarios, each representing a typical user behavior. Here is an example of simulation definition:
@@ -81,7 +81,7 @@ Gatling doesn't provide the tools to generate this test data. However, it allows
 
 Feeders are explained in details in the [Feeders-Reference](Feeders-Reference).
 
-## Checks
+## Checks <a href="#wiki-checks" name="checks">#</a>
 
 Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyze this response with [checks](Checks-Reference).
 
@@ -89,7 +89,7 @@ A check is a response processor that captures some part of it and verifies that 
 
 These checks allow you to be sure that the results obtained during the simulation are not related to server malfunctions. For example, Gatling could retrieve responses with good response times, but these responses may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
 
-## Reports
+## Reports <a href="#wiki-reports" name="reports">#</a>
 
 By default, Gatling automatically generates reports at the end of a simulation. They consist in HTML files, therefore, they are portable and they can be viewed on any device with a web browser.
 
