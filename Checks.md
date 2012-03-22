@@ -155,7 +155,9 @@ To help you understand the checks, here is a list of examples:
     check(regex("""https://(.*)""").count.is(5))
 Verifies that there are exactly 5 HTTPS links in the response
 
-    check(regex("""https://(.*)/.*""").findAll.eq(List("www.google.com", "www.mysecuredsite.com"))
+```scala
+check(regex("""https://(.*)/.*""").findAll.eq(List("www.google.com", "www.mysecuredsite.com"))
+```
 Verifies that there are two secured links pointing at the specified websites.
 
     check(status.is(200))
