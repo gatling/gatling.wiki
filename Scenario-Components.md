@@ -1,7 +1,5 @@
 Reference of the different components available to write scenarios with Gatling.
 
-If you are looking for the checks reference, see [this page](Checks-Reference)
-
 ## scenario
 
 This method is the first one of a scenario. It declares a new scenario with a name as parameter.
