@@ -1,4 +1,46 @@
-## [v1.1.0](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=open&page=1&milestone=2) - Planned <a href="#wiki-1.1.0" name="1.1.0">#</a>
+## [v1.1.0](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=open&page=1&milestone=2) <a href="#wiki-1.1.0" name="1.1.0">#</a>
+
+* API changes:
+  * Simulations:
+    * txt format dropped, please convert to regular Scala classes
+    * Simulation no longer extend App, but has an apply method returning a List of ScenarioConfiguration
+  * Checks:
+    * eq becomes is
+    * neq becomes not
+  * Session:
+    * now properly immutable, see #372
+* Features:
+  * Engine:
+    * configurable run id and run description, see #416
+    * periodic statistic display while running, see #384
+    * link to generated reports, see #383
+  * Check API:
+    * Check API is now type safe
+    * optional transform step on extraction result
+    * new JSONPath, see #433
+    * xpath namespaces support, see #434
+  * Feeder API:
+    * new JDBC feeders for retrieving data from a SGBDR, see #37
+    * escape character support on CSV based feeders, see #105
+    * circular feeders, see #321
+  * HTTP API:
+    * follow redirect support, see #105
+    * clean cookie handling, see #396
+  * Charts API:
+    * configurable time window, see #323
+    * new active transactions/sec over time chart
+    * new response latency over time chart
+  * Recorder:
+    * no longer an ubber jar, now to be launched from a script
+    * follow redirect support
+    * configurable generated Simulation package and class name, see #438
+    * configurable encoding, see #386
+
+And tons of bug fixes and performance enhancements!
+
+See [milestone](https://github.com/excilys/gatling/issues?milestone=2&sort=created&direction=desc&state=closed) for full list.
+
+See migration guide.
 
 ## [v1.0.3](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=5) - Bug fix <a href="#wiki-1.0.3" name="1.0.3">#</a>
 
@@ -8,7 +50,7 @@
 
 * Enhancements
   * Issues [#345](https://github.com/excilys/gatling/issues/345), [#348](https://github.com/excilys/gatling/issues/348) & [#330](https://github.com/excilys/gatling/issues/330) - Better support for long scenarios (via [manual splitting](https://github.com/excilys/gatling/wiki/Basic-Usage#wiki-long-scenarios))
-  * [Issue #347](https://github.com/excilys/gatling/issues/334) - Recorder splits long scenarios so they can be run with no extra configuration.
+  * Issue [#347](https://github.com/excilys/gatling/issues/334) - Recorder splits long scenarios so they can be run with no extra configuration.
   
 
 ## [v1.0.1](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=3) - Bug fix  <a href="#wiki-1.0.1" name="1.0.1">#</a>
