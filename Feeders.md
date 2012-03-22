@@ -48,9 +48,9 @@ scenario("My Scenario")
 
 The source is the place from where data will be retrieved; the strategy defines how these data should be used.
 
-## Feeder Sources
+## Feeder Sources <a href="#wiki-sources" name="sources">#</a>
 
-### Separated Values Files
+### Separated Values Files <a href="#wiki-csv" name="csv">#</a>
 
 >Since v1.0
 
@@ -92,7 +92,7 @@ If you want to use another escaping character, you can set one while declaring y
 val userCredentials = csv("user_credentials.csv", '#')
 ```
 
-### JDBC
+### JDBC <a href="#wiki-jdbc" name="jdbc">#</a>
 >Since v1.1
 
 Gatling feeders provide support for JDBC data. You can ask a feeder to get values from a database instead of a file. The method signatures are all the same for every supported database:
@@ -117,10 +117,10 @@ The `databaseURL` must be a JDBC URL (ie: `jdbc:postgresql:gatling`), the `usern
  
 >Note: Do not forget to add the required connector jar in the classpath (`lib/` folder in the bundle)
 
-## Feeder Strategies
+## Feeder Strategies <a href="#wiki-strategies" name="strategies">#</a>
 Once the values have been retrieved from the source, the feeder can be consumed. The way it is consumed depends on the strategy used.
 
-### Queue strategy
+### Queue strategy <a href="#wiki-queue" name="queue">#</a>
 >Since v1.0
 
 The default strategy (ie: if you don't specify one) is the queue strategy. Each time `feed` is called, the first record of the feeder is removed from the queue and injected into the session.
@@ -133,18 +133,18 @@ csv("user_credentials.csv").queue
 csv("user_credentials.csv")        // It is the same as above since queue is the default strategy
 ```
 
-### Random strategy
+### Random strategy <a href="#wiki-random" name="random">#</a>
 >Since v1.0
 
 For this strategy, each time `feed` is called, a random record is picked inside the feeder and injected into the session.
 
 The records are not removed from the feeder when injected.
 
-### Circular strategy
+### Circular strategy <a href="#wiki-circular" name="circular">#</a>
 >Since v1.1
 
 The circular strategy will loop on the values contained in the feeder. If there are N values in the feeder and the `feed` method has been called N+1 times, then, the record #1 will be 
 
-## Custom Feeders
+## Custom Feeders <a href="#wiki-custom" name="custom">#</a>
 
 Coming soon...
