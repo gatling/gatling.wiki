@@ -152,7 +152,9 @@ _key_ is a String
 
 To help you understand the checks, here is a list of examples: 
 
-    check(regex("""https://(.*)""").count.is(5))
+```scala
+check(regex("""https://(.*)""").count.is(5))
+```
 Verifies that there are exactly 5 HTTPS links in the response
 
 ```scala
@@ -160,14 +162,22 @@ check(regex("""https://(.*)/.*""").findAll.eq(List("www.google.com", "www.mysecu
 ```
 Verifies that there are two secured links pointing at the specified websites.
 
-    check(status.is(200))
+```scala
+check(status.is(200))
+```
 Verifies that the status is equal to 200
 
-    check(status.in(200 to 210))
+```scala
+check(status.in(200 to 210))
+```
 Verifies that the status is one of: 200, 201, 202, ..., 209, 210
 
-    check(regex( a regex ).find(1).exists))
+```scala
+check(regex( a regex ).find(1).exists))
+```
 Verifies that there are at least two occurrences of the regex
 
-    check(regex( a regex ).notExists)
+```scala
+check(regex( a regex ).notExists)
+```
 Verifies that the regex is not matched in the response
