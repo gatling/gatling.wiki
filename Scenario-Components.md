@@ -4,7 +4,9 @@ Reference of the different components available to write scenarios with Gatling.
 
 This method is the first one of a scenario. It declares a new scenario with a name as parameter.
 
-    scenario("My Scenario")
+```scala
+scenario("My Scenario")
+```
 
 You can use any character in the name of the scenario **_except_** tabulations: **\t**.
 
@@ -14,12 +16,14 @@ You can use any character in the name of the scenario **_except_** tabulations: 
 
 This method allows you to define a chain in the script and use it at different places in the scenario:
 
-    val myChain = chain.exec( http("...") ... ).pause(4).exec( http("...") ...) ...
-    
-    scenario("My Scenario")
-        .insertChain(myChain)
-        .exec( http("...") ... )
-        .insertChain(myChain)
+```scala
+val myChain = chain.exec( http("...") ... ).pause(4).exec( http("...") ...) ...
+
+scenario("My Scenario")
+    .insertChain(myChain)
+    .exec( http("...") ... )
+    .insertChain(myChain)
+```
 
 As the previous example shows, the same chain can be inserted at several places in the scenario. You can use this chain directly in methods expecting chains as parameters.
 
@@ -29,8 +33,10 @@ As the previous example shows, the same chain can be inserted at several places 
 
 This method is used to execute an action. Actions are usually requests (HTTP, LDAP, POP, IMAP, etc) that will be sent during the simulation. For example, using Gatling HTTP one would write the following line:
 
-    scenario("My Scenario")
-        .exec( http("Get Homepage").get("http://github.com/excilys/gatling") )
+```scala
+scenario("My Scenario")
+    .exec( http("Get Homepage").get("http://github.com/excilys/gatling") )
+```
 
 Any action that will be executed will be called with exec.
 
