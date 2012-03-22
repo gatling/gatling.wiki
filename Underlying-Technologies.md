@@ -1,4 +1,4 @@
-## Akka Actors
+## Akka Actors <a href="wiki-akka-actors" name="akka-actors">#</a>
 
 Gatling doesn't use the **1 thread = 1 user** paradigm.
 
@@ -15,26 +15,26 @@ The actor model is an easy way to do parallel computing, without the hassle of m
 
 The Actor implementation used in Gatling is [Akka](http://akka.io).
 
-## Scala
+## Scala <a href="wiki-scala" name="scala">#</a>
 
 [Scala](http://www.scala-lang.org) is a powerful language that sits on the JVM. It puts together Object and Functional paradigms.
 
 The reason why Scala was chosen for developping Gatling was, in the first place, for it being the language of choice for working with Akka.
 In the end, the Scala language was a huge help for building powerful and yet clean an simple APIs and DSLs.
 
-## Asynchronous HTTP Client and Netty
+## Asynchronous HTTP Client and Netty  <a href="wiki-ahc-netty" name="ahc-netty">#</a>
 
 To take advantage of the asynchronous nature of the actor model, and to optimize performances, Gatling uses an asynchronous HTTP Client library which is named after its purpose: [Async HTTP Client](http://github.com/sonatype/async-http-client). This library is an abstraction layer with a nice DSL for building and sending async requests.
 
 We use [Netty](http://www.netty.io) as the underlying HTTP technology.
 
-## VTD-XML
+## VTD-XML <a href="wiki-vtd-xml" name="vtd-xml">#</a>
 
 Another field needed optimization, it is the XPath parser. As a matter of fact, most parsers load the XML document in memory and creates its DOM in memory, leading to big memory usage which Gatling wants to avoid, as an efficient application. For this purpose, we use VTD-XML, an XML parsing library that loads the XML document in memory but do not create the DOM, it creates index instead, leading to big memory savings and small copy times.
 
 >VTD-XML support is provided in a module appart from Gatling as VTD-XML is [licensed](License) under the GPL. Project is hosted [here](https://github.com/excilys/gatling-vtd).
 
-## Highstock and Highcharts
+## Highstock and Highcharts  <a href="wiki-highstock" name="highstock">#</a>
 
 Gatling uses the Highstock and Highcharts javascript libraries for report vizualisation.
 
