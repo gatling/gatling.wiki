@@ -17,7 +17,7 @@ In this tutorial, you'll be playing with an e-banking application named 'excilys
 
 This application was developed by [eBusiness Information, Excilys Group] (http://www.ebusinessinformation.fr) to serve as a testing base for Gatling's performances.
 
-Indeed, it was developed with performance and code quality in mind, which lead to an quite fast and responsive application. The source is available [here on Github](https://github.com/excilys/excilys-bank).
+Indeed, it was developed with performance and code quality in mind, which lead to an quite fast and responsive application. The source is available <a target="_blank" href="https://github.com/excilys/excilys-bank">here on Github</a>.
 
 The main features available in this application are:
 
