@@ -6,8 +6,8 @@ Our mission during these two pages will be to test an e-banking application host
 
 > **You can see the resulting simulation files in the Gatling bundle, they are stored under `user-files/simulations`:**
 
-> * [`basic`](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/user-files/simulations/basic/BasicExampleSimulation.scala)
-> * [`advanced`](https://github.com/excilys/gatling/tree/master/gatling-bundle/src/main/assembly/assembly-structure/user-files/simulations/advanced)
+> * <a href="https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/user-files/simulations/basic/BasicExampleSimulation.scala">basic</a>
+> * <a href="https://github.com/excilys/gatling/tree/master/gatling-bundle/src/main/assembly/assembly-structure/user-files/simulations/advanced">advanced</a>
 
 ## The application under test <a href="#wiki-app-under-test" name="app-under-test">#</a>
 
