@@ -1,6 +1,6 @@
 Reference of the different components available to write scenarios with Gatling.
 
-## scenario
+## scenario <a href="#wiki-scenario" name="scenario">#</a>
 
 This method is the first one of a scenario. It declares a new scenario with a name as parameter.
 
@@ -12,7 +12,7 @@ You can use any character in the name of the scenario **_except_** tabulations: 
 
 >Note that the method `chain` used in loops and conditional statements can be seen as an anonymous scenario
 
-## insertChain
+## insertChain <a href="#wiki-insert-chain" name="insert-chain">#</a>
 
 This method allows you to define a chain in the script and use it at different places in the scenario:
 
@@ -29,7 +29,7 @@ As the previous example shows, the same chain can be inserted at several places 
 
 >Note: If you want to repeat the use of a chain, prefer using a loop
 
-## exec
+## exec <a href="#wiki-exec" name="exec">#</a>
 
 This method is used to execute an action. Actions are usually requests (HTTP, LDAP, POP, IMAP, etc) that will be sent during the simulation. For example, using Gatling HTTP one would write the following line:
 
@@ -45,7 +45,7 @@ Apart from actions, exec can take a function (Session => Session) as argument. U
 
 >Be advised that Sessions are immutable in Gatling. That's why the signature of the function is `Session => Session`. Don't forget to return the session if needed.
 
-## pause
+## pause <a href="#wiki-pause" name="pause">#</a>
 
 When a user sees a page he/she often reads what is shown and then chooses to click on another link. To reproduce this behavior, the pause method is used. There are several ways of using it:
 
@@ -65,7 +65,7 @@ pause(4, 5, SECONDS) // you can also specify the unit if you need to
 
 >Available units are: NANOSECONDS, MICROSECONDS, MILLISECONDS, SECONDS, MINUTES, HOURS, DAYS
 
-## doIf
+## doIf <a href="#wiki-do-if" name="do-if">#</a>
 
 Gatling's DSL has conditional execution support. If you want to execute a specific chain of actions only when some condition is satisfied, you can do so using the doIf method. It will check if a value in the session equals the one you specified:
 
