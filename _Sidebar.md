@@ -2,24 +2,24 @@
 ### User Documentation
   * General Information
     * [[Introduction]]
-    * [[Sponsors]]
     * [[Underlying Technologies]]
+    * [[Concepts]]
     * [[Benchmarks]]
+    * [[Sponsors]]
     * [[Changelog]]
     * [[License]]
-  * Using Gatling
+    * [[FAQ]]
+  * Tutorial
     * [[Getting Started]]
-    * [[Concepts]]
     * [[First Steps with Gatling]]
     * [[Advanced Usage]]
-    * [[Recorder]]
-    * [[FAQ]]
   * Reference
     * [[Configuration]]
     * [[Scenario Components]]
     * [[Feeders|Feeders-Reference]]
     * [[Checks]]
     * [[HTTP]]
+    * [[Recorder]]
   * Community
     * [[Contributing]]
 
