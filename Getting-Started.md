@@ -10,7 +10,7 @@ You can get Gatling [here](https://github.com/excilys/gatling/downloads) **bundl
 
 Gatling is compiled with JDK6.
 The launch scripts set up JVM options that may only be available since latest JDK6 versions.
-Considering upgrading, or editing the scripts for removing the unsupported options.
+If you use an old JDK, please consider upgrading, or edit the scripts for removing the unsupported options.
 
 ## Installing Gatling <a href="#wiki-install" name="install">#</a>
 
