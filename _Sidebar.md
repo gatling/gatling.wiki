@@ -25,6 +25,9 @@
     * [[Recorder]]
     * [[Reports]]
   * Extensions
+    * [[VTD XML]]
+    * [[Maven Plugin]]
+    * [[Debian Package]]
 
 ### Developing Gatling
 
