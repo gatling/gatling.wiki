@@ -1,5 +1,3 @@
-## General principles
-
 The Check API is used for verifying that the response to a request matches expectations and capturing some elements in it.
 
 Checks are performed on a request thanks to the method `check`.
