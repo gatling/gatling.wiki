@@ -18,12 +18,14 @@ What if the login process succeeded (we actually got our 302 status code), but t
 
 We would like to verify that we actually are viewing the list of our accounts. To do so, we will use a Regular Expression Check:
 
-    .exec(
-      http("request_4")
-        .get("/private/bank/accounts.html")
-        .headers(headers_4)
-        .check(regex("""<td class="number">ACC${account_id}</td>""").exists)
-    )
+```scala
+.exec(
+  http("request_4")
+    .get("/private/bank/accounts.html")
+    .headers(headers_4)
+    .check(regex("""<td class="number">ACC${account_id}</td>""").exists)
+)
+```
 
 >Note: The ${account_id} syntax is the same as for the feeders, we will explain it right after.
 
