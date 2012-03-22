@@ -54,7 +54,7 @@ It can contain 0 or 1 capture group.
 ```scala
 regex("""<td class="number">""")
 regex("""<td class="number">ACC${account_id}</td>""")
-regex("""<a href="/excilys-bank-web/private/bank/account/(ACC[0-9]*)/operations.html">""")
+regex("""/excilys-bank-web/private/bank/account/(ACC[0-9]*)/operations.html""")
 ```
 
 >Note: In scala, you can use escaped strings with this notation: `"""my "non-escaped" string"""`. This simplifies the writing and reading of regular expressions.
