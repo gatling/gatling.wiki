@@ -5,7 +5,7 @@ If you are here, you probably know a bit of Gatling. To show the advanced featur
 Checks are an important feature of Gatling, as you may have noticed, there are some added by the Recorder:
 
 ```scala
-  .exec(
+  exec(
     http("request_1")
       .get("/")
       .headers(headers_1)
