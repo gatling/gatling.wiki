@@ -1,14 +1,16 @@
 ## Contents
+### General Information
+  * [[Introduction]]
+  * [[Underlying Technologies]]
+  * [[Concepts]]
+  * [[Benchmarks]]
+  * [[Sponsors]]
+  * [[Changelog]]
+  * [[License]]
+  * [[FAQ]]
+  * [[Contributing]]
+
 ### User Documentation
-  * General Information
-    * [[Introduction]]
-    * [[Underlying Technologies]]
-    * [[Concepts]]
-    * [[Benchmarks]]
-    * [[Sponsors]]
-    * [[Changelog]]
-    * [[License]]
-    * [[FAQ]]
   * Tutorial
     * [[Getting Started]]
     * [[First Steps with Gatling]]
@@ -20,8 +22,6 @@
     * [[Checks]]
     * [[HTTP]]
     * [[Recorder]]
-  * Community
-    * [[Contributing]]
 
 ### Developing Gatling
 
