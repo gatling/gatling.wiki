@@ -1,19 +1,96 @@
+** General principles
+
+The Check API is used for verifying that the response to a request matches expectations and capturing some elements in it.
+
+Checks are performed on a request thanks to the method `check`.
+For example, on an HTTP request :
+
+```scala
+http("My Request").get("myUrl").check(status.is(200))
+```
+
+One can of course perform multiple checks:
+
+```scala
+http("My Request").get("myUrl").check(status.not(404), status.not(500)))
+```
+
+This API provides a dedicated DSL for chaining the following steps:
+
+1. defining the check
+2. extracting
+3. transforming
+4. verifying
+5. saving
+
+** Defining the check type
+
+This part is specific to a given Check implementation.
+
+The HTTP Check implementation provides the following built-ins:
+
+* HTTP status:
+  * `status`
+
+* HTTP header:
+  * `header(headerName)`
+`headerName` can be a simple String, an evaluatable String containing expression, or a (Session => String) function.
+
+* HTTP response body:
+  * `regex(expression)`: Java regular expressions to be applied on any text response body.
+`expression` can be a simple String, an evaluatable String containing expression, or a (Session => String) function.
+It can contain 0 or 1 capture group.
+
+```scala
+regex("""<td class="number">""")
+regex("""<td class="number">ACC${account_id}</td>""")
+regex("""<a href="/excilys-bank-web/private/bank/account/(ACC[0-9]*)/operations.html">""")
+```
+
+  * `xpath(expression, namespaces)` XPath 1.0 expression to be applied on an XML response body.
+`expression` can be a simple String, an evaluatable String containing expression, or a (Session => String) function.
+`namespaces` is an optional List of couples of (prefix, uri)
+
+```scala
+xpath("//input[@id='text1']/@value")
+```
+
+  * `jsonPath(expression)`, similar to XPath 1.0, but to be applied on a JSON response body. It is intended for capturing leaves of the JSON tree, so only a subset of XPath is supported.
+`expression` can be a simple String, an evaluatable String containing expression, or a (Session => String) function.
+
+```scala
+jsonPath("//foo/bar[2]/baz")
+```
+
+** Extracting
+
+* find: find the first occurrence
+* find(occurrence): find the occurrence of the given rank
+* findAll: find all the occurrences
+* count: count all the occurrences
+
+find(occurrence), findAll and count are only available on check types that might produce multiple results. For example, status only has find.
+
+** Transforming
+
+Transforming is an option step for transforming the result of the extraction
+
+
+
+
+
+
+
+
 This page references all the checks available in Gatling. The modules in which an item is present are indicated below the item's name.
 
-Checks are used on a request thanks to the method `check`. For example, on an HTTP request :
+
 
 ```scala
 http("My Request") get("My Url") check( status.eq(200) )
 ```
 
-Several checks can be applied on a response:
 
-```scala
-check(
-  status.eq(200), 
-  regex("""<td class="number">ACC${account_id}</td>""").exists
-)
-```
 
 ## Find and Verify (TODO)
 
