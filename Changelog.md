@@ -1,4 +1,4 @@
-## [v1.1.0](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=open&page=1&milestone=2) <a href="#wiki-1.1.0" name="1.1.0">#</a>
+## [v1.1.0](https://github.com/excilys/gatling/issues?milestone=2&sort=created&direction=desc&state=closed) <a href="#wiki-1.1.0" name="1.1.0">#</a>
 
 ### API changes:
 * Simulations:
@@ -9,6 +9,8 @@
   * neq becomes not
 * Session:
   * now properly immutable, see [#372]((https://github.com/excilys/gatling/issues/372)
+
+**See migration guide.**
 
 ### Features:
 * Engine:
@@ -41,10 +43,6 @@
   * new gatling debian package, contributed by @nhuray
 
 And tons of bug fixes and performance enhancements!
-
-See [milestone](https://github.com/excilys/gatling/issues?milestone=2&sort=created&direction=desc&state=closed) for full list.
-
-See migration guide.
 
 ## [v1.0.3](https://github.com/excilys/gatling/issues?sort=created&direction=desc&state=closed&page=1&milestone=5) - Bug fix <a href="#wiki-1.0.3" name="1.0.3">#</a>
 
