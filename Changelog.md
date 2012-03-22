@@ -35,6 +35,9 @@
     * follow redirect support
     * configurable generated Simulation package and class name, see [#438]((https://github.com/excilys/gatling/issues/438)
     * configurable encoding, see [#386]((https://github.com/excilys/gatling/issues/386)
+  * Extensions:
+    * new gatling-maven-plugin, contributed by @nhuray
+    * new gatling debian package, contributed by @nhuray
 
 And tons of bug fixes and performance enhancements!
 
