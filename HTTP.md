@@ -6,6 +6,54 @@ HTTP requests are declared in `exec()` method, eg:
 exec( http(...).queryParam(...) )
 ```
 
+## Protocol Configuration
+
+As every protocol in Gatling, the HTTP protocol can be configured for a scenario. This is done thanks to the following statements:
+
+```scala
+val httpConf = httpConfig.baseURL("http://my.website.tld")
+...
+List(
+  scn.configure.protocolConfig(httpConf)
+)
+```
+
+### Base URL
+
+As you may have seen in the previous example, you can set a base URL. This base URL will be prepended to all urls that does not start with `http`, eg:
+
+```scala
+val httpConf = httpConfig.baseURL("http://my.website.tld")
+
+val scn = scenario("My Scenario")
+           .exec(
+             http("My Request")
+               .get("/my_path") // Will actually make a request on "http://my.website.tld/my_path"
+           )
+           .exec(
+             http("My Other Request")
+               .get("http://other.website.tld") // Will make a request on "http://other.website.tld"
+           ...
+
+List(
+  scn.configure.protocolConfig(httpConf)...
+)
+```
+
+### Outgoing Proxy
+
+If your simulation must be run behind a proxy, you can tell Gatling to use a proxy to send the HTTP requests.
+
+You can set the HTTP proxy, on optional HTTPS proxy and optional credentials for the proxy:
+
+```scala
+val httpConf = httpConfig.proxy("myProxyHost", 8080)
+                         .httpsPort(8143)
+                         .credentials("myUsername","myPassword")
+```
+
+### Follow Redirects
+
 ## Declaring an HTTP request
 
 ### Method and URI
