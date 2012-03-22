@@ -8,33 +8,33 @@
     * eq becomes is
     * neq becomes not
   * Session:
-    * now properly immutable, see #372
+    * now properly immutable, see [#372]((https://github.com/excilys/gatling/issues/372)
 * Features:
   * Engine:
-    * configurable run id and run description, see #416
-    * periodic statistic display while running, see #384
-    * link to generated reports, see #383
+    * configurable run id and run description, see [#416]((https://github.com/excilys/gatling/issues/416)
+    * periodic statistic display while running, see [#384]((https://github.com/excilys/gatling/issues/384)
+    * link to generated reports, see [#383]((https://github.com/excilys/gatling/issues/383)
   * Check API:
     * Check API is now type safe
     * optional transform step on extraction result
-    * new JSONPath, see #433
-    * xpath namespaces support, see #434
+    * new JSONPath, see #433]((https://github.com/excilys/gatling/issues/433)
+    * xpath namespaces support, see [#434]((https://github.com/excilys/gatling/issues/434)
   * Feeder API:
-    * new JDBC feeders for retrieving data from a SGBDR, see #37
-    * escape character support on CSV based feeders, see #105
-    * circular feeders, see #321
+    * new JDBC feeders for retrieving data from a SGBDR, see [#37]((https://github.com/excilys/gatling/issues/37)
+    * escape character support on CSV based feeders, see [#105]((https://github.com/excilys/gatling/issues/105)
+    * circular feeders, see [#321]((https://github.com/excilys/gatling/issues/321)
   * HTTP API:
-    * follow redirect support, see #105
-    * clean cookie handling, see #396
+    * follow redirect support, see [#105]((https://github.com/excilys/gatling/issues/105)
+    * clean cookie handling, see [#396]((https://github.com/excilys/gatling/issues/396)
   * Charts API:
-    * configurable time window, see #323
+    * configurable time window, see [#323]((https://github.com/excilys/gatling/issues/323)
     * new active transactions/sec over time chart
     * new response latency over time chart
   * Recorder:
     * no longer an ubber jar, now to be launched from a script
     * follow redirect support
-    * configurable generated Simulation package and class name, see #438
-    * configurable encoding, see #386
+    * configurable generated Simulation package and class name, see [#438]((https://github.com/excilys/gatling/issues/438)
+    * configurable encoding, see [#386]((https://github.com/excilys/gatling/issues/386)
 
 And tons of bug fixes and performance enhancements!
 
