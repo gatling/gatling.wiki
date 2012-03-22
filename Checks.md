@@ -15,7 +15,7 @@ check(
 )
 ```
 
-## Single valued vs Multi valued
+## Find and Verify (TODO)
 
 The Checks API of Gatling allows them to be single valued or multivalued. This means that you can either retrieve one or more results in the response and store them in the session.
 
