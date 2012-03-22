@@ -10,18 +10,9 @@ If anyone can come with an Apache 2 licenced solution that's as sexy and plug-an
 
 See [Licence section](https://github.com/excilys/gatling/wiki/License)
 
-**<a href="#wiki-gatling-home-missing" name="gatling-home-missing">Q</a>: Gatling gives me the following message: '_GATLING_HOME environnement variable is not set and could not be guessed automatically. Please set GATLING_HOME and try to launch Gatling again._'**
-
-You have to set the GATLING_HOME environment variable. GATLING_HOME represents the path to the folder in which Gatling is installed, this folder contains the `bin` folder.
-
- * **Linux users**: Open `~/.bashrc` and add the following line at the end of the file: `export GATLING_HOME=/path/to/your/gatling/folder` with the right path to Gatling.
- * **Windows users**: Open the control panel, then go into `System > Advanced Settings > Environment Variables`. Create a new Environment variable named GATLING_HOME and set to the folder in which Gatling is. 
- 
-Restart your terminal, that's it! Now you can run Gatling.
-
 **<a href="#wiki-stack-overflow" name="stack-overflow">Q</a>: When I launch my simulation, I get a StackOverflowError, What can I do?**
 
-It is likely that your simulation contains a very long method chain. You can follow this [advice](https://github.com/excilys/gatling/issues/345#issuecomment-3449721) and cut your simulation or increase the stack memory size with the `-Xss` switch.
+It is likely that your simulation contains a very long method chain. You can follow this [advice](https://github.com/excilys/gatling/issues/345#issuecomment-3449721) and cut your simulation or increase in the launch script the stack memory size with the `-Xss` switch.
 
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
