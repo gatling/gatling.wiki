@@ -280,14 +280,7 @@ Choose your simulation and press **Enter** to run it! Here is what it looks like
 ## Analyzing the simulation <a href="#wiki-analyze-simulation" name="analyze-simulation">#</a>
 When the simulation is done, Gatling generates reports for you to be able to analyze what happened during the simulation and detect performance caveats in your application.
 
-There are 3 (and couting) types of reports:
-
-* Active Sessions
-* Number of requests per second
-* A detailed report for each request
-* ...
-
-For more information about these reports see XXX
+For comprehensive information about these reports see XXX
 
 ### Active Sessions
 This report simply shows the number of active sessions (or active users) per second during the simulation:
