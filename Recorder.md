@@ -9,11 +9,11 @@ Currently, it is developed in Java and uses different libraries:
 * Velocity for the template engine
 
 ## How to run it ?
-As Gatling Recorder is an independent module, it's packaged as a JAR that can be executed as a standalone application.
+The recorder is launched thanks to a launch script (as is the engine):
 
-Extract the archive of gatling-bundle and move into the recorder directory. Gatling Recorder can be launched with this command line:
-
-`java -jar gatling-recorder-1.0.0.jar`
+```bash
+~$ $GATLING_HOME/bin/recorder.sh
+```
 
 When done, the configuration interface will appear, allowing you to set the different parameters of the recorder.
 
@@ -29,8 +29,6 @@ The recorder can log HTTP and HTTPS requests, therefore, it can listen on two po
 To use the recorder, you have to configure your browser so that it uses the recorder as a proxy. To do so, use the "Settings" menu of the browser.
 
 ![Browser settings](https://github.com/excilys/gatling/wiki/img/recorder-browser_settings.png)
-
-> Note: This is for Mozilla Firefox v3.6 on Ubuntu. This may be a little different contingent on operating system or browser and versions.
 
 In the "Advanced settings" tab, click on "Network" (or "Connection") and change the settings to the recorder ports for HTTP and HTTPS.
 
