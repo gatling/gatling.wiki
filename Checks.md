@@ -1,3 +1,5 @@
+## Concepts <a href="#wiki-checks" name="checks">#</a>
+
 The Check API is used for verifying that the response to a request matches expectations and capturing some elements in it.
 
 Checks are performed on a request thanks to the method `check`.
@@ -21,20 +23,20 @@ This API provides a dedicated DSL for chaining the following steps:
 4. verifying
 5. saving
 
-## Defining the check type
+## Defining the check type <a href="#wiki-type" name="type">#</a>
 
 This part is specific to a given Check implementation.
 
 The HTTP Check implementation provides the following built-ins:
 
-### HTTP status:
+### HTTP status: <a href="#wiki-status" name="status">#</a>
 `status`
 
 Targets the HTTP response status code.
 
 >Note: A status check is automatically added to a request when you don't specify one. It checks that the HTTP response has a 2XX status code.
 
-### HTTP header:
+### HTTP header: <a href="#wiki-header" name="header">#</a>
 `header(headerName)`
 
 Targets the HTTP response header of the given name.
@@ -43,7 +45,7 @@ _headerName_ can be a simple String, an evaluatable String containing expression
 >Note: The header names are available as constants in the DSL. They all are written in upper case and words are separated with underscores, eg: CONTENT_TYPE
 
 ### HTTP response body:
-* `regex(expression)`
+* `regex(expression)` <a href="#wiki-regex" name="regex">#</a>
 
 Defines a Java regular expression to be applied on any text response body.
 
@@ -59,7 +61,7 @@ regex("""/private/bank/account/(ACC[0-9]*)/operations.html""")
 
 >Note: In scala, you can use escaped strings with this notation: `"""my "non-escaped" string"""`. This simplifies the writing and reading of regular expressions.
 
-* `xpath(expression, namespaces)`
+* `xpath(expression, namespaces)` <a href="#wiki-xpath" name="xpath">#</a>
 
 Defines an XPath 1.0 expression to be applied on an XML response body.
 
@@ -73,7 +75,7 @@ xpath("//input[@id='text1']/@value")
 
 >Note: You can also use vtdXpath(xpathExpression: String), this check uses VTD as the XPath engine, it is available as a [separate module](https://github.com/excilys/gatling-vtd).
 
-* `jsonPath(expression)`
+* `jsonPath(expression)` <a href="#wiki-json" name="json">#</a>
 
 Similar to XPath 1.0, but to be applied on a JSON response body. It is intended for capturing leaves of the JSON tree, so only a subset of XPath is supported.
 
@@ -85,7 +87,7 @@ jsonPath("//foo/bar[2]/baz")
 
 >Note: HTTP checks are performed in the order of HTTP element precedence: first status, then headers, then response body.
 
-## Extracting
+## Extracting <a href="#wiki-extracting" name="extracting">#</a>
 
 * `find`: return the first occurrence
 
@@ -101,7 +103,7 @@ find(occurrence), findAll and count are only available on check types that might
 
 >Note: In case of no extracting step is defined, a _find_ is added implicitly. 
 
-## Transforming
+## Transforming <a href="#wiki-transforming" name="transforming">#</a>
 
 'transform(transformationFunction)'
 Transforming is an **optional** step for transforming the result of the extraction before trying to match or save it.
@@ -111,29 +113,29 @@ _transformationFunction_ is a function whose input is the extraction result and 
 ```scala
 transform((s: String) => s + "foo")'
 ```
-## Verifying
+## Verifying <a href="#wiki-verifying" name="verifying">#</a>
 
-* `is(expected)`
+* `is(expected)` <a href="#wiki-is" name="is">#</a>
 
 Checks that the value is equal to the expected one.
 
 _expected_ is a function that returns a value of the same type of the previous step (extraction or transformation). In case of a String, it can also be a static String or a String with an EL expression.
 
-* `not(expected)`
+* `not(expected)` <a href="#wiki-not" name="not">#</a>
 
 Checks that the value is different from the expected one.
 
 _expected_ is a function that returns a value of the same type of the previous step (extraction or transformation). In case of a String, it can also be a static String or a String with an EL expression.
 
-* `exists`
+* `exists` <a href="#wiki-exists" name="exists">#</a>
 
 Checks that the value exists and is not empty in case of multiple results.
 
-* `notExists`
+* `notExists` <a href="#wiki-notExists" name="notExists">#</a>
 
 Checks that the value doesn't exist and or is empty in case of multiple results.
 
-* `in(sequence)`
+* `in(sequence)` <a href="#wiki-in" name="in">#</a>
 
 Checks that the value belongs to a given sequence.
 
@@ -141,14 +143,14 @@ _expected_ is a function that returns a sequence of values of the same type of t
 
 >Note: In case of no verifying step is defined, a _exists_ is added implicitly. 
 
-## saving
+## Saving <a href="#wiki-saving" name="saving">#</a>
 `saveAs(key)`
 
 Saving is an optional step for storing the result of the previous step (extraction or transformation) into the virtual user Session, so that it can be reused later.
 
 _key_ is a String
 
-## Putting it all together
+## Putting it all together <a href="#wiki-examples" name="examples">#</a>
 
 To help you understand the checks, here is a list of examples: 
 
