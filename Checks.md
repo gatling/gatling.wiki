@@ -1,4 +1,4 @@
-** General principles
+## General principles
 
 The Check API is used for verifying that the response to a request matches expectations and capturing some elements in it.
 
@@ -23,7 +23,7 @@ This API provides a dedicated DSL for chaining the following steps:
 4. verifying
 5. saving
 
-** Defining the check type
+## Defining the check type
 
 This part is specific to a given Check implementation.
 
@@ -62,7 +62,7 @@ xpath("//input[@id='text1']/@value")
 jsonPath("//foo/bar[2]/baz")
 ```
 
-** Extracting
+## Extracting
 
 * find: find the first occurrence
 * find(occurrence): find the occurrence of the given rank
