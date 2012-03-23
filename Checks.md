@@ -162,7 +162,7 @@ Verifies that there are exactly 5 HTTPS links in the response
 ```scala
 check(regex("""https://(.*)/.*""")
       .findAll
-      .eq(List("www.google.com", "www.mysecuredsite.com"))
+      .is(List("www.google.com", "www.mysecuredsite.com"))
 ```
 Verifies that there are two secured links pointing at the specified websites.
 
