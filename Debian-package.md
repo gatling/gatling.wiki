@@ -1,3 +1,3 @@
-contributed by @nhuray.
+Contributed by @nhuray.
 
-download [here](https://github.com/excilys/gatling/downloads).
+Download [here](https://github.com/excilys/gatling/downloads).
