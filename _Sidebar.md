@@ -1,3 +1,5 @@
+** 03/23/2012 New : Gatling 1.1.0**
+
 ## Contents
 ### User Documentation
   * General Information
