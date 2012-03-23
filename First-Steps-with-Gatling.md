@@ -148,7 +148,7 @@ The last part of the file contains the simulation definition, this is where you 
 
 ```scala
 List(
-    scn.configure users 1 protocolConfig httpConf
+    scn.configure.users(1).protocolConfig(httpConf)
 )
 ```
 
@@ -166,8 +166,8 @@ val chain_1 = chain.exec(...)...
 val chain_2 = chain.exec(...)...
 
 val scn = scenario("My Scenario")
-            .insertChain( chain_1 )
-            .insertChain( chain_2 )
+            .insertChain(chain_1)
+            .insertChain(chain_2)
 
 [...]
 ```
@@ -180,7 +180,9 @@ So, this is great, we can load test our server with... one user! We are going to
 ### Increasing the number of users <a href="#wiki-number-users" name="number-users">#</a>
 To increase the number of simulated users, all you have to do is to change the configuration of the simulation as follows:
 
-    scn.configure users 10 protocolConfig httpConf
+```scala
+scn.configure.users(10).protocolConfig(httpConf)
+```
 
 >Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our CloudFoundry instance ;-)
 
@@ -205,7 +207,7 @@ Feeders are data sources containing all the values you want to use in your scena
 
 Here are the feeder we use and the modifications we made to our scenario:
 
-```
+```scala
 /* user_information.csv */
 username,password,account_id
 user1,password1,4
@@ -223,7 +225,7 @@ user10,password10,34
     .param("username", "${username}")
     .param("password", "${password}")
     .headers(headers_3)
-    .check(status.eq(302))
+    .check(status.is(302))
 )
 ...
 .exec(
