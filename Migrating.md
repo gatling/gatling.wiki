@@ -28,3 +28,8 @@ Same thing above, you have to wrap your existing code with an apply method and r
 
 * `eq` becomes `is`
 * `neq` becomes `not`
+
+### Launching the recorder
+
+The recorder is no longer an ubber jar, so it is now located in the lib directory.
+As it depends on other libraries, it is now to be launched from the recorder.sh/bat located in the bin directory.
