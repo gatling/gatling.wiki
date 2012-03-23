@@ -6,7 +6,8 @@ No sweat: you can easily convert them into Scala format:
 
 * change extension to .scala
 * surround your simulation with the following code to make it a scala class :
-````scala
+
+```scala
 import com.excilys.ebi.​gatling.core.Predef._
 import com.excilys.ebi.​gatling.http.Predef._
 
@@ -15,7 +16,7 @@ class YourSimulationName ​extends Simulation {
     YOUR SIMULATION COMES HERE
   }
 }
-````
+```
 * replace "runSimulations" by "List"
 
 ### Simulation class is no longer an App
