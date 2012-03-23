@@ -193,9 +193,11 @@ For example, on Linux, you imperatively have to increase the number of files you
 ### Ramping for the win! <a href="#wiki-ramp" name="ramp">#</a>
 If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually. Gatling provides the `ramp` option to describe this phenomenon. The value of the ramp indicates in how much time the users must be started:
 
-    scn.configure users 10 ramp 10 // One user every second
-    scn.configure users 10 ramp 20 // One user every two seconds
-    scn.configure users 1000 ramp 100 // One user every 100ms
+```scala
+scn.configure.users(10).ramp(10) // One user every second
+scn.configure.users(10).ramp(20) // One user every two seconds
+scn.configure.users(1000).ramp(100) // One user every 100ms
+```
 
 In our scenario, we will set a ramp of 10 seconds.
 
