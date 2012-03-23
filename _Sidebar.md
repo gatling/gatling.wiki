@@ -36,7 +36,7 @@
     * [[Development Environment]]
     * [[Gatling's Architecture|Architecture]]
   * APIs
-    * [[Checks API]]
+    * Checks API
     * Request API
     * Charting API
     * Feeder API

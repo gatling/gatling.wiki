@@ -1,3 +1,6 @@
+OBSOLETE!!!
+TO BE REWRITTEN FOR 1.1.0
+
 ## Purpose of the API
 The Check API was created to allow easy addition of new checks to Gatling. All the [built-in checks](Checks-Reference) were created on top of this API. For a better understanding of Checks, we encourage you to read the [Check Reference](Check-Reference).
 
