@@ -103,18 +103,20 @@ What if your web application is used by different kind of users? You might have 
 
 To do so, just define another scenario in your simulation file:
 
-    val scn = scenario("Scenario Name")
-            ...
+```scala
+val scn = scenario("Scenario Name")
+        ...
 
-    val otherScn = scenario("Other Scenario Name")
-                ...
+val otherScn = scenario("Other Scenario Name")
+        ...
+```
 
 There you go, you have defined several scenarios in one simulation file. If you try to run this simulation like this, you'll notice that Gatling won't see the difference; indeed, you need to add this scenario to the List of scenarios to be simulated:
 
 ```scala
 List(
-  scn.configure users 10 ramp 10 protocolConfig httpConf,
-  otherScn.configure users 5 ramp 20 protocolConfig httpConf
+  scn.configure.users(10).ramp(10).protocolConfig(httpConf),
+  otherScn.configure.users(5).ramp(20).protocolConfig(httpConf)
 )
 ```
 
@@ -123,7 +125,7 @@ List(
 If you want to delay the beginning of a scenario, you can use the method `delay(duration: Int)`:
 
 ```scala
-otherScn.configure users 5 ramp 20 delay 30 protocolConfig httpConf
+otherScn.configure.users(5).ramp(20).delay(30).protocolConfig(httpConf)
 ```
 
 With this configuration `otherScn` will start 30 seconds after `scn`.
@@ -149,6 +151,7 @@ The content of the files are the following:
 package advanced
 import com.excilys.ebi.gatling.core.Predef._
 import com.excilys.ebi.gatling.http.Predef._
+import com.excilys.ebi.gatling.jdbc.Predef._
 
 class AdvancedExampleSimulation extends Simulation {
 	def apply = {
@@ -166,6 +169,7 @@ class AdvancedExampleSimulation extends Simulation {
 package advanced
 import com.excilys.ebi.gatling.core.Predef._
 import com.excilys.ebi.gatling.http.Predef._
+import com.excilys.ebi.gatling.jdbc.Predef._
 import Headers._
 
 object SomeScenario {
@@ -183,6 +187,7 @@ object SomeScenario {
 package advanced
 import com.excilys.ebi.gatling.core.Predef._
 import com.excilys.ebi.gatling.http.Predef._
+import com.excilys.ebi.gatling.jdbc.Predef._
 import Headers._
 
 object SomeOtherScenario {
@@ -224,5 +229,3 @@ That's it for the tutorial! You can learn more about Gatling reading the referen
 If you want to address specific problems, you might find what you need in the cookbook.
 
 Happy Gatling!
-
-That's
