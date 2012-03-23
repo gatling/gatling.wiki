@@ -12,7 +12,7 @@ import com.excilys.ebi.gatling.core.Predef._
 import com.excilys.ebi.gatling.http.Predef._
 import com.excilys.ebi.gatling.jdbc.Predef._
 
-class YourSimulationName ​extends Simulation {
+class YourSimulationName extends Simulation {
   def apply = {
     YOUR SIMULATION COMES HERE
   }
