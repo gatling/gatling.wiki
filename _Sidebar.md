@@ -6,6 +6,7 @@
   * [[Benchmarks]]
   * [[Sponsors]]
   * [[Changelog]]
+  * [[Migrating]]
   * [[License]]
   * [[FAQ]]
   * [[Contributing]]
