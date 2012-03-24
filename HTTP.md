@@ -54,6 +54,10 @@ val httpConf = httpConfig.proxy("myProxyHost", 8080)
 
 ### Follow Redirects <a href="#wiki-follow-redirects" name="follow-redirects">#</a>
 
+Some requests lead to a redirect response from the server. Gatling supports automatic redirection as of v1.1.
+
+To benefit from this feature, just add `.followRedirect` to an HTTP Protocol Configuration definition.
+
 ## Declaring an HTTP request <a href="#wiki-declaring" name="declaring">#</a>
 
 ### Method and URI <a href="#wiki-method" name="method">#</a>
@@ -148,11 +152,6 @@ To add authentication headers to a request, you must use the method `basicAuth(u
 ```scala
 http("My secured request").get("http://my.secured.uri").basicAuth("myUser", "myPassword")
 ```
-
-### Follow Redirect <a href="#wiki-follow-redirect" name="follow-redirect">#</a>
-Some requests lead to a redirect response from the server. Gatling supports automatic redirection as of v1.1.
-
-To benefit from this feature, just add `.followRedirect` to an HTTP Protocol Configuration definition.
 
 ## Method specific methods
 _Sorry for this bizarre title ;-)_
