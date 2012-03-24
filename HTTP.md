@@ -6,7 +6,7 @@ HTTP requests are declared in `exec()` method, eg:
 exec( http(...).queryParam(...) )
 ```
 
-## Protocol Configuration
+## Protocol Configuration <a href="#wiki-protocol-config" name="protocol-config">#</a>
 
 As every protocol in Gatling, the HTTP protocol can be configured for a scenario. This is done thanks to the following statements:
 
@@ -18,7 +18,7 @@ List(
 )
 ```
 
-### Base URL
+### Base URL <a href="#wiki-base-url" name="base-url">#</a>
 
 As you may have seen in the previous example, you can set a base URL. This base URL will be prepended to all urls that does not start with `http`, eg:
 
@@ -40,7 +40,7 @@ List(
 )
 ```
 
-### Outgoing Proxy
+### Outgoing Proxy <a href="#wiki-proxy" name="proxy">#</a>
 
 If your simulation must be run behind a proxy, you can tell Gatling to use a proxy to send the HTTP requests.
 
@@ -52,11 +52,11 @@ val httpConf = httpConfig.proxy("myProxyHost", 8080)
                          .credentials("myUsername","myPassword")
 ```
 
-### Follow Redirects
+### Follow Redirects <a href="#wiki-follow-redirects" name="follow-redirects">#</a>
 
-## Declaring an HTTP request
+## Declaring an HTTP request <a href="#wiki-declaring" name="declaring">#</a>
 
-### Method and URI
+### Method and URI <a href="#wiki-method" name="method">#</a>
 
 If you know HTTP protocol, you certainly know that for a request to be sent, there are mandatory parameters to be set. The first ones are the Method and the URI of the request.
 
@@ -80,7 +80,7 @@ http("Retrieve home page").get("https://github.com/excilys/gatling")
 http("Login").post("https://github.com/session")
 ```
 
-### Query Parameters
+### Query Parameters <a href="#wiki-query-params" name="query-params">#</a>
 To send information to a web server, frameworks and developers use query parameters, you can find them after the `?` of an URI:
 
     https://github.com/excilys/gatling/issues?milestone=1&state=open
@@ -118,7 +118,7 @@ If you'd like to specify a query parameter without value, you must use `queryPar
 http("Empty value example").get("https://github.com/excilys/gatling").queryParam("myKey", "")
 ```
 
-### HTTP Headers
+### HTTP Headers <a href="#wiki-headers" name="headers">#</a>
 HTTP protocol uses headers to exchange information between client and server that is not part of the message (stored in the body of the request, if there is one). Gatling HTTP allows you to specify any header you want to with the `header` and `headers` methods. Here are some examples:
 
 ```scala
@@ -140,7 +140,7 @@ scenario(...)
 
 >**Note**: There are two handful methods to help you deal with JSON requests and XML requests: `asJSON` and `asXML`. They are equivalent to `header(CONTENT_TYPE, APPLICATION_JSON).header(ACCEPT, APPLICATION_JSON)` and `header(CONTENT_TYPE, APPLICATION_XML).header(ACCEPT, APPLICATION_XML)` respectively.
 
-### BASIC Authentication
+### BASIC Authentication <a href="#wiki-basic-auth" name="basic-auth">#</a>
 HTTP provides two authentication methods to secure URIs: BASIC and DIGEST; Gatling supports BASIC authentication.
 
 To add authentication headers to a request, you must use the method `basicAuth(username: String, password: String)` as follows:
@@ -149,7 +149,7 @@ To add authentication headers to a request, you must use the method `basicAuth(u
 http("My secured request").get("http://my.secured.uri").basicAuth("myUser", "myPassword")
 ```
 
-### Follow Redirect
+### Follow Redirect <a href="#wiki-follow-redirect" name="follow-redirect">#</a>
 Some requests lead to a redirect response from the server. Gatling supports automatic redirection as of v1.1.
 
 To benefit from this feature, just add `.followRedirect` to an HTTP Protocol Configuration definition.
