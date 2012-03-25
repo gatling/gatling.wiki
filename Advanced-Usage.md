@@ -22,7 +22,7 @@ We would like to verify that we actually are viewing the list of our accounts. T
   http("request_4")
     .get("/private/bank/accounts.html")
     .headers(headers_4)
-    .check(regex("""<td class="number">ACC${account_id}</td>""").exists)
+    .check(regex("""<td class="number">ACC${account_id}</td>"""))
 )
 ```
 
@@ -55,7 +55,7 @@ feed(csv("user_information.csv"))                       |  feed(csv("user_creden
 ...                                                     |  ...
 .check(                                                 |  .check(
   regex("""<td class="number">ACC${account_id}</td>""") |    regex("""<td class="number">ACC(\d+)</td>""")
-    .exists                                             |      .saveAs("account_id")
+                                                        |      .saveAs("account_id")
 )                                                       |  )
 ```
 
