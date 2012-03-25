@@ -14,15 +14,15 @@ As a consequence, editing the Session actually generates a new Session instance 
 
 ## Session members
 
-* getAttribute(key: String): Any = getTypedAttribute[Any](key)
-* getTypedAttribute[X](key: String)
-* getAttributeAsOption[T](key: String): Option[T]
-* setAttributes(attributes: Map[String, Any])
-* setAttribute(attributeKey: String, attributeValue: Any)
-* removeAttribute(attributeKey: String)
-* isAttributeDefined(attributeKey: String)
-* getCounterValue(counterName: String)
-* getTimerValue(timerName: String)
+* `getAttribute(key: String): Any = getTypedAttribute[Any](key)`
+* `getTypedAttribute[X](key: String)`
+* `getAttributeAsOption[T](key: String): Option[T]`
+* `setAttributes(attributes: Map[String, Any])`
+* `setAttribute(attributeKey: String, attributeValue: Any)`
+* `removeAttribute(attributeKey: String)`
+* `isAttributeDefined(attributeKey: String)`
+* `getCounterValue(counterName: String)`
+* `getTimerValue(timerName: String)`
 
 TODO link to the scaladoc
 
