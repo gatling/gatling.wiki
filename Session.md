@@ -8,9 +8,9 @@ Using a `${...}` EL in a String retrieves the data stored in the Session under t
 
 The most important characteristic of Sessions is that they are **immutable**.
 
-As Gatling engine is completely asynchronous, immutability garanties that state desynchronization can happen when moving from one core to another.
+As Gatling engine is completely asynchronous, immutability garanties that state desynchronization can't happen when moving from one core to another.
 
-It means that every time you want to edit the Session content, you actually generate a new Session instance.
+As a consequence, editing the Session actually generates a new Session instance and leaves the original instance untouched.
 
 ## Session members
 
@@ -30,7 +30,7 @@ TODO link to the scaladoc
 
 Sometimes, one might want to edit the Session content is a way that is not built in Gatling.
 
-In this case, one can write an Action that will only result in editing the Session.
+In this case, Gatling provides a hack for editing the Session programmatically.
 
 ```scala
 .exex((session: Session) =>
@@ -38,6 +38,6 @@ In this case, one can write an Action that will only result in editing the Sessi
 )
 ```
 
->Notice: As stated above, Session is immutable, so when writing a Session function, one has to ensure that it return the new Session.
+>Notice: As Session is immutable, so when writing a Session function, one has to ensure that it returns the new Session.
 
 In the above example, session.setAttribute returns the new Session, and Scala automatically returns the last assignment.
