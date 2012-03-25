@@ -6,7 +6,7 @@ Using a `${...}` EL in a String retrieves the data stored in the Session under t
 
 ## Immutability
 
-The most important characteristic of Sessions is that they are _immutable_.
+The most important characteristic of Sessions is that they are **immutable**.
 
 As Gatling engine is completely asynchronous, immutability garanties that state desynchronization can happen when moving from one core to another.
 
