@@ -175,7 +175,7 @@ val scn = scenario("My Scenario")
 You should be aware that if you have a long chain of methods, the Scala compiler will need more stack memory to be able to compile it (See [FAQ](FAQ#wiki-stack-overflow)). That is why the recorder splits the scenario when saving it.
 
 ## More users = more load! <a href="#wiki-more-load" name="more-load">#</a>
-So, this is great, we can load test our server with... one user! We are going to increase the number of users to show you another great feature of Gatling: [the feeders](Feeders-Reference).
+So, this is great, we can load test our server with... one user! We are going to increase the number of users to show you another great feature of Gatling: feeders.
 
 ### Increasing the number of users <a href="#wiki-number-users" name="number-users">#</a>
 To increase the number of simulated users, all you have to do is to change the configuration of the simulation as follows:
@@ -185,6 +185,8 @@ scn.configure.users(10).protocolConfig(httpConf)
 ```
 
 >Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our CloudFoundry instance ;-)
+
+For more information about Feeders, see the [Feeders reference section](Feeders-Reference).
 
 ### Configure your OS <a href="#wiki-os-config" name="os-config">#</a>
 Depending on your OS, you might have to tweak a few options so that you can massively open new sockets.
