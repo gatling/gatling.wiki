@@ -186,7 +186,7 @@ scn.configure.users(10).protocolConfig(httpConf)
 
 >Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our CloudFoundry instance ;-)
 
-For more information about Feeders, see the [Feeders reference section](Feeders-Reference).
+For more information about Feeders, see the [Feeders reference section](Feeders).
 
 ### Configure your OS <a href="#wiki-os-config" name="os-config">#</a>
 Depending on your OS, you might have to tweak a few options so that you can massively open new sockets.
