@@ -8,8 +8,8 @@ In this case, one can retry the required requests as long as they're not success
   chain.exec(
     http("Login")
       .post("/login")
-      .param("username", "${username}")
-      .param("password", "${password}")
+      .param("username", "foo")
+      .param("password", "bar")
       .check(status.is(200).saveAs("authenticated"))
   )
 ).asLongAs((session: Session) => !session.isAttributeDefined("authenticated")
