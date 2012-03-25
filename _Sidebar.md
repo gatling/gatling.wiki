@@ -29,7 +29,7 @@
     * [[Recorder]]
     * [[Reports]]
   * Cookbooks
-    * Session Functions
+    * Retry
     * Webservices
   * Extensions
     * [[VTD XML]]
