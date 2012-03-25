@@ -1,4 +1,4 @@
-If you are here, you probably know a bit of Gatling. To show the advanced features of Gatling, we will continue to improve the scenario we developed in [Basic Usage](Basic-Usage). This scenario and the advanced one are available as examples in the Gatling bundle.
+If you are here, you probably know a bit of Gatling. To show the advanced features of Gatling, we will continue to improve the scenario we developed in [[First-Steps-with-Gatling]]. This scenario and the advanced one are available as examples in the Gatling bundle.
 
 ## Checks <a href="#wiki-checks" name="checks">#</a>
 ### What are they?
@@ -38,7 +38,7 @@ When a simulation is run, each user has its own session in Gatling. It is used b
 
 What if you want to make your scenario more dynamic? For now, we store the `account_id` in our Feeder, this is quite annoying, and could lead to complex file generation. We want to remove the `account_id` from our feeder and get it directly from the `Account Page`.
 
-To do so, we can use the `saveAs(sessionKey: String)` method; it will save the value captured by the check into the session under the key `sessionKey`. Thanks to this feature, we can now change our [feeder](Feeders-Reference):
+To do so, we can use the `saveAs(sessionKey: String)` method; it will save the value captured by the check into the session under the key `sessionKey`. Thanks to this feature, we can now change our [feeder](Feeders):
 
 ```
 /* user_credentials.csv */
