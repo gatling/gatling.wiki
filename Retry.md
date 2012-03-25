@@ -13,3 +13,4 @@ In this case, one can retry the required requests as long as they're not success
       .check(status.is(200).saveAs("authenticated"))
   )
 ).asLongAs((session: Session) => !session.isAttributeDefined("authenticated")
+```
