@@ -54,7 +54,7 @@ val httpConf = httpConfig.proxy("myProxyHost", 8080)
 
 ### Follow Redirects <a href="#wiki-follow-redirects" name="follow-redirects">#</a>
 
-Some requests lead to a redirect response from the server. Gatling supports automatic redirection as of v1.1.
+Some requests lead to a redirect response from the server. Gatling supports automatic redirection since 1.1.0.
 
 To benefit from this feature, just add `.followRedirect` to an HTTP Protocol Configuration definition.
 
