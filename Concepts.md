@@ -22,11 +22,13 @@ This is a functional scenario, understandable by anyone. There can be as many sc
 ### Scenarios in Gatling
 In Gatling, scenarios are represented as easy-to-maintain scripts in conjunction with a [DSL](DSL-Reference) ([Domain Specific Language](http://en.wikipedia.org/wiki/Domain-specific_language)). This allows fast writing of scenarios and easy understanding of existing scenarios. Here is a simple example of scenario written for Gatling:
 
+```scala
     scenario("Standard User")
       .exec( http("Access Github").get("http://github.com") )
       .pause(2, 3)
       .exec( http("Search for 'gatling'").get("http://github.com/search").queryParam("q","gatling"))
       .pause(2))
+```
 
 As we can easily guess, this scenario:
 
@@ -71,7 +73,9 @@ Each scenario is defined first; here, we have three scenarios representing _stan
 >Note: Using a ramp can be critical for JVM based applications as the JIT compiler identifies hot spots. (The JVM "warms up")
 
 ### Session
-For each simulated user, there is a [session](Session). This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
+For each simulated user, there is a session. This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
+
+For more information, check the [Session reference section](Session).
 
 ## Feeders <a href="#wiki-feeders" name="feeders">#</a>
 
@@ -79,15 +83,17 @@ When the tested application offers the possibility to authenticate, tests should
 
 Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them thanks to Feeders
 
-Feeders are explained in details in the [Feeders reference section](Feeders).
+For more information, check the [Feeders reference section](Feeders).
 
 ## Checks <a href="#wiki-checks" name="checks">#</a>
 
-Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyze this response with [checks](Checks).
+Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyze this response with checks.
 
 A check is a response processor that captures some part of it and verifies that it is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can verify that the status of the response is actually a 30X code.
 
 These checks allow you to be sure that the results obtained during the simulation are not related to server malfunctions. For example, Gatling could retrieve responses with good response times, but these responses may not be what they should, therefore, the analysis you could make on the results given by Gatling may be wrong.
+
+For more information, check the [Checks reference section](Checks).
 
 ## Reports <a href="#wiki-reports" name="reports">#</a>
 
