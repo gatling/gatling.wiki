@@ -4,7 +4,7 @@ Using `saveAs("key"` actually stores the data into the Session, under the given 
 
 Using a `${...}` EL in a String retrieves the data stored in the Session under the given key.
 
-## Immutability
+## Immutability <a href="#wiki-immutability" name="immutability">#</a>
 
 The most important characteristic of Sessions is that they are **immutable**.
 
@@ -12,7 +12,7 @@ As Gatling engine is completely asynchronous, immutability garanties that state 
 
 As a consequence, editing the Session actually generates a new Session instance and leaves the original instance untouched.
 
-## Session members
+## Session members <a href="#wiki-members" name="members">#</a>
 
 * `getAttribute(key: String): Any = getTypedAttribute[Any](key)`
 * `getTypedAttribute[X](key: String)`
@@ -26,7 +26,7 @@ As a consequence, editing the Session actually generates a new Session instance 
 
 TODO link to the scaladoc
 
-## Building Session functions
+## Building Session functions <a href="#wiki-functions" name="functions">#</a>
 
 Sometimes, one might want to edit the Session content is a way that is not built in Gatling.
 
