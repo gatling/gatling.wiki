@@ -19,10 +19,8 @@
     * [[Getting Started]]
     * [[First Steps with Gatling]]
     * [[Advanced Usage]]
-  * Cookbooks
-    * Session Functions
-    * Webservices
   * Reference
+    * [[Session]]
     * [[Configuration]]
     * [[Scenario Components]]
     * [[Feeders]]
@@ -30,6 +28,9 @@
     * [[HTTP]]
     * [[Recorder]]
     * [[Reports]]
+  * Cookbooks
+    * Session Functions
+    * Webservices
   * Extensions
     * [[VTD XML]]
     * [[Maven Plugin]]
