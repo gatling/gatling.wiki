@@ -28,7 +28,9 @@ We would like to verify that we actually are viewing the list of our accounts. T
 
 >Note: The ${account_id} syntax is the same as for the feeders, we will explain it right after.
 
-Here, we verify that the string `"""<td class="number">ACC${account_id}</td>"""` is present in the body of the response we received. For more information about Checks, see their [reference](Checks).
+Here, we verify that the string `"""<td class="number">ACC${account_id}</td>"""` is present in the body of the response we received.
+
+For more information about Checks, see the [reference section](Checks).
 
 ## The Session <a href="#wiki-session" name="session">#</a>
 
