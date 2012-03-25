@@ -20,6 +20,8 @@
     * [[First Steps with Gatling]]
     * [[Advanced Usage]]
   * Cookbooks
+    * Session Functions
+    * Webservices
   * Reference
     * [[Configuration]]
     * [[Scenario Components]]
