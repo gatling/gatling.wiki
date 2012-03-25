@@ -30,7 +30,7 @@ We would like to verify that we actually are viewing the list of our accounts. T
 
 Here, we verify that the string `"""<td class="number">ACC${account_id}</td>"""` is present in the body of the response we received.
 
-For more information about Checks, see the [reference section](Checks).
+For more information about Checks, see the [Checks reference section](Checks).
 
 ## The Session <a href="#wiki-session" name="session">#</a>
 
