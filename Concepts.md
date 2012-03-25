@@ -71,7 +71,7 @@ Each scenario is defined first; here, we have three scenarios representing _stan
 >Note: Using a ramp can be critical for JVM based applications as the JIT compiler identifies hot spots. (The JVM "warms up")
 
 ### Session
-For each simulated user, there is a [session](Advanced-Usage#wiki-session). This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
+For each simulated user, there is a [session](Session). This session is accessible to one and only one user at runtime. It allows Gatling to store information while processing the scenarios, but it also allows testers to dynamically store data and use it in their requests.
 
 ## Feeders <a href="#wiki-feeders" name="feeders">#</a>
 
@@ -79,11 +79,11 @@ When the tested application offers the possibility to authenticate, tests should
 
 Gatling doesn't provide the tools to generate this test data. However, it allows you to take existing data and feed scenarios with them thanks to Feeders
 
-Feeders are explained in details in the [Feeders-Reference](Feeders-Reference).
+Feeders are explained in details in the [Feeders reference section](Feeders).
 
 ## Checks <a href="#wiki-checks" name="checks">#</a>
 
-Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyze this response with [checks](Checks-Reference).
+Each time a request is sent, a response is eventually sent by the server. Gatling is able to analyze this response with [checks](Checks).
 
 A check is a response processor that captures some part of it and verifies that it is what the user expects. For example, when sending a HTTP request, one could expect a redirect; with a check, you can verify that the status of the response is actually a 30X code.
 
