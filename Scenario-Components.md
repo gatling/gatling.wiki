@@ -85,11 +85,11 @@ As you can see, the executed actions if the condition is false are optional.
 If you want to test other conditions than equality, you'll have to use a scala function to write it:
 
 ```scala
-doIf( (s: Session) => s.getAttribute("myKey").startsWith("admin"),
+doIf( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin"),
     chain.exec( http("if true") ... ) // executed if the session value stored in "myKey" starts with "admin"
 )
    
-doIf( (s: Session) => s.getAttribute("myKey").startsWith("admin"),
+doIf( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin"),
     chain.exec( http("if true") ... ), // executed if the session value stored in "myKey" starts with "admin",
     chain.exec( http("if false") ... ) // executed if the session value stored in "myKey" does not start with "admin"
 )
