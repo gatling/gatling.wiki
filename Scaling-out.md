@@ -3,6 +3,7 @@ Sometimes, generating some very heavy load from a single machine might lead to s
 In this case, you might want to use several Gatling instances hosted on multiple machines.
 
 Gatling doesn't have a cluster mode yet, but you can achieve similar results manually:
+
 * deploy Gatling on several machines along with the Simulation classes and the associated resources (data, request-bodies, etc..)
 * launch them remotely from a script, with the `-nr` (no reports) option
 * retrieve all the simulation.log files and merge them:
