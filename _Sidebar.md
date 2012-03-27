@@ -30,6 +30,7 @@
     * [[Reports]]
   * Cookbooks
     * [[Retry]]
+    * [[Scaling out]]
     * Webservices
   * Extensions
     * [[VTD XML]]
