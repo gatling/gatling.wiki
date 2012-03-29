@@ -1,4 +1,4 @@
-### 03/23/2012 [Gatling 1.1.0 is out](https://groups.google.com/forum/?hl=fr#!topic/gatling/gzNuXN4AHAM)
+### 03/29/2012 Gatling 1.1.1 is out
 
 ## Contents
 ### General Information
