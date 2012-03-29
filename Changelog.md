@@ -5,7 +5,7 @@
   * [Issue #444](https://github.com/excilys/gatling/issues/444) - Fixes cookie deletion
 
 * Enhancements
-  * [Feature #447(https://github.com/excilys/gatling/issues/447) - Log at debug level the response on failed check
+  * [Feature #447](https://github.com/excilys/gatling/issues/447) - Log at debug level the response on failed check
 
 ## [v1.1.0](https://github.com/excilys/gatling/issues?milestone=2&sort=created&direction=desc&state=closed) <a href="#wiki-1.1.0" name="1.1.0">#</a>
 
