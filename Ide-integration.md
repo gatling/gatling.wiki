@@ -1,7 +1,10 @@
-## Maven Archetype <a href="#wiki-archetype" name="archetype">#</a>
 To help Scala developers with the creation of Gatling simulations in Scala, we provide a Maven Archetype that will create a project with every dependencies set, and the ability to start Gatling Engine and Gatling Recorder from the IDE.
 
-Using this archetype to create your simulations allows you to use autocompletion while writing the simulations. Here are the Gatling Maven Archetype information:
+Using this archetype to create your simulations allows you to use autocompletion while writing the simulations.
+
+## Installing the Maven Archetype <a href="#wiki-archetype" name="archetype">#</a>
+
+Here are the Gatling Maven Archetype information:
 
     Catalog:
     http://repository.excilys.com/content/groups/public/archetype-catalog.xml
@@ -9,3 +12,15 @@ Using this archetype to create your simulations allows you to use autocompletion
     <groupId>com.excilys.ebi.gatling.highcharts</groupId>
     <artifactId>gatling-highcharts-maven-archetype</artifactId>
 ```
+
+## Running the Recorder <a href="#wiki-archetype-recorder" name="archetype-recorder">#</a>
+
+Simply launch the `Recorder` Scala class located in the default package.
+
+Simulations are generated in the `src/main/scala` directory (you might have to refresh your project).
+
+## Running the Engine  <a href="#wiki-archetype-engine" name="archetype-engine">#</a>
+
+Simply launch the `Engine` Scala class located in the default package.
+
+Results are generated in the `target` directory.
