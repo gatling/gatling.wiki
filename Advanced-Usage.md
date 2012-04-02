@@ -37,7 +37,9 @@ Checks can also be used for saving the extracted data so that it can be reused f
 For example, one can use a capture group on a regex:
 
 ```scala
-check(regex("""<a href="/excilys-bank-web/private/bank/account/(ACC[0-9]*)/operations.html">""").saveAs("acc1"))
+check(
+  regex("""<a href="/excilys-bank-web/private/bank/account/(ACC[0-9]*)/operations.html">""")
+  .saveAs("acc1"))
 ```
 
 Here, if the regex matches the response body, the captured group first occurrence will be saved in the user's session under the `acc1` key.
