@@ -4,7 +4,9 @@ Using this archetype to create your simulations allows you to use autocompletion
 
 ## Prerequisites
 
-You need a Scala development environment. Eclipse users might want to have a look at the Gatling [[Development environment]] regarding m2e and m2e-scala installation instructions.
+You need a Scala development environment.
+
+Eclipse users might want to have a look at the Gatling [[Development environment]] regarding m2e and m2e-scala installation instructions.
 
 ## Installing the Maven Archetype <a href="#wiki-archetype" name="archetype">#</a>
 
