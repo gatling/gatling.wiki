@@ -2,6 +2,10 @@ To help Scala developers with the creation of Gatling simulations in Scala, we p
 
 Using this archetype to create your simulations allows you to use autocompletion while writing the simulations.
 
+## Prerequisites
+
+You need a Scala development environment. Eclipse users might want to have a look at the Gatling [[Development environment]] regarding m2e and m2e-scala installation instructions.
+
 ## Installing the Maven Archetype <a href="#wiki-archetype" name="archetype">#</a>
 
 Here are the Gatling Maven Archetype information:
