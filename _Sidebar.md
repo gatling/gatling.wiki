@@ -19,6 +19,7 @@
     * [[Getting Started]]
     * [[First Steps with Gatling]]
     * [[Advanced Usage]]
+    * [[IDE Integration]]
   * Reference
     * [[Session]]
     * [[Configuration]]
