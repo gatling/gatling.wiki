@@ -2,7 +2,7 @@ To help Scala developers with the creation of Gatling simulations in Scala, we p
 
 Using this archetype to create your simulations allows you to use autocompletion while writing the simulations.
 
-## Prerequisites
+## Prerequisites <a href="#wiki-prerequisites" name="prerequisites">#</a>
 
 You need a Scala development environment.
 
@@ -19,13 +19,13 @@ Here are the Gatling Maven Archetype information:
     <artifactId>gatling-highcharts-maven-archetype</artifactId>
 ```
 
-## Running the Recorder <a href="#wiki-archetype-recorder" name="archetype-recorder">#</a>
+## Running the Recorder <a href="#wiki-recorder" name="recorder">#</a>
 
 Simply launch the `Recorder` Scala class located in the default package.
 
 Simulations are generated in the `src/main/scala` directory (you might have to refresh your project).
 
-## Running the Engine  <a href="#wiki-archetype-engine" name="archetype-engine">#</a>
+## Running the Engine <a href="#wiki-engine" name="engine">#</a>
 
 Simply launch the `Engine` Scala class located in the default package.
 
