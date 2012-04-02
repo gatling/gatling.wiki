@@ -30,9 +30,9 @@ We would like to verify that we actually are viewing the list of our accounts. T
 
 Here, we verify that the string `"""<td class="number">ACC${account_id}</td>"""` is present in the body of the response we received.
 
-### Saving Data
+### Saving data
 
-Checks can also be used to saving the extracted data so that it can be reused further in the scenario flow.
+Checks can also be used for saving the extracted data so that it can be reused further in the scenario flow.
 
 For example, one can use a capture group on a regex:
 
