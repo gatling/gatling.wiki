@@ -30,6 +30,18 @@ We would like to verify that we actually are viewing the list of our accounts. T
 
 Here, we verify that the string `"""<td class="number">ACC${account_id}</td>"""` is present in the body of the response we received.
 
+### Saving Data
+
+Checks can also be used to saving the extracted data so that it can be reused further in the scenario flow.
+
+For example, one can use a capture group on a regex:
+
+```scala
+check(regex("""<a href="/excilys-bank-web/private/bank/account/(ACC[0-9]*)/operations.html">""").saveAs("acc1"))
+```
+
+Here, if the regex matches the response body, the captured group first occurrence will be saved in the user's session under the `acc1` key.
+
 For more information about Checks, see the [Checks reference section](Checks).
 
 ## The Session <a href="#wiki-session" name="session">#</a>
