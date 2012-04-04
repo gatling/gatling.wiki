@@ -8,4 +8,4 @@ This can be done very easily with additional JAVA_OPTIONS in the launch script:
 val nbUsers = Integer.getInteger("users", 1)
 val myRamp  = Integer.getInteger("ramp", 0)
 List(scn.configure.users(nbUsers).ramp(myRamp))
-``
+```
