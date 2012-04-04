@@ -2,7 +2,7 @@ One might want to pass parameters from the command line to the Simulation, for e
 
 This can be done very easily with additional JAVA_OPTIONS in the launch script:
 
-`JAVA_OPTS="-Dusers=500 -Dramp=3600"``
+`JAVA_OPTS="-Dusers=500 -Dramp=3600"`
 
 ```scala
 val nbUsers = Integer.getInteger("users", 1)
