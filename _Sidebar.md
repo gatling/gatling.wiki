@@ -32,6 +32,7 @@
   * Cookbooks
     * [[Retry]]
     * [[Scaling out]]
+    * [[Passing parameters]] 
     * Webservices
   * Extensions
     * [[VTD XML]]
