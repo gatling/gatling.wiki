@@ -58,6 +58,13 @@ Some requests lead to a redirect response from the server. Gatling supports auto
 
 To benefit from this feature, just add `.followRedirect` to an HTTP Protocol Configuration definition.
 
+```scala
+  val httpConf = httpConfig.baseURL("http://localhost:8080/excilys-bank-web").followRedirect
+  List(scn.configure.users(600).ramp(200).protocolConfig(httpConf))
+```
+
+With this configuration, Gatling will automatically follow redirects until reaching a non 301/302 status code. This checks will be applied on the last page of the redirect chain (ie the final page displayed to the user).
+
 ## Declaring an HTTP request <a href="#wiki-declaring" name="declaring">#</a>
 
 ### Method and URI <a href="#wiki-method" name="method">#</a>
