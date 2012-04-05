@@ -1,3 +1,13 @@
+## [v1.1.2](https://github.com/excilys/gatling/issues?milestone=8&state=closed) - Bug fix  <a href="#wiki-1.1.2" name="1.1.2">#</a>
+
+* Bugs
+  * [Issue #450](https://github.com/excilys/gatling/issues/450) - Properly fixes cookie expiration
+  * [Issue #453](https://github.com/excilys/gatling/issues/453) - Make XPathExtractor threadsafe
+  * [Issue #455](https://github.com/excilys/gatling/issues/455) - Fix global statistics
+
+* Enhancements
+  * [Feature #327](https://github.com/excilys/gatling/issues/327) - Akka 2 migration, wouhou!!!
+
 ## [v1.1.1](https://github.com/excilys/gatling/issues?milestone=7&state=closed) - Bug fix  <a href="#wiki-1.1.1" name="1.1.1">#</a>
 
 * Bugs
