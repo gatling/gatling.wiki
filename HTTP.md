@@ -59,7 +59,10 @@ Some requests lead to a redirect response from the server. Gatling supports auto
 To benefit from this feature, just add `.followRedirect` to an HTTP Protocol Configuration definition.
 
 ```scala
-val httpConf = httpConfig.baseURL("http://localhost:8080/excilys-bank-web").followRedirect
+val httpConf = httpConfig
+                 .baseURL("http://localhost:8080/excilys-bank-web")
+                 .followRedirect
+
 List(scn.configure.users(600).ramp(200).protocolConfig(httpConf))
 ```
 
