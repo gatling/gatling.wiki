@@ -10,6 +10,10 @@ If anyone can come with an Apache 2 licenced solution that's as sexy and plug-an
 
 See [Licence section](https://github.com/excilys/gatling/wiki/License)
 
+**<a href="#gatling-highcharts-split2" name="gatling-highcharts-split2">Q</a>: I built from sources and got a java.lang.NoClassDefFoundError: com/excilys/ebi/gatling/charts/component/impl/ComponentLibraryImpl**
+
+See up here, the Highcharts based charts implementation is hosted in a separate project. You have to build it too, and what you are trying to run is probably the `gatling-charts-highcharts`bundle.
+
 **<a href="#wiki-stack-overflow" name="stack-overflow">Q</a>: When I launch my simulation, I get a StackOverflowError, What can I do?**
 
 It is likely that your simulation contains a very long method chain. You can follow this [advice](https://github.com/excilys/gatling/issues/345#issuecomment-3449721) and cut your simulation or increase in the launch script the stack memory size with the `-Xss` switch.
