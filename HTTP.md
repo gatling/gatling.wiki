@@ -72,10 +72,10 @@ With this configuration, Gatling will automatically follow redirects until reach
 
 Gatling transparently handles cookies, just like a browser would (they are actually stored in the user Session).
 
-Please note the following limitations:
+> Please note the following limitations:
 
-* Idle expiration is not supported, as having an idle user during a stress test doesn't make sense. However, explicit expiration when the server returns a cookie with an expiration date in the past is perfectly supported.
-* Gatling currently doesn't support `HttpOnly`property, as it currently handles indifferently http and non-http requests.
+> * Idle expiration is not supported, as having an idle user during a stress test doesn't make sense. However, explicit expiration when the server returns a cookie with an expiration date in the past is perfectly supported.
+> * Gatling currently doesn't support `HttpOnly`property, as it currently handles indifferently http and non-http requests.
 
 ## Declaring an HTTP request <a href="#wiki-declaring" name="declaring">#</a>
 
