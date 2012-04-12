@@ -1,4 +1,3 @@
-
 ### Global charts
 
 The global menu displays consolidated statistics.
@@ -28,7 +27,13 @@ The right panel shows some standard statistics such as min, max, average and sta
 #### Response Time over time
 ![ResponseTimeOverTime](img/details-response-time.png)
 
-This chart shows the number of requests per second over time for the given request.
+The response time is the duration between the beginning of the request emission and the end of the response reception.
+This chart shows the response time distribution over time for the given request.
+
+#### Latency over time
+
+A latency is the duration between the end of the request emission and the beginning of the response reception.
+This chart shows the latency distribution over time for the given request.
 
 #### Response Time over load
 ![ResponseTimeOverLoad](img/details-response-time-over-load.png)
