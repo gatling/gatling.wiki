@@ -23,6 +23,7 @@ This chart shows response time are distributed among standard ranges.
 > Note: these ranges can be configured in the `gatling.conf` file.
 
 The right panel shows some standard statistics such as min, max, average and standard deviation.
+The percentiles stats show the range around the average where 95% of the response times are located.
 
 #### Response Time over time
 ![ResponseTimeOverTime](img/details-response-time.png)
