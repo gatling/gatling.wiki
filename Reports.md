@@ -31,6 +31,7 @@ The response time is the duration between the beginning of the request emission 
 This chart shows the response time distribution over time for the given request.
 
 #### Latency over time
+![LatencyOverTime](img/details-latency.png)
 
 The latency is the duration between the end of the request emission and the beginning of the response reception.
 This chart shows the latency distribution over time for the given request.
