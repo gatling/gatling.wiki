@@ -1,3 +1,15 @@
+## [v1.1.3](https://github.com/excilys/gatling/issues?milestone=9&state=closed) - Bug fix  <a href="#wiki-1.1.3" name="1.1.3">#</a>
+
+* Bugs
+  * [Issue #459](https://github.com/excilys/gatling/issues/459) - Upgrade Netty 3.4.0.Final that fixes a compression bug.
+  * [Issue #460](https://github.com/excilys/gatling/issues/460) - Fix recorder SSL certificate.
+  * [Issue #466](https://github.com/excilys/gatling/issues/466) - Support relative Location headers
+  * [Issue #469](https://github.com/excilys/gatling/issues/469) - Regression: the recorder shouldn't record Cookie and Content-Length headers
+  * [Issue #470](https://github.com/excilys/gatling/issues/470) - Fix statistics displayed in the CLI while running
+
+* Enhancements
+  * [Feature #465](https://github.com/excilys/gatling/issues/465) - Charts: display percentiles
+
 ## [v1.1.2](https://github.com/excilys/gatling/issues?milestone=8&state=closed) - Bug fix  <a href="#wiki-1.1.2" name="1.1.2">#</a>
 
 * Bugs
