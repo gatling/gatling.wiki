@@ -41,12 +41,12 @@ class SimulationWithFollowRedirect extends Simulation { (3)
 }
 ```
 
-(1) the optional package
-(2) the required imports
-(3) the class declaration. Note that your simulation extends Simulation
-(4) the `apply` method definition. `def` is the keyword for defining a method.
-(5) your scenario definition. `val`is the keyword for defining a non-re-assignable value
-(6) the list of the configured scenario returned by the apply method. Note that in Scala, you can omit the `return` keywork for the last instruction of the method.
+1. the optional package
+2. the required imports
+3. the class declaration. Note that your simulation extends Simulation
+4. the `apply` method definition. `def` is the keyword for defining a method.
+5. your scenario definition. `val`is the keyword for defining a non-re-assignable value
+6. the list of the configured scenario returned by the apply method. Note that in Scala, you can omit the `return` keywork for the last instruction of the method.
 
 ## The application under test <a href="#wiki-app-under-test" name="app-under-test">#</a>
 
