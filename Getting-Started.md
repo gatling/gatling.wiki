@@ -2,7 +2,7 @@ In this quick start guide, you'll follow the minimal steps to have Gatling up an
 
 ## Getting Gatling <a href="#wiki-get" name="get">#</a>
 
-You can get Gatling [here](https://github.com/excilys/gatling/downloads) **bundles** as a `.tar.gz` or `.zip` file.
+You can get Gatling **bundles** as a `.tar.gz` or `.zip` file [here](https://github.com/excilys/gatling/downloads).
 
 >**Warning**: Don't get confused, the Github buttons `Download as zip` and `Download as tar.gz` are for downloading the sources! To download the binaries, use the links below them.
 
