@@ -45,6 +45,8 @@ If the Gatling binaries were not deployed manually in your own repository and if
 
 ## Optional advanced configuration
 
+The example below shows the default values.
+
 ```xml
 <configuration>
     <configFile>src/main/resources/gatling.conf</configFile>
