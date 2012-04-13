@@ -35,7 +35,7 @@ class SimulationWithFollowRedirect extends Simulation { (3)
   def apply = { (4)
     // your code starts here
     val scn = scenario("My scenario")
-                  .exec(http("My Page").get("http://mywebsite.com/page.html")) (5)
+              .exec(http("My Page").get("http://mywebsite.com/page.html")) (5)
     List(scn.configure.users(10)) (6)
     // your code ends here
   }
