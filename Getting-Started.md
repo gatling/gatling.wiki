@@ -11,7 +11,7 @@ You can get Gatling **bundles** as a `.tar.gz` or `.zip` file [here](https://git
 Gatling is compiled with JDK6.
 The launch scripts set up JVM options that may only be available since latest JDK6 versions.
 
-If you use an old JDK, please consider upgrading, or edit the scripts for removing the unsupported options.
+If you use an old JDK6, please consider upgrading, or edit the scripts for removing the unsupported options.
 
 ## Installing Gatling <a href="#wiki-install" name="install">#</a>
 
