@@ -21,7 +21,7 @@ Just unzip the downloaded bundle to a folder of your choice.
 
 >**Windows users**: we recommend that you do not put Gatling in _Programs_ folder as there might be permission issues.
 
-### Configure your OS <a href="#wiki-os-config" name="os-config">#</a>
+## Configure your OS <a href="#wiki-os-config" name="os-config">#</a>
 
 Depending on your OS, you might have to tweak a few options so that you can massively open new sockets and reach heavy load.
 
