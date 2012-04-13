@@ -21,6 +21,14 @@ Just unzip the downloaded bundle to a folder of your choice.
 
 >**Windows users**: we recommend that you do not put Gatling in _Programs_ folder as there might be permission issues.
 
+### Configure your OS <a href="#wiki-os-config" name="os-config">#</a>
+
+Depending on your OS, you might have to tweak a few options so that you can massively open new sockets and reach heavy load.
+
+For example, on Linux, you imperatively have to increase the number of files you can open with `ulimit -n`.
+
+You could also have to increase your [ephemeral port range](http://www.ncftp.com/ncftpd/doc/misc/ephemeral_ports.html).
+
 ## Running Gatling <a href="#wiki-run" name="run">#</a>
 
 Gatling offers a command line interface (CLI) that can be run using the following command:
