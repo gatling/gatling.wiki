@@ -188,10 +188,6 @@ scn.configure.users(10).protocolConfig(httpConf)
 
 For more information about Feeders, see the [Feeders reference section](Feeders).
 
-### Configure your OS <a href="#wiki-os-config" name="os-config">#</a>
-Depending on your OS, you might have to tweak a few options so that you can massively open new sockets.
-For example, on Linux, you imperatively have to increase the number of files you can open with `ulimit -n`.
-
 ### Ramping for the win! <a href="#wiki-ramp" name="ramp">#</a>
 If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually. Gatling provides the `ramp` option to describe this phenomenon. The value of the ramp indicates in how much time the users must be started:
 
