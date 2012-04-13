@@ -12,12 +12,27 @@ Eclipse users might want to have a look at the Gatling [[Development environment
 
 Here are the Gatling Maven Archetype information:
 
-    Catalog:
-    http://repository.excilys.com/content/groups/public/archetype-catalog.xml
+```
+Catalog:
+http://repository.excilys.com/content/groups/public/archetype-catalog.xml
+```
+
 ```xml
     <groupId>com.excilys.ebi.gatling.highcharts</groupId>
     <artifactId>gatling-highcharts-maven-archetype</artifactId>
 ```
+
+> Note: If you are using an Enterprise maven repository that acts as a proxy for other repositories on the internet, you'll have to set up a proxy for the following repository:
+
+```xml
+<repository>
+    <id>excilys</id>
+    <name>Excilys Repository</name>
+    <url>http://repository.excilys.com/content/groups/public</url>
+</repository>
+```
+
+This repository hosts Gatling binaries and all the required dependencies that are not hosted on maven central.
 
 ## Running the Recorder <a href="#wiki-recorder" name="recorder">#</a>
 
