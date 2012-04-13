@@ -13,6 +13,8 @@ The launch scripts set up JVM options that may only be available since latest JD
 
 If you use an old JDK6, please consider upgrading, or edit the scripts for removing the unsupported options.
 
+If you use an JDK < 6, you have to upgrade.
+
 ## Installing Gatling <a href="#wiki-install" name="install">#</a>
 
 Just unzip the downloaded bundle to a folder of your choice.
