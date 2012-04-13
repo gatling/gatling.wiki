@@ -9,6 +9,45 @@ Our mission during these two pages will be to test an e-banking application host
 > * <a target="_blank" href="https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/user-files/simulations/basic/BasicExampleSimulation.scala">basic</a>
 > * <a target="_blank" href="https://github.com/excilys/gatling/tree/master/gatling-bundle/src/main/assembly/assembly-structure/user-files/simulations/advanced">advanced</a>
 
+## You're going to see some Scala, but don't panic! <a href="#wiki-simulation-class" name="simulation-class">#</a>
+
+Yes, the Gatling simulation scripts are Scala classes.
+
+No, it won't be painful, Gatling doesn't expect you to be a hardcore Scala hacker, but just to read this manual so you can learn the DSL.
+
+However, once in a while, you might run into a specific use case that's not supported out of the box and then want to write your own components. If you write complex simulations, you might want to split them into multiple classes/objects. In this case, you can :
+
+* learn Scala. One very good starting point is [Twitter's Scala School](http://twitter.github.com/scala_school)
+* join the Google Group and ask for help
+
+Anyway, the Gatling DSL should suffice for most current needs.
+
+For the non Scala people, here's what a Gatling simulation class look like:
+
+```scala
+package foo.bar (1)
+import com.excilys.ebi.gatling.core.Predef._ (2)
+import com.excilys.ebi.gatling.http.Predef._
+import com.excilys.ebi.gatling.jdbc.Predef._
+
+class SimulationWithFollowRedirect extends Simulation { (3)
+
+  def apply = { (4)
+    // your code starts here
+    val scn = scenario("My scenario").exec(http("My Page").get("http://mywebsite.com/page.html")) (5)
+    List(scn.configure.users(10)) (6)
+    // your code ends here
+  }
+}
+```
+
+(1) the optional package
+(2) the required imports
+(3) the class declaration. Note that your simulation extends Simulation
+(4) the `apply` method definition. `def` is the keyword for defining a method.
+(5) your scenario definition. `val`is the keyword for defining a non-re-assignable value
+(6) the list of the configured scenario returned by the apply method. Note that in Scala, you can omit the `return` keywork for the last instruction of the method.
+
 ## The application under test <a href="#wiki-app-under-test" name="app-under-test">#</a>
 
 In this tutorial, you'll be playing with an e-banking application named 'excilys-bank' deployed on Cloud Foundry at the following url:
