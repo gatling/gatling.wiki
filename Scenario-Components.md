@@ -132,10 +132,10 @@ If you're a developer, you are familiar with loops and recognized that times is 
 
 ```scala
 loop(
-    chain.exec( (s: Session) => println( getCounter(s, "myLoop") ) ) // This function prints the value of the counter on the console
+    chain.exec( (s: Session) => println(getCounterValue(s, "myLoop")); s ) // This function prints the value of the counter on the console
 ).counterName("myLoop").times(10)
 ```
     
-First you have to specify the name of the counter, here it is named "myLoop". Then, when writing the actions that will be executed, you can access the counter value thanks to the getCounter method. This example would print the value from 0 to 9 in the console.
+First you have to specify the name of the counter, here it is named "myLoop". Then, when writing the actions that will be executed, you can access the counter value thanks to the `getCounterValue` method. This example would print the value from 0 to 9 in the console. The session is then returned in order to keep the immutable behaviour of a session (see [Session](Session#wiki-functions) for more details on this).
 
 >Don't forget that the counter starts at 0!

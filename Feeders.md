@@ -142,7 +142,7 @@ The records are not removed from the feeder when injected.
 ### Circular strategy <a href="#wiki-circular" name="circular">#</a>
 >Since v1.1
 
-The circular strategy will loop on the values contained in the feeder. If there are N values in the feeder and the `feed` method has been called N+1 times, then, the record #1 will be 
+The circular strategy will loop on the values contained in the feeder. If there are N values in the feeder and the `feed` method has been called N+1 times, then, the record #1 will be injected.
 
 ## Custom Feeders <a href="#wiki-custom" name="custom">#</a>
 

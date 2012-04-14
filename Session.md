@@ -33,7 +33,7 @@ Sometimes, one might want to edit the Session content is a way that is not built
 In this case, Gatling provides a hack for editing the Session programmatically.
 
 ```scala
-.exex((session: Session) =>
+.exec((session: Session) =>
   session.setAttribute("foo", "bar")
 )
 ```
