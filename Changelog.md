@@ -51,7 +51,7 @@
 * Check API:
   * Check API is now type safe
   * optional transform step on extraction result
-  * new JSONPath, see #433](https://github.com/excilys/gatling/issues/433)
+  * new JSONPath, see [#433](https://github.com/excilys/gatling/issues/433)
   * xpath namespaces support, see [#434](https://github.com/excilys/gatling/issues/434)
 * Feeder API:
   * new JDBC feeders for retrieving data from a SGBDR, see [#37](https://github.com/excilys/gatling/issues/37)
