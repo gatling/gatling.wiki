@@ -1,3 +1,13 @@
+## [v1.1.4](https://github.com/excilys/gatling/issues?milestone=10&state=closed) - Bug fix  <a href="#wiki-1.1.4" name="1.1.4">#</a>
+
+* Bugs
+  * [Issue #481](https://github.com/excilys/gatling/issues/481) Fix http client start up
+  * [Issue #483](https://github.com/excilys/gatling/issues/483) Fix multiple simulations launching
+ 
+* Enhancements
+  * [Feature #485](https://github.com/excilys/gatling/issues/485) - Charts: add new response time distribution
+  * [Feature #487](https://github.com/excilys/gatling/issues/487) - EL: let occurrence be dynamic
+
 ## [v1.1.3](https://github.com/excilys/gatling/issues?milestone=9&state=closed) - Bug fix  <a href="#wiki-1.1.3" name="1.1.3">#</a>
 
 * Bugs
