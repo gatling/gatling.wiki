@@ -29,7 +29,7 @@ Depending on your OS, you might have to tweak a few options so that you can mass
 
 For example, on Linux, you imperatively have to increase the number of files you can open with `ulimit -n`.
 
-You could also have to increase your [ephemeral port range](http://www.ncftp.com/ncftpd/doc/misc/ephemeral_ports.html).
+You could also have to increase your [ephemeral port range](http://www.ncftp.com/ncftpd/doc/misc/ephemeral_ports.html) or tune your TCP time out so that they expire faster.
 
 ## Running Gatling <a href="#wiki-run" name="run">#</a>
 
