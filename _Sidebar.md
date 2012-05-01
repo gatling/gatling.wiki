@@ -44,6 +44,7 @@
   * General information
     * [[Development Environment]]
     * [[Gatling's Architecture|Architecture]]
+    * [[Implementing your own Protocol Support|Protocol Support]]
   * APIs
     * Checks API
     * Request API
