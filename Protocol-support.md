@@ -50,7 +50,7 @@ returns a new ActionBuilder instance with a reference to the given ActorRef. An 
 This method is called at engine startup when attaching the builder in the scenario chain.
 
 ```scala
-private[gatling] def build(protocolConfigurationRegistry: ProtocolConfigurationRegistry): ActorRef
+private[gatling] def build(registry: ProtocolConfigurationRegistry): ActorRef
 ```
 
 builds the Action and starts it. It take a ProtocolConfigurationRegistry parameter that is basically a Map of protocol specific option (such as outgoing proxy for HTTP).
