@@ -16,16 +16,16 @@ This method has to perform the following operations:
 * save elements from the checks into the session for further usage (optional)
 * log the outcome:
 
-```
-scala DataWriter.logRequest(session.scenarioName,
-                            session.userId,
-                            "Request " + requestName,
-                            requestStartDate: Long,
-                            responseEndDate: Long,
-                            endOfRequestSendingDate: Long,
-                            endOfRequestSendingDate: Long,
-                            requestResult: RequestStatus,
-                            requestMessage: String)
+```scala
+DataWriter.logRequest(session.scenarioName,
+                      session.userId,
+                      "Request " + requestName,
+                      requestStartDate: Long,
+                      responseEndDate: Long,
+                      endOfRequestSendingDate: Long,
+                      endOfRequestSendingDate: Long,
+                      requestResult: RequestStatus,
+                      requestMessage: String)
 ```
 
 * calling the next action in the chain:
