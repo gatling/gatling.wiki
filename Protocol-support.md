@@ -15,7 +15,6 @@ This method has to perform the following operations:
 * perform checks on the response (optional)
 * save elements from the checks into the session for further usage (optional)
 * log the outcome:
-
 ```scala
 DataWriter.logRequest(session.scenarioName,
                       session.userId,
