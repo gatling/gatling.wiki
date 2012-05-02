@@ -32,3 +32,11 @@ DataWriter.logRequest(session.scenarioName,
 ```scala
 next ! session
 ```
+
+Note that an Action is basically an Akka Actor that handles Session messages. An Action instance is to be shared among users.
+
+## The ActionBuilder
+
+An ActionBuilder is what is expected in the DSL. It is used at engine start up for building Action instances.
+
+An ActionBuilder is to be stateless so it can be reused at multiple places in the scenario and produce multiple unrelated Actions instances.
