@@ -39,4 +39,23 @@ Note that an Action is basically an Akka Actor that handles Session messages. An
 
 An ActionBuilder is what is expected in the DSL. It is used at engine start up for building Action instances.
 
-An ActionBuilder is to be stateless so it can be reused at multiple places in the scenario and produce multiple unrelated Actions instances.
+An ActionBuilder is to be stateless and immutable so it can be reused at multiple places in the scenario and produce multiple unrelated Actions instances.
+
+It expects an implementation of the following methods:
+
+```scala
+private[gatling] def withNext(next: ActorRef): ActionBuilder
+```
+returns a new ActionBuilder instance with a reference to the given ActorRef. An `ActorRef` is a stub on an Akka actor.
+This method is called at engine startup when attaching the builder in the scenario chain.
+
+```scala
+private[gatling] def build(protocolConfigurationRegistry: ProtocolConfigurationRegistry): ActorRef
+```
+
+builds the Action and starts it. It take a ProtocolConfigurationRegistry parameter that is basically a Map of protocol specific option (such as outgoing proxy for HTTP).
+For starting and returning an Actor from an Action instance, use the following:
+
+```scala
+com.excilys.ebi.gatling.core.action.system.actorOf(Props(myActionInstance))
+```
