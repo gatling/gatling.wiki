@@ -12,6 +12,11 @@ This chart displays the active users along the simulation : total and per scenar
 
 This chart displays the number of requests per second over time : total, successes and failures.
 
+#### Total transactions per second over time <a href="#wiki-total-transactions" name="total-transactions">#</a>
+![TransactionsPerSecond](img/transactions-per-sec.png)
+
+This chart displays the number of response received per second over time : total, successes and failures.
+
 ### Details charts
 
 The details menu displays statistics per request.
