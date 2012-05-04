@@ -139,6 +139,10 @@ Checks that the value doesn't exist and or is empty in case of multiple results.
 
 Checks that the value belongs to a given sequence.
 
+* `maybe` <a href="#wiki-maybe" name="maybe">#</a>
+
+Always true, used for capture an optional value.
+
 _expected_ is a function that returns a sequence of values of the same type of the previous step (extraction or transformation).
 
 >Note: In case of no verifying step is defined, a _exists_ is added implicitly. 
