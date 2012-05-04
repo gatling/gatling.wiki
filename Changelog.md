@@ -1,3 +1,20 @@
+## [v1.1.5](https://github.com/excilys/gatling/issues?milestone=11&state=closed) - Bug fix  <a href="#wiki-1.1.5" name="1.1.5">#</a>
+
+* Bugs
+  * [Issue #489](https://github.com/excilys/gatling/issues/489) Make recorder use relative URIs once connection established
+  * [Issue #490](https://github.com/excilys/gatling/issues/490) Handle 303 redirect status code
+  * [Issue #491](https://github.com/excilys/gatling/issues/491) Fix status code check when using non default one
+  * [Issue #497](https://github.com/excilys/gatling/issues/497) Fix reports when request name contains "'"
+  * [Issue #498](https://github.com/excilys/gatling/issues/498) Fix NPE in recorder when dumping request bodies
+  * [Issue #499](https://github.com/excilys/gatling/issues/499) Fix latency chart
+ 
+* Enhancements
+  * [Feature #484](https://github.com/excilys/gatling/issues/484) - Remove check logic from the AHC handler in order to reduce pressure on IO threads
+  * [Feature #486](https://github.com/excilys/gatling/issues/486) - Charts: all session series is computed once for all
+  * [Feature #492](https://github.com/excilys/gatling/issues/492) - Add a "maybe" check strategy when one want to capture an optional value
+  * [Feature #500](https://github.com/excilys/gatling/issues/450) - Document transactions/sec chart
+  * [Feature #502](https://github.com/excilys/gatling/issues/502) - Expose AHC configuration in Gatling conf
+
 ## [v1.1.4](https://github.com/excilys/gatling/issues?milestone=10&state=closed) - Bug fix  <a href="#wiki-1.1.4" name="1.1.4">#</a>
 
 * Bugs

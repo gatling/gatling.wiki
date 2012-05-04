@@ -1,4 +1,4 @@
-### 04/23/2012 Gatling 1.1.4 is out
+### 05/04/2012 Gatling 1.1.5 is out
 
 ## Contents
 ### General Information
