@@ -4,3 +4,4 @@
 * Ska-La: http://ska-la.blogspot.fr/2012/03/gatling-tool-plugin-for-play-20.html
 * Touilleur-Express (in french): http://www.touilleur-express.fr/2012/01/28/presentation-de-gatling-au-paris-scala-user-group
 * Axones (in french): https://blog.axones.com/index.php/2012/02/15/gatling-un-stress-tool-simple-et-ultra-performant
+* Les Cast Codeurs (podcast in french): http://lescastcodeurs.com/2012/05/les-cast-codeurs-podcast-episode-58-interview-sur-gatling-avec-stephane-landelle
