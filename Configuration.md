@@ -10,10 +10,10 @@ Gatling can be configured and optimized in three ways:
 
 ## Configuration files  <a href="#wiki-config-files" name="config-files">#</a>
 
-### Logback.xml
+### logback.xml
 This file allows you to configure the log level of Gatling. For further information, you should have a look at [Logback Documentation](http://logback.qos.ch/manual/index.html).
 
-### Gatling.conf
+### gatling.conf
 This file allows you to set configurable values for the Engine and the modules of Gatling; each value is described in the [default configuration file](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/conf/gatling.conf).
 
 If you don't specify an option in the configuration file, it will fall back to a default value. These values are also shown in the [default configuration file](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/conf/gatling.conf).
