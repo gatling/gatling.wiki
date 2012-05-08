@@ -14,10 +14,11 @@ Gatling supports very basic Expression Language that can be used for making Stri
 
 `"${myKey[myRank]}"` where `myRank` is a String returns the value in the multivalued Session attribute stored as `myKey` with the rank that is the value of the Session attribute `myRank`
 
-For example, if a given Session contains `("myValue" -> "foo")` and `("myList" -> List("bar", baz))`:
+For example, if a given Session contains `("myValue" -> "foo")`, `("myList" -> List("bar", baz))` and `("myInteger" -> 1)`:
 
 * `"AAA${myValue}BBB"` will be resolved as `"AAAfooBBB"`
-* `"AAA${myList[1]}BBB"` will be resolved as `"AAAbazBBB"`
+* `"AAA${myList[0]}BBB"` will be resolved as `"AAAbarBBB"`
+* `"AAA${myList[myInteger]}BBB"` will be resolved as `"AAAbazBBB"`
 
 ## Immutability <a href="#wiki-immutability" name="immutability">#</a>
 
