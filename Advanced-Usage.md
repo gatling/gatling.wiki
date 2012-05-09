@@ -75,7 +75,7 @@ feed(csv("user_information.csv"))                       |  feed(csv("user_creden
 )                                                       |  )
 ```
 
-As you might have seen, we use an Expression Language to get values from the session. If you have used ELs from other languages, you can recognize the syntax: `${ variable }`. Here, variable represents the key of the session value we want to get.
+As you might have seen, we use an Expression Language to get values from the session. If you have used ELs from other languages, you can recognize the syntax: `${ variable }`. Here, variable represents the key of the session value we want to get. See here for more details: [https://github.com/excilys/gatling/wiki/Session#wiki-el](https://github.com/excilys/gatling/wiki/Session#wiki-el)
 
 >Note: We also removed the exists strategy which is actually a default automatically added if you don't explicitaly specify one.
 
