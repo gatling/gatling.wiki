@@ -1,3 +1,11 @@
+## [v1.1.6](https://github.com/excilys/gatling/issues?milestone=12&state=closed) - Bug fix  <a href="#wiki-1.1.6" name="1.1.6">#</a>
+
+* Bugs
+  * [Issue #498](https://github.com/excilys/gatling/issues/498) Recorder: fix NPE on request body
+  * [Issue #507](https://github.com/excilys/gatling/issues/507) gatling-maven-plugin: fix simulation package on Windows
+  * [Issue #508](https://github.com/excilys/gatling/issues/508) Charts: fix encoding
+  * [Issue #510](https://github.com/excilys/gatling/issues/510) Recorder: fix request bodies folder name
+
 ## [v1.1.5](https://github.com/excilys/gatling/issues?milestone=11&state=closed) - Bug fix  <a href="#wiki-1.1.5" name="1.1.5">#</a>
 
 * Bugs
