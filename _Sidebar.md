@@ -38,6 +38,7 @@
     * [[VTD XML]]
     * [[Maven Plugin]]
     * [[Debian Package]]
+    * [[Third Parties]]
 
 ### Developing Gatling
 
