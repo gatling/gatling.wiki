@@ -30,7 +30,7 @@ To use the recorder, you have to configure your browser so that it uses the reco
 
 ![Browser settings](https://github.com/excilys/gatling/wiki/img/recorder-browser_settings.png)
 
-In the "Advanced settings" tab, click on "Network" (or "Connection") and change the settings to the recorder ports for HTTP and HTTPS.
+In the "Advanced settings" tab, click on "Network" (or "Connection") and change the settings to the recorder ports for HTTP and HTTPS. Update also the "No Proxy for" setting so that it fits your need.
 
 ![Browser advanced settings](img/recorder-browser_advanced_settings.png)
 
