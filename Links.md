@@ -21,3 +21,7 @@ https://blog.axones.com/index.php/2012/02/15/gatling-un-stress-tool-simple-et-ul
 * Les Cast Codeurs (podcast in french):
 
 http://lescastcodeurs.com/2012/05/les-cast-codeurs-podcast-episode-58-interview-sur-gatling-avec-stephane-landelle
+
+* BluePyth (Romain Sertelon) :
+
+http://blog.bluepyth.fr/en/2012/04/01/gatling-:-stress-tool-made-efficient/
