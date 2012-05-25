@@ -27,6 +27,10 @@ Gatling can be started with several options listed below:
 * **-df &lt;folderName&gt;** (**--data-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where feeders are stored
 * **-rf &lt;folderName&gt;** (**--results-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where results are stored
 * **-bf &lt;folderName&gt;** (**--request-bodies-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where request bodies are stored
+* **-sf &lt;folderName&gt;** (**--simulations-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where simulations are stored
+* **-sbf &lt;folderName&gt;** (**--simulations-binaries-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where simulation binaries are stored
+* **-s &lt;fileName&gt;** (**--simulations &lt;fileName&gt;**): Uses &lt;fileName&gt; as the names of the simulations to be run (comma separated)
+
 
 ## $JAVA_OPTS <a href="#wiki-java-opts" name="java-opts">#</a>
 Default JAVA_OPTS are set in Gatling's launch scripts, if you want to override them, you'll have to edit these files and replace whatever value you'd like to change in JAVA_OPTS.
