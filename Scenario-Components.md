@@ -114,12 +114,15 @@ loop(
 This keyword indicated that the chain in the loop will eventually be executed several times. To specify the type of loop, you can add:
 
 ```scala
-.times(20)                       // this will execute the chain 20 times
+.times(20)                       // will loop on the chain 20 times
+.times("${myKey}")               // will loop on the chain as many times as the Int value of the Session attribute myKey
+.times((s:Session) => /* something that returns an Int)
 OR
 .during(20)                      // will execute the chain until 20 seconds passed at least
 .during(20, SECONDS)             // you can specify the time unit if you want
 OR
 .asLongAs("${myKey}", "myValue") // will execute the chain while the session value in "myKey" equals "myValue"
+.asLongAs((s:Session) => /* something that returns an Boolean)
 ```
  
 Regarding the during method, keep in mind that the duration time is checked each time the chain has been executed. Therefore, it could last **more** than the time you specified.
