@@ -90,10 +90,13 @@ This feature is enabled by default.
 
 To disable this feature, just add `.disableAutomaticReferer` to an HTTP Protocol Configuration definition.
 
-```scala
-val httpConf = httpConfig.disableAutomaticReferer
-```
+### Automatic warm up <a href="#wiki-auto-warmup" name="auto-warmup">#</a>
 
+The Java/NIO engine start up introduces an overhead on the first request to be executed.
+Since 1.2.0, in order to compensate this effect, Gatling automatically performs a request to [http://gatling-tool.org].
+
+To disable this feature, just add `.disableWarmUp` to an HTTP Protocol Configuration definition.
+To change the warm up url, just add `.warmUp("newUrl")`.
 
 ## Cookies handling <a href="#wiki-cookies" name="cookies">#</a>
 
