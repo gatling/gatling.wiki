@@ -83,8 +83,9 @@ Gatling transparently handles cookies, just like a browser would (they are actua
 
 If you know HTTP protocol, you certainly know that for a request to be sent, there are mandatory parameters to be set. The first ones are the Method and the URI of the request.
 
-Gatling currently supports 4 of the 8 methods of the HTTP protocol:
+Gatling currently supports 5 of the 8 methods of the HTTP protocol:
 
+* HEAD - Used to **head** information stored at the URI
 * GET - Used to **get** information stored at the URI
 * POST - Used to **post** information to an HTTP server
 * PUT - Used to **update** existing information at the URI
