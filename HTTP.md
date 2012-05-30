@@ -68,6 +68,22 @@ List(scn.configure.users(600).ramp(200).protocolConfig(httpConf))
 
 With this configuration, Gatling will automatically follow redirects until reaching a non 301/302 status code. This checks will be applied on the last page of the redirect chain (ie the final page displayed to the user).
 
+### Common Headers <a href="#wiki-common-headers" name="common-headers">#</a>
+
+Some HTTP headers can be mutualized in the Http Protocol configuration.
+Of course, declaring at request level a header that's already been defined at protocol level will override the value.
+
+```scala
+.acceptHeader("foo")
+.acceptCharsetHeader("foo")
+.acceptEncodingHeader("foo")
+.acceptLanguageHeader("foo")
+.hostHeader("foo")
+.userAgentHeader("foo")
+```
+
+> Note that those common headers are automatically computed by the Recorder.
+
 ## Cookies handling <a href="#wiki-cookies" name="cookies">#</a>
 
 Gatling transparently handles cookies, just like a browser would (they are actually stored in the user Session).
