@@ -139,7 +139,7 @@ Checks that the value doesn't exist and or is empty in case of multiple results.
 
 Checks that the value belongs to a given sequence.
 
-* `maybe` <a href="#wiki-maybe" name="maybe">#</a>
+* `whatever` <a href="#wiki-whatever" name="whatever">#</a>
 
 Always true, used for capture an optional value.
 
