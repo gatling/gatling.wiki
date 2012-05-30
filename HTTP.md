@@ -55,7 +55,7 @@ val httpConf = httpConfig.proxy("myProxyHost", 8080)
 ### Follow Redirects <a href="#wiki-follow-redirects" name="follow-redirects">#</a>
 
 Some requests lead to a redirect response from the server. Gatling supports automatic redirection since 1.1.0.
-Since 1.2.0, this feature is automatically enabled.
+Since 1.2.0, this feature is enabled by default.
 
 With this configuration, Gatling will automatically follow redirects until reaching a non 301/302 status code. This checks will be applied on the last page of the redirect chain (ie the final page displayed to the user).
 
@@ -69,7 +69,7 @@ List(scn.configure.users(600).ramp(200).protocolConfig(httpConf))
 
 ### Common Headers <a href="#wiki-common-headers" name="common-headers">#</a>
 
-Some HTTP headers can be mutualized in the Http Protocol configuration.
+Since 1.2.0, some HTTP headers can be mutualized in the Http Protocol configuration.
 Of course, declaring at request level a header that's already been defined at protocol level will override the value.
 
 ```scala
@@ -82,6 +82,18 @@ Of course, declaring at request level a header that's already been defined at pr
 ```
 
 > Note that those common headers are automatically computed by the Recorder.
+
+### Automatic Referer <a href="#wiki-auto-referer" name="auto-referer">#</a>
+
+Since 1.2.0, the `Referer` HTTP header can be automatically computed.
+This feature is enabled by default.
+
+To disable this feature, just add `.disableAutomaticReferer` to an HTTP Protocol Configuration definition.
+
+```scala
+val httpConf = httpConfig.disableAutomaticReferer
+```
+
 
 ## Cookies handling <a href="#wiki-cookies" name="cookies">#</a>
 
