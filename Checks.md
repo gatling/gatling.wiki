@@ -85,6 +85,12 @@ _expression_ can be a simple String, a String containing an EL expression, or a 
 jsonPath("//foo/bar[2]/baz")
 ```
 
+* `css(expression)` <a href="#wiki-css" name="css">#</a>
+
+Since 1.2.0, Gatling supports [CSS Selectors](http://www.w3.org/TR/CSS2/selector.html).
+
+_expression_ can be a simple String, a String containing an EL expression, or a (Session => String) function.
+
 >Note: HTTP checks are performed in the order of HTTP element precedence: first status, then headers, then response body.
 
 ## Extracting <a href="#wiki-extracting" name="extracting">#</a>
