@@ -52,15 +52,22 @@ When a user sees a page he/she often reads what is shown and then chooses to cli
 **With fixed duration**
 
 ```scala
-pause(4)           // will pause for 4 seconds
-pause(4, SECONDS)  // if you want to specify the unit
+.pause(4)           // will pause for 4 seconds
+.pause(4, SECONDS)  // if you want to specify the unit
 ```
 
-**With random duration**
+**With uniform random duration**
 
 ```scala
-pause(4, 5)          // will pause between 4 and 5 seconds
-pause(4, 5, SECONDS) // you can also specify the unit if you need to
+.pause(4, 5)          // will pause between 4 and 5 seconds
+.pause(4, 5, SECONDS) // you can also specify the unit if you need to
+```
+
+**With exponential random duration (since 1.2.0)**
+
+```scala
+.pauseExp(4)          // will pause with a mean value of 4 seconds
+.pauseExp(4, SECONDS) // you can also specify the unit if you need to
 ```
 
 >Available units are: NANOSECONDS, MICROSECONDS, MILLISECONDS, SECONDS, MINUTES, HOURS, DAYS
