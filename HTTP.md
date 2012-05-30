@@ -55,18 +55,17 @@ val httpConf = httpConfig.proxy("myProxyHost", 8080)
 ### Follow Redirects <a href="#wiki-follow-redirects" name="follow-redirects">#</a>
 
 Some requests lead to a redirect response from the server. Gatling supports automatic redirection since 1.1.0.
+Since 1.2.0, this feature is automatically enabled.
 
-To benefit from this feature, just add `.followRedirect` to an HTTP Protocol Configuration definition.
+With this configuration, Gatling will automatically follow redirects until reaching a non 301/302 status code. This checks will be applied on the last page of the redirect chain (ie the final page displayed to the user).
+
+To disable this feature, just add `.disableFollowRedirect` to an HTTP Protocol Configuration definition.
 
 ```scala
-val httpConf = httpConfig
-                 .baseURL("http://localhost:8080/excilys-bank-web")
-                 .followRedirect
+val httpConf = httpConfig.disableFollowRedirect
 
 List(scn.configure.users(600).ramp(200).protocolConfig(httpConf))
 ```
-
-With this configuration, Gatling will automatically follow redirects until reaching a non 301/302 status code. This checks will be applied on the last page of the redirect chain (ie the final page displayed to the user).
 
 ### Common Headers <a href="#wiki-common-headers" name="common-headers">#</a>
 
