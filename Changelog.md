@@ -2,9 +2,9 @@
 
 ### API changes
 * HTTP
-  * followRedirect is now enabled by default, see [https://github.com/excilys/gatling/wiki/HTTP#wiki-follow-redirects](wiki HTTP chapter)
+  * followRedirect is now enabled by default, see [wiki HTTP chapter](https://github.com/excilys/gatling/wiki/HTTP#wiki-follow-redirects)
 * Checks
-  * `maybe` check condition becomes `whatever`, see [https://github.com/excilys/gatling/wiki/Checks#wiki-whatever](wiki Checks chapter)
+  * `maybe` check condition becomes `whatever`, see [wiki Checks chapter](https://github.com/excilys/gatling/wiki/Checks#wiki-whatever)
 
 ### Features
 * [#376](https://github.com/excilys/gatling/issues/376) loop times condition can now be dynamic
