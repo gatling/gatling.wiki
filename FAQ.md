@@ -18,7 +18,7 @@ See up here, the Highcharts based charts implementation is hosted in a separate 
 
 It is likely that your simulation contains a very long method chain. You can follow this [advice](https://github.com/excilys/gatling/issues/345#issuecomment-3449721) and cut your simulation or increase in the launch script the stack memory size with the `-Xss` switch.
 
-**<a href="#wiki-grizzly" name="grizzly">Q</a>: How do I st up the Grizzly provider instead of the Netty one?**
+**<a href="#wiki-grizzly" name="grizzly">Q</a>: How do I set up the Grizzly provider instead of the Netty one?**
 
 Gatling comes by default with Netty, but one can configure it to use Grizzly instead:
 
@@ -30,6 +30,15 @@ Gatling comes by default with Netty, but one can configure it to use Grizzly ins
   * org.glassfish.external/management-api
 * drop those jars in Gatling lib dir
 * configure Gatling to use Grizzly instead of Netty: change Netty into Grizzly in gatling.conf in conf directory
+
+**<a href="#wiki-warmup" name="warmup">Q</a>: I get a "Connection timed out: no further information to http://gatling-tool.org", what happens?**
+
+Since 1.2.0, Gatling has an option for sending a request in order to warm up the engine and have more precise statistics during the run. This option is enabled by default and `http://gatling-tool.org` is the default url.
+
+If Gatling can't reach out this url either because you don't have a connection, or because it requires a proxy configuration, you'll get this stacktrace.
+
+Either disable this feature, or change the target url. See documentation [here](https://github.com/excilys/gatling/wiki/HTTP#wiki-auto-warmup).
+
 
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
