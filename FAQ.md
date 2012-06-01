@@ -39,7 +39,6 @@ If Gatling can't reach out this url either because you don't have a connection, 
 
 Either disable this feature, or change the target url. See documentation [here](https://github.com/excilys/gatling/wiki/HTTP#wiki-auto-warmup).
 
-
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
