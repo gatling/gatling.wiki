@@ -2,9 +2,13 @@ Contributed by @nhuray.
 
 Thanks to this plugin, Gatling can be launched when building your project, for example with your favorite CI solution.
 
-## Set up the repositories
+## Set up the repositories <a href="#wiki-repositories" name="repositories">#</a>
 
-If the Gatling binaries were not deployed manually in your own repository and if the Gatling Nexus was not proxified in your entreprise repository, you'll have to declare the following repository and plugin repository:
+Gatling depends on libraries that are either hosted on maven central, or on Excilys Nexus.
+
+Depending on your maven architecture, you might have to:
+
+* add the Excilys repository into your project's pom.xml if you're fine with downloading your dependencies from the internet. In this case, here's the required configuration:
 
 ```xml
 <repositories>
@@ -24,7 +28,10 @@ If the Gatling binaries were not deployed manually in your own repository and if
 </pluginRepositories>
 ```
 
-## Set up the gatling-maven-plugin
+* add a proxy on Excilys repository into your enterprise maven repository (Nexus, Artifactory, Archiva...)
+* manually download and install the dependencies into your enterprise repository if you can't/don't want to add a proxy
+
+## Set up the gatling-maven-plugin<a href="#wiki-plugin" name="plugin">#</a>
 
 ```xml
 <plugin>
@@ -61,8 +68,8 @@ The example below shows the default values.
         <exclude>advanced/*.scala</exclude>
     </excludes>
 </configuration>
-````
+```
 
-## Sample
+## Sample <a href="#wiki-sample" name="sample">#</a>
 
 See sample project [here](https://github.com/nhuray/gatling-maven-project).
