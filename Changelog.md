@@ -1,3 +1,19 @@
+## [v1.2.1](https://github.com/excilys/gatling/issues?milestone=13&state=closed) <a href="#wiki-1.2.1" name="1.2.1">#</a>
+
+### Features
+* [#539](https://github.com/excilys/gatling/issues/539) much better reports generation memory footprint
+
+### Fixes
+* [#536](https://github.com/excilys/gatling/pull/536) HttpProtocolConfiguration DSL wouldn't compile when proxy was defined in the middle of the chain
+* [#537](https://github.com/excilys/gatling/pull/537) Warm up request would break the run when target url cannot be reached
+* [#538](https://github.com/excilys/gatling/pull/538) Fix scatter plot chart
+* [#540](https://github.com/excilys/gatling/pull/540) Fix percentile ordinal suffix, thanks to Nicolas Rémond
+* [#544](https://github.com/excilys/gatling/pull/544) Fix times computation at very high throughput
+* [#545](https://github.com/excilys/gatling/pull/545) Fix pause duration
+* [#546](https://github.com/excilys/gatling/pull/546) Fix launch script when path contains special characters, thanks to Jean-François Bilger
+
+> Due to #545, 1.2.0 users are highly recommended to upgrade!
+
 ## [v1.2.0](https://github.com/excilys/gatling/issues?milestone=6&state=closed) <a href="#wiki-1.2.0" name="1.2.0">#</a>
 
 ### API changes
