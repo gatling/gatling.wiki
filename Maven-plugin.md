@@ -67,8 +67,15 @@ The example below shows the default values.
     <excludes>
         <exclude>advanced/*.scala</exclude>
     </excludes>
+<!--     <noReports>false</noReports> -->
+<!-- 	<reportsOnly>false</reportsOnly> -->
+<!-- 	<simulations>foo.Bar,foo.Baz</simulations> -->
+<!-- 	<jvmArgs>-DmyExtraParam=foo</jvmArgs> -->
+<!-- 	<failOnError>true</failOnError> -->
 </configuration>
 ```
+
+See [source code](https://github.com/excilys/gatling/blob/master/gatling-maven-plugin/src/main/java/com/excilys/ebi/gatling/mojo/GatlingMojo.java) for more documentation. 
 
 ## Sample <a href="#wiki-sample" name="sample">#</a>
 
