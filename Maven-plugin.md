@@ -67,10 +67,12 @@ The example below shows the default values.
     <excludes>
         <exclude>advanced/*.scala</exclude>
     </excludes>
-<!--     <noReports>false</noReports> -->
+<!--    <noReports>false</noReports> -->
 <!-- 	<reportsOnly>false</reportsOnly> -->
 <!-- 	<simulations>foo.Bar,foo.Baz</simulations> -->
-<!-- 	<jvmArgs>-DmyExtraParam=foo</jvmArgs> -->
+<!-- 	<jvmArgs> -->
+<!-- 	    <jvmArg>-DmyExtraParam=foo</jvmArg> -->
+<!-- 	</jvmArgs> -->
 <!-- 	<failOnError>true</failOnError> -->
 </configuration>
 ```
