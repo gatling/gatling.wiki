@@ -114,7 +114,40 @@ The `databaseURL` must be a JDBC URL (ie: `jdbc:postgresql:gatling`), the `usern
  PostgreSQL | `postgresqlFeeder` 
  Sybase     | `sybaseFeeder`     
  
->Note: Do not forget to add the required connector jar in the classpath (`lib/` folder in the bundle)
+>Note: Do not forget to add the required JDBC driver jar in the classpath (`lib/` folder in the bundle)
+
+### Redis <a href="#wiki-redis" name="redis">#</a>
+>Since v1.2.2
+
+Redis can be used as a feeder for gatling. The dynamic data can be loaded on a Redis List, popped out for each http request and the value placed in a session variable.
+Since v2.1.14 Redis supports mass insertion of data from a [file] (http://redis.io/topics/mass-insert). It is possible to load millions of keys in a few seconds in Redis and Gatling will
+read them off memory directly.
+
+For i.e : A simple Scala function to generate a file with 1 million different urls ready to be loaded in a Redis list named URLS :
+
+```scala
+import com.excilys.ebi.gatling.core.feeder.redis.util._
+
+def generateOneMillionUrls() = {
+  val fileLocation = "/tmp/loadtest.txt"
+  val writer = new PrintWriter(new File(fileLocation))
+  try {
+    for (i <- 0 to 1000000) {
+      val url = "test?id=" + i.toString()
+      writer.write(generateRedisProtocol("LPUSH", "URLS", url))
+    }
+  } finally {
+    writer.close()
+  }
+}
+```
+The urls can then be loaded in Redis using the following command :
+
+`cat /tmp/loadtest.txt | redis-cli --pipe`
+
+An example simulation to use this redis feeder can be viewed [here](https://gist.github.com/2888230).
+
+> At the moment only queue feeder strategy is supported for Redis.
 
 ## Feeder Strategies <a href="#wiki-strategies" name="strategies">#</a>
 Once the values have been retrieved from the source, the feeder can be consumed. The way it is consumed depends on the strategy used.
