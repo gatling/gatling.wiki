@@ -1,3 +1,18 @@
+## [v1.2.2](https://github.com/excilys/gatling/issues?milestone=14&state=closed) <a href="#wiki-1.2.2" name="1.2.2">#</a>
+
+### Features
+* [#543](https://github.com/excilys/gatling/issues/543) Make charts generation consume multiple simulation(.*).log files, ease multiple instances testing
+* [#548](https://github.com/excilys/gatling/issues/548) New [Redis](http://redis.io) Feeder, thanks to @krishnenc (Krishnen Chedambarum)
+* [#548](https://github.com/excilys/gatling/issues/548) New byteArrayBody, thanks to @krishnenc (Krishnen Chedambarum)
+* [#552](https://github.com/excilys/gatling/issues/552) Gatling modules can now be built independantly, thanks to @nire (Nicolas Rémond)
+* [#553](https://github.com/excilys/gatling/issues/553) New checksum checks
+* [#555](https://github.com/excilys/gatling/issues/555) Run name can now be set on gatling-maven-plugin
+* [#557](https://github.com/excilys/gatling/issues/557) Gatling now ships [Grizzly](http://grizzly.java.net) to ease switching NIO provider (Gatling still uses Netty by default)
+
+### Fixes
+* [#562](https://github.com/excilys/gatling/issues/562) Fix gatling-maven-plugin crash when setting no-reports or run-name options, thanks to @skuenzli (Stephen Kuenzli)
+* [#558](https://github.com/excilys/gatling/issues/558) Ensure IfAction and WhileAction don't lose messages on crash
+
 ## [v1.2.1](https://github.com/excilys/gatling/issues?milestone=13&state=closed) <a href="#wiki-1.2.1" name="1.2.1">#</a>
 
 ### Features
