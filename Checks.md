@@ -93,6 +93,12 @@ _expression_ can be a simple String, a String containing an EL expression, or a 
 
 >Note: HTTP checks are performed in the order of HTTP element precedence: first status, then headers, then response body.
 
+* `md5` and `sha1` <a href="#wiki-checksum" name="checksum">#</a>
+
+Since 1.2.2, Gatling supports body checksums checks.
+
+>Note: checksums are computed against the stream of chunks, so the whole body is not stored in memory.
+
 ## Extracting <a href="#wiki-extracting" name="extracting">#</a>
 
 * `find`: return the first occurrence
