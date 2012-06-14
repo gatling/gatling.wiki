@@ -50,7 +50,7 @@ Depending on your maven architecture, you might have to:
 
 >Note: as the Highcharts based reports library is developed as a separate project, you are required to provide it to the plugin as a dependency
 
-## Optional advanced configuration
+## Optional advanced configuration <a href="#wiki-advanced" name="advanced">#</a>
 
 The example below shows the default values.
 
