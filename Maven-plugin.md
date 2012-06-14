@@ -74,6 +74,7 @@ The example below shows the default values.
 <!-- 	    <jvmArg>-DmyExtraParam=foo</jvmArg> -->
 <!-- 	</jvmArgs> -->
 <!-- 	<failOnError>true</failOnError> -->
+<!-- 	<runName>The name of my very cool run</runName> -->
 </configuration>
 ```
 
