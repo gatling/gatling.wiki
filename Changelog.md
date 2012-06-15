@@ -1,4 +1,8 @@
+## [v1.2.3](https://github.com/excilys/gatling/issues?milestone=15&state=closed) <a href="#wiki-1.2.3" name="1.2.3">#</a>
+
 ## [v1.2.2](https://github.com/excilys/gatling/issues?milestone=14&state=closed) <a href="#wiki-1.2.2" name="1.2.2">#</a>
+### Fixes
+* [#566](https://github.com/excilys/gatling/issues/566) Fix body checks regression in 1.2.2
 
 ### Features
 * [#543](https://github.com/excilys/gatling/issues/543) Make charts generation consume multiple simulation(.*).log files, ease multiple instances testing, see [wiki](https://github.com/excilys/gatling/wiki/Scaling-out)
@@ -8,6 +12,8 @@
 * [#553](https://github.com/excilys/gatling/issues/553) New checksum checks, see [wiki](https://github.com/excilys/gatling/wiki/Checks#wiki-checksum)
 * [#555](https://github.com/excilys/gatling/issues/555) Run name can now be set on gatling-maven-plugin, see [wiki](https://github.com/excilys/gatling/wiki/Maven-plugin#wiki-advanced)
 * [#557](https://github.com/excilys/gatling/issues/557) Gatling now ships [Grizzly](http://grizzly.java.net) to ease switching NIO provider (Gatling still uses Netty by default)
+
+>Note: due to #566, 1.2.2 users are recommended to upgrade to 1.2.3
 
 ### Fixes
 * [#562](https://github.com/excilys/gatling/issues/562) Fix gatling-maven-plugin crash when setting no-reports or run-name options, thanks to @skuenzli (Stephen Kuenzli)
