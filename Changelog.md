@@ -1,8 +1,9 @@
 ## [v1.2.3](https://github.com/excilys/gatling/issues?milestone=15&state=closed) <a href="#wiki-1.2.3" name="1.2.3">#</a>
 
-## [v1.2.2](https://github.com/excilys/gatling/issues?milestone=14&state=closed) <a href="#wiki-1.2.2" name="1.2.2">#</a>
 ### Fixes
 * [#566](https://github.com/excilys/gatling/issues/566) Fix body checks regression in 1.2.2
+
+## [v1.2.2](https://github.com/excilys/gatling/issues?milestone=14&state=closed) <a href="#wiki-1.2.2" name="1.2.2">#</a>
 
 ### Features
 * [#543](https://github.com/excilys/gatling/issues/543) Make charts generation consume multiple simulation(.*).log files, ease multiple instances testing, see [wiki](https://github.com/excilys/gatling/wiki/Scaling-out)
