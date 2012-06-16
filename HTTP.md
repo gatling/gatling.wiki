@@ -214,6 +214,8 @@ When the request's method is POST, PUT or DELETE, it can contain a body. If you 
 * `fileBody(templateFileName: String, valuesToReplace: Map[String, String])`
 * `byteArrayBody (byteArray : () => Array[Byte])`
 
+* `body(body: String)` <a href="#wiki-string-body" name="string-body">#</a>
+
 The first one lets you define a body in place with a String:
 
 ```scala
@@ -223,6 +225,7 @@ http("String body").post("my.post.uri")
 
 >Note: In scala, you can use escaped strings with this notation: """my "non-escaped" string""". This simplifies the writing and reading of strings containing special characters.
 
+* `fileBody(fileName: String)` <a href="#wiki-file-body" name="file-body">#</a>
 The second one lets you include a file as the body of the request. This file must be located in the `user-files/request-bodies` folder of your Gatling directory.
 
 ```json
@@ -234,6 +237,8 @@ The second one lets you include a file as the body of the request. This file mus
     http("File body").post("my.post.uri")
       .fileBody("myFile.json").asJSON
 ```
+
+* `fileBody(templateFileName: String, valuesToReplace: Map[String, String])` <a href="#wiki-template-body" name="template-body">#</a>
 
 The third one lets you include the output of a template as the body of the request. The template file must be located in `user-files/request-bodies` and be an SSP file, eg: `myTemplate.ssp`. You can find more information about SSP on the [Scalate website](http://scalate.fusesource.org/documentation/ssp-reference.html).
 
@@ -247,6 +252,8 @@ http("Template Body").post("my.post.uri")
 ```
 
 >Note: Instead of `"myValue"`, you can use ELs to insert session values in your template: `Map("value" -> "${mySessionKey}")`
+
+* `byteArrayBody (byteArray : () => Array[Byte])` <a href="#wiki-byteArray-body" name="byteArray-body">#</a>
 
 The fourth one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/2888208).
 
