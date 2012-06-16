@@ -214,7 +214,7 @@ When the request's method is POST, PUT or DELETE, it can contain a body. If you 
 * `fileBody(templateFileName: String, valuesToReplace: Map[String, String])`
 * `byteArrayBody (byteArray : () => Array[Byte])`
 
-* `body(body: String)` <a href="#wiki-string-body" name="string-body">#</a>
+#### body(body: String) <a href="#wiki-string-body" name="string-body">#</a>
 
 The first one lets you define a body in place with a String:
 
