@@ -237,10 +237,6 @@ The second one lets you include a file as the body of the request. This file mus
 
 The third one lets you include the output of a template as the body of the request. The template file must be located in `user-files/request-bodies` and be an SSP file, eg: `myTemplate.ssp`. You can find more information about SSP on the [Scalate website](http://scalate.fusesource.org/documentation/ssp-reference.html).
 
-The fourth one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/2888208).
-
->Note: The Content-Length HTTP header will be overridden by gatling for each request since the body length is calculated at run time of the simulation.
-
 ```scala
 /* user-files/request-bodies/myTemplate.ssp */
 { "myContent": "<%= value %>" }
@@ -251,6 +247,10 @@ http("Template Body").post("my.post.uri")
 ```
 
 >Note: Instead of `"myValue"`, you can use ELs to insert session values in your template: `Map("value" -> "${mySessionKey}")`
+
+The fourth one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/2888208).
+
+>Note: The Content-Length HTTP header will be overridden by gatling for each request since the body length is calculated at run time of the simulation.
 
 ### POST Parameters <a href="#wiki-post-parameters" name="post-parameters">#</a>
 POST requests can have parameters defined in their body. This is typically used for form submission, where all the values are stored as POST parameters in the body of the request.
