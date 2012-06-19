@@ -63,6 +63,8 @@
 * [#520](https://github.com/excilys/gatling/issues/520) Add protection from SimpleAction crashes
 * [#534](https://github.com/excilys/gatling/issues/534) Handle empty lines in CSV files
 
+>Note: As the recorder has been ported from Java to Scala, preference serialization has changed, so you might have to remove the `gatling-recorder.ini` file from your home directory.
+
 ## [v1.1.6](https://github.com/excilys/gatling/issues?milestone=12&state=closed) - Bug fix  <a href="#wiki-1.1.6" name="1.1.6">#</a>
 
 ### Fixes
