@@ -5,6 +5,8 @@
 
 ## [v1.2.2](https://github.com/excilys/gatling/issues?milestone=14&state=closed) <a href="#wiki-1.2.2" name="1.2.2">#</a>
 
+>_Warning_: due to #566, 1.2.2 users are recommended to upgrade to 1.2.3
+
 ### Features
 * [#543](https://github.com/excilys/gatling/issues/543) Make charts generation consume multiple simulation(.*).log files, ease multiple instances testing, see [wiki](https://github.com/excilys/gatling/wiki/Scaling-out)
 * [#548](https://github.com/excilys/gatling/issues/548) New [Redis](http://redis.io) Feeder, thanks to @krishnenc (Krishnen Chedambarum), see [wiki](https://github.com/excilys/gatling/wiki/Feeders#wiki-redis)
@@ -14,13 +16,13 @@
 * [#555](https://github.com/excilys/gatling/issues/555) Run name can now be set on gatling-maven-plugin, see [wiki](https://github.com/excilys/gatling/wiki/Maven-plugin#wiki-advanced)
 * [#557](https://github.com/excilys/gatling/issues/557) Gatling now ships [Grizzly](http://grizzly.java.net) to ease switching NIO provider (Gatling still uses Netty by default)
 
->Note: due to #566, 1.2.2 users are recommended to upgrade to 1.2.3
-
 ### Fixes
 * [#562](https://github.com/excilys/gatling/issues/562) Fix gatling-maven-plugin crash when setting no-reports or run-name options, thanks to @skuenzli (Stephen Kuenzli)
 * [#558](https://github.com/excilys/gatling/issues/558) Ensure IfAction and WhileAction don't lose messages on crash
 
 ## [v1.2.1](https://github.com/excilys/gatling/issues?milestone=13&state=closed) <a href="#wiki-1.2.1" name="1.2.1">#</a>
+
+>_Warning_: Due to #545, 1.2.0 users are highly recommended to upgrade!
 
 ### Features
 * [#539](https://github.com/excilys/gatling/issues/539) much better reports generation memory footprint
@@ -34,15 +36,9 @@
 * [#545](https://github.com/excilys/gatling/pull/545) Fix pause duration
 * [#546](https://github.com/excilys/gatling/pull/546) Fix launch script when path contains special characters, thanks to Jean-François Bilger
 
-> Due to #545, 1.2.0 users are highly recommended to upgrade!
-
 ## [v1.2.0](https://github.com/excilys/gatling/issues?milestone=6&state=closed) <a href="#wiki-1.2.0" name="1.2.0">#</a>
 
-### API changes
-* HTTP
-  * followRedirect is now enabled by default, see [wiki HTTP chapter](https://github.com/excilys/gatling/wiki/HTTP#wiki-follow-redirects)
-* Checks
-  * `maybe` check condition becomes `whatever`, see [wiki Checks chapter](https://github.com/excilys/gatling/wiki/Checks#wiki-whatever)
+>_Warning_: Migration required, see [migration guide](https://github.com/excilys/gatling/wiki/Migrating#wiki-1.2.0)
 
 ### Features
 * [#376](https://github.com/excilys/gatling/issues/376) loop times condition can now be dynamic
@@ -62,8 +58,6 @@
 * [#512](https://github.com/excilys/gatling/pull/512) & [#528](https://github.com/excilys/gatling/pull/528) Fix class name resolution in gatling-maven-plugin, thanks to Cyril Couturi (@ccouturi) and Stephen Kuenzli (@skuenzli)
 * [#520](https://github.com/excilys/gatling/issues/520) Add protection from SimpleAction crashes
 * [#534](https://github.com/excilys/gatling/issues/534) Handle empty lines in CSV files
-
->Note: As the recorder has been ported from Java to Scala, preference serialization has changed, so you might have to remove the `gatling-recorder.ini` file from your home directory.
 
 ## [v1.1.6](https://github.com/excilys/gatling/issues?milestone=12&state=closed) - Bug fix  <a href="#wiki-1.1.6" name="1.1.6">#</a>
 
@@ -133,17 +127,7 @@
 
 ## [v1.1.0](https://github.com/excilys/gatling/issues?milestone=2&sort=created&direction=desc&state=closed) <a href="#wiki-1.1.0" name="1.1.0">#</a>
 
-### API changes
-* Simulations
-  * txt format dropped, please convert to regular Scala classes
-  * Simulation no longer extends App, but has an apply method returning a List of ScenarioConfiguration
-* Checks
-  * eq becomes is
-  * neq becomes not
-* Session
-  * now properly immutable, see [#372](https://github.com/excilys/gatling/issues/372)
-
-**See migration guide.**
+>Warning: Migration required, see [migration guide](https://github.com/excilys/gatling/wiki/Migrating#wiki-1.1.0)
 
 ### Features
 * Engine
