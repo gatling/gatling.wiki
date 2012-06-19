@@ -1,4 +1,4 @@
-### From 1.1.X to 1.2.0 <a href="#wiki-1.2.0" name="wiki-1.2.0">#</a>
+## From 1.1.X to 1.2.0 <a href="#wiki-1.2.0" name="wiki-1.2.0">#</a>
 
 * As the recorder has been ported from Java to Scala, preference serialization has changed. As a consequence, you will have to remove the `gatling-recorder.ini` file from your home directory if you've previously saved your recorder preferences.
 
