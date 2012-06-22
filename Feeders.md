@@ -179,4 +179,32 @@ The circular strategy will loop on the values contained in the feeder. If there 
 
 ## Custom Feeders <a href="#wiki-custom" name="custom">#</a>
 
-Coming soon...
+Feeder is a simple abstract class with one signe method called `next` that return a Map[String, String] of key/values.
+
+The example below builds a feeder that generated random user data.
+
+```scala
+val myCustomFeeder = new com.excilys.ebi.gatling.core.feeder.Feeder {
+  import org.joda.time.DateTime
+  import scala.util.Random
+
+  private val RNG = new Random
+
+  // random number in between [a...b]
+  private def randInt(a:Int, b:Int) = RNG.nextInt(b-a) + a
+
+  private def daysOfMonth(year:Int, month:Int) = new DateTime(year, month, 1, 0, 0, 0, 000).dayOfMonth().getMaximumValue()
+
+  def next: Map[String, String] = {
+    val email = scala.math.abs(java.util.UUID.randomUUID.getMostSignificantBits) + "_gatling@dontsend.com"
+    val year = randInt(1945, 1994)
+    val month = randInt(1, 12)
+    val day = randInt(1, daysOfMonth(year, month))
+
+    Map("contactEmail" -> email, 
+        "birthdayYear" -> year.toString, 
+        "birthdayMonth" -> month.toString, 
+        "birthdayDay" -> day.toString)
+    }
+}
+```
