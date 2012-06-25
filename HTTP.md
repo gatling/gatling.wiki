@@ -272,7 +272,13 @@ http("My Form Data").post("my.form-action.uri")
 ### Multipart encoded requests <a href="#wiki-multipart" name="multipart">#</a>
 This applies only for POST requests. When you find forms asking for text values and a file to upload (usually an email attachment), your browser will send a multipart encoded request.
 
-To define such a request, you have to add the parameters as stated above, and the file to be uploaded at the same time with the method `upload(httpParamName:String, fileName: String, mimeType: String, charset: String)`.
+To define such a request, you have to add the parameters as stated above, and the file to be uploaded at the same time with the following method:
+
+```scala
+upload(httpParamName:String, fileName: String, mimeType: String, charset: String)
+```
+
+mimeType default to "application/octet-stream" and charset default to the one configured in `gatling.conf`.
 
 The uploaded file must be located in `user-files/request-bodies`. The Content-Type header will be set to "multipart/form-data" and the file added in addition to the parameters.
 
