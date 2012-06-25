@@ -278,8 +278,6 @@ To define such a request, you have to add the parameters as stated above, and th
 upload(httpParamName:String, fileName: String, mimeType: String, charset: String)
 ```
 
-mimeType default to "application/octet-stream" and charset default to the one configured in `gatling.conf`.
-
 The uploaded file must be located in `user-files/request-bodies`. The Content-Type header will be set to "multipart/form-data" and the file added in addition to the parameters.
 
 ```scala
@@ -288,4 +286,4 @@ http("My Multipart Request").post("my.form-action.uri")
   .upload("myKey2", "myAttachment.txt")
 ```
 
->Note: The MIME Type and character set of the uploaded file are set to "application/octet-stream" and "UTF-8" by default, don't forget to override them when needed.
+>Note: The MIME Type of the uploaded file defaults to `application/octet-stream` and the character set defaults to the one configured in `gatling.conf` (`UTF-8` by default). Don't forget to override them when needed.
