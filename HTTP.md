@@ -279,7 +279,7 @@ The uploaded file must be located in `user-files/request-bodies`. The Content-Ty
 ```scala
 http("My Multipart Request").post("my.form-action.uri")
   .param("myKey", "myValue")
-  .upload("myAttachment.txt")
+  .upload("myKey2", "myAttachment.txt")
 ```
 
 >Note: The MIME Type and character set of the uploaded file are set to "application/octet-stream" and "UTF-8" by default, don't forget to override them when needed.
