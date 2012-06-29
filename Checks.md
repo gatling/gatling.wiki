@@ -37,10 +37,14 @@ Targets the HTTP response status code.
 >Note: A status check is automatically added to a request when you don't specify one. It checks that the HTTP response has a 2XX status code.
 
 ### HTTP header: <a href="#wiki-header" name="header">#</a>
-`header(headerName)`
+*`header(headerName)` <a href="#wiki-header-value" name="header-value">#</a>
 
 Targets the HTTP response header of the given name.
 _headerName_ can be a simple String, an evaluatable String containing expression, or a (Session => String) function.
+
+*`headerRegex(headerName, pattern)` <a href="#wiki-header-regex" name="header-regex">#</a>
+
+Same than above, but _pattern_ is used to apply a regex on the header value.
 
 >Note: The header names are available as constants in the DSL. They all are written in upper case and words are separated with underscores, eg: CONTENT_TYPE
 
