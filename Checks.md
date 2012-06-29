@@ -54,9 +54,13 @@ Same than above, but _pattern_ is used to apply a regex on the header value.
 
 * `responseTimeInMillis` <a href="#wiki-response-time" name="response-time">#</a>
 
+>Since 1.2.4
+
 Returns the response time of this request in milliseconds = the time between starting to send the request and finishing to receive the response.
 
 * `latencyInMillis` <a href="#wiki-latency" name="latency">#</a>
+
+>Since 1.2.4
 
 Returns the latency of this request in milliseconds = the time between finishing to send the request and starting to receive the response.
 
@@ -102,7 +106,8 @@ jsonPath("//foo/bar[2]/baz")
 
 * `css(expression)` <a href="#wiki-css" name="css">#</a>
 
-Since 1.2.0, Gatling supports [CSS Selectors](http://www.w3.org/TR/CSS2/selector.html).
+> Since 1.2.0
+Gatling supports [CSS Selectors](http://www.w3.org/TR/CSS2/selector.html).
 
 _expression_ can be a simple String, a String containing an EL expression, or a (Session => String) function.
 
@@ -110,7 +115,9 @@ _expression_ can be a simple String, a String containing an EL expression, or a 
 
 * `md5` and `sha1` <a href="#wiki-checksum" name="checksum">#</a>
 
-Since 1.2.2, Gatling supports body checksums checks.
+> Since 1.2.2
+
+Returns a checksum of the response body. Checksums are computed efficiently against body parts as soon as there's received. Those are then discarded if not needed.
 
 >Note: checksums are computed against the stream of chunks, so the whole body is not stored in memory.
 
