@@ -1,3 +1,20 @@
+## [v1.2.4](https://github.com/excilys/gatling/issues?milestone=16&state=closed) <a href="#wiki-1.2.4" name="1.2.4">#</a>
+
+### Features
+* [#446](https://github.com/excilys/gatling/issues/446) Add the ability to dump custom data in the logs, see [wiki](https://github.com/excilys/gatling/wiki/HTTP#wiki-custom-dump)
+* [#569](https://github.com/excilys/gatling/issues/569) New reponseTimeInMillis and latencyInMillis checks, see [wiki](https://github.com/excilys/gatling/wiki/Checks#wiki-response-time)
+* [#576](https://github.com/excilys/gatling/issues/576) new headerRegex check, see [wiki](https://github.com/excilys/gatling/wiki/Checks#wiki-header-regex)
+* [#591](https://github.com/excilys/gatling/issues/591) Location header is now automatically decoded when checked, see [wiki](https://github.com/excilys/gatling/wiki/Checks#wiki-header)
+* [#595](https://github.com/excilys/gatling/issues/595) New simple feeder, see [wiki](https://github.com/excilys/gatling/wiki/Feeders#wiki-simple)
+
+### Fixes
+* [#572](https://github.com/excilys/gatling/issues/572) Fix a bug where cookies with the same name could be sent both under certain conditions
+* [#573](https://github.com/excilys/gatling/issues/573) Fix script variables scope under Windows, thanks to Henri Tremblay
+* [#574](https://github.com/excilys/gatling/issues/574) Fix logger in logback.conf, thanks to Henri Tremblay
+* [#583](https://github.com/excilys/gatling/issues/583) Fix engine encoding handling
+* [#586](https://github.com/excilys/gatling/issues/586) Fix recorder class name and package generation
+* [#587](https://github.com/excilys/gatling/issues/587) Fix recorder encoding handling
+
 ## [v1.2.3](https://github.com/excilys/gatling/issues?milestone=15&state=closed) <a href="#wiki-1.2.3" name="1.2.3">#</a>
 
 ### Fixes
