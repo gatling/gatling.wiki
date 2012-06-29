@@ -106,7 +106,7 @@ To change the warm up url, just add `.warmUp("newUrl")`.
 
 Some people might want more data than what Gatling normally dumps in the `simulation.log` file.
 
-httpConfig provides shook for dumping extra data: one for request and one for response.
+httpConfig provides hooks for dumping extra data: one for request and one for response.
 
 The extra data will be appended to the relative records in the `simulation.log` file and reports generation will ignore them. It's up to the user to build his own analysis system for them.
 
