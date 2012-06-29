@@ -44,6 +44,8 @@ _headerName_ can be a simple String, an evaluatable String containing expression
 
 >Note: The header names are available as constants in the DSL. They all are written in upper case and words are separated with underscores, eg: CONTENT_TYPE
 
+>Note: `Location` header value is automatically decoded when performing a check on it
+
 ### HTTP response body:
 * `regex(expression)` <a href="#wiki-regex" name="regex">#</a>
 
