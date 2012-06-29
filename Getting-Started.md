@@ -31,6 +31,14 @@ For example, on Linux, you imperatively have to increase the number of files you
 
 You could also have to increase your [ephemeral port range](http://www.ncftp.com/ncftpd/doc/misc/ephemeral_ports.html) or tune your TCP time out so that they expire faster.
 
+## A word on encoding <a href="#wiki-encoding" name="encoding">#</a>
+
+Gatling uses by defaults **UTF-8**. If you want to sue a different one, you have to:
+
+* select the proper encoding in the Recorder
+* configure the proper encoding in the `gatling.conf` file. This is the one that will be used for compiling your simulations and building your requests.
+* make sure your text editor is properly configured and doesn't change the original encoding.
+
 ## Running Gatling <a href="#wiki-run" name="run">#</a>
 
 Gatling offers a command line interface (CLI) that can be run using the following command:
