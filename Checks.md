@@ -51,6 +51,15 @@ Same than above, but _pattern_ is used to apply a regex on the header value.
 >Note: `Location` header value is automatically decoded when performing a check on it
 
 ### HTTP response body:
+
+* `responseTimeInMillis` <a href="#wiki-response-time" name="response-time">#</a>
+
+Returns the response time of this request in milliseconds = the time between starting to send the request and finishing to receive the response.
+
+* `latencyInMillis` <a href="#wiki-latency" name="latency">#</a>
+
+Returns the latency of this request in milliseconds = the time between finishing to send the request and starting to receive the response.
+
 * `regex(expression)` <a href="#wiki-regex" name="regex">#</a>
 
 Defines a Java regular expression to be applied on any text response body.
