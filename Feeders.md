@@ -50,6 +50,24 @@ The source is the place from where data will be retrieved; the strategy defines 
 
 ## Feeder Sources <a href="#wiki-sources" name="sources">#</a>
 
+### Simple Feeder <a href="#wiki-simple" name="simple">#</a>
+
+>Since 1.2.4
+
+You can programmatically provide data, directly in your Simulation. This can be useful for testing.
+
+```scala
+simpleFeeder(name: String, data: Map[String, String]*)
+```
+
+See the example below:
+
+```scala
+val testData = simpleFeeder("data",
+  Map(("username" -> "user2"), ("password" -> "password2")),
+  Map(("username" -> "user3"), ("password" -> "password3")))
+```
+
 ### Separated Values Files <a href="#wiki-csv" name="csv">#</a>
 
 >Since v1.0
@@ -73,7 +91,7 @@ tsv( filename: String ) // If the values are _tabulation_ separated
 
 The first line of the file must contain the label of the values:
 
-```txt
+```
 username,password
 john,smith21
 john,doe43
