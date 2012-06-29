@@ -92,11 +92,39 @@ To disable this feature, just add `.disableAutomaticReferer` to an HTTP Protocol
 
 ### Automatic warm up <a href="#wiki-auto-warmup" name="auto-warmup">#</a>
 
+>Since 1.2.0
+
 The Java/NIO engine start up introduces an overhead on the first request to be executed.
-Since 1.2.0, in order to compensate this effect, Gatling automatically performs a request to [http://gatling-tool.org].
+In order to compensate this effect, Gatling automatically performs a request to [http://gatling-tool.org].
 
 To disable this feature, just add `.disableWarmUp` to an HTTP Protocol Configuration definition.
 To change the warm up url, just add `.warmUp("newUrl")`.
+
+### Dumping custom data <a href="#wiki-custom-dump" name="custom-dump">#</a>
+
+>Since 1.2.4
+
+Some people might want more data than what Gatling normally dumps in the `simulation.log` file.
+
+httpConfig provides shook for dumping extra data: one for request and one for response.
+
+The extra data will be appended to the relative records in the `simulation.log` file and reports generation will ignore them. It's up to the user to build his own analysis system for them.
+
+#### `requestInfoExtractor(function: (Request => List[String]))`
+
+The following built-in functions are automatically available:
+
+* requestUrl
+* requestRawUrl
+
+#### `responseInfoExtractor(function: (Response => List[String]))`
+
+The following built-in functions are automatically available:
+
+* responseStatusCode
+* responseStatusText
+* responseContentType
+* responseUri
 
 ## Cookies handling <a href="#wiki-cookies" name="cookies">#</a>
 
