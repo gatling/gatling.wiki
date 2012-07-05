@@ -1,3 +1,9 @@
+## Videos about Gatling:
+
+* DevoxxFR 2012 Tool In Action (in french):
+
+http://www.devoxx.fr/display/FR12/Realiser+des+tests+de+charges+avec+Gatling
+
 ## Articles about Gatling:
 
 * Zuberance:
