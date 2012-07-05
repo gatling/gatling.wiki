@@ -1,3 +1,14 @@
+## [v1.2.5](https://github.com/excilys/gatling/issues?milestone=21&state=closed) <a href="#wiki-1.2.5" name="1.2.5">#</a>
+
+### Features
+* [#596](https://github.com/excilys/gatling/issues/596) Better live informations
+
+### Fixes
+* [#597](https://github.com/excilys/gatling/issues/597) Fix cookie handling regression
+* [#599](https://github.com/excilys/gatling/issues/599) Time measurement is intrinsically imprecise, ensure that it can't cause negative response times
+* [#600](https://github.com/excilys/gatling/issues/600) Fix response time distribution chart, max value wasn't properly displayed
+* [#601](https://github.com/excilys/gatling/issues/601) Fix gatling-maven-plugin JVM arguments
+
 ## [v1.2.4](https://github.com/excilys/gatling/issues?milestone=16&state=closed) <a href="#wiki-1.2.4" name="1.2.4">#</a>
 
 ### Features
