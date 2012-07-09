@@ -41,4 +41,6 @@ Another set of tools can be appreciated if you want to test things and, for exam
 
 * **[Scala](http://www.scala-lang.org/downloads)**. Installing Scala on your computer will allow you to use the REPL. This is the Scala interpreter, you can use it to [test pieces](http://www.scala-lang.org/node/166) of code and so on.
 * **[Maven](http://maven.apache.org/)**. Having the maven integration plugin in Eclipse is enough to import the project and manage dependencies; but if you want to package Gatling or test that the _mvn clean install_ process actually works, you'll need it installed on your computer as well.
-* **Git tools**. To help you working with Git, you can use different software. [EGit](http://eclipse.org/egit/) is an integration of Git in Eclipse, it is included in Eclipse Indigo's Update Site.
+* **Git tools**. To help you working with Git, you can use different software. 
+  * [EGit](http://eclipse.org/egit/) is an integration of Git in Eclipse, it is included in Eclipse Juno's Update Site.
+  * There are also tools from Github for [Windows](http://windows.github.com) and [Mac OS X](http://mac.github.com).
