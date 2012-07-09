@@ -4,11 +4,9 @@ As we chose to push Gatling on Github, it is likely that other people will want 
 
 * Java Development Kit 6 or later.
 * Git 1.7 or later. (really ? ;))
-* Eclipse 3.6 (Helios) or later. We recommend Eclipse 3.7 (Indigo) as the Maven integration is better.
+* Eclipse 3.7 (Indigo) or 3.8 (Juno). Eclipse v4 is not yet supported for Scala IDE
 * Scala IDE plugin. Update Site: http://download.scala-ide.org/releases-29/stable/site
-* Maven Integration for Eclipse Plugin. Update Site:
- * Eclipse 3.7: Indigo Update Site > Collaboration > m2e
- * Eclipse 3.6: http://m2eclipse.sonatype.org/sites/m2e
+* Maven Integration for Eclipse Plugin : Juno Update Site > Collaboration > m2e
 * Maven Integration for Scala Plugin. Update Site: http://alchim31.free.fr/m2e-scala/update-site
 
 ## Importing Project into Eclipse
@@ -28,21 +26,14 @@ Gatling is made to run as a standalone program, thus most users will want to dow
 
 As a developer, you'll want to run Gatling from Eclipse, sparing the long process of tarball creation. These are the steps required:
 
->Note: `GATLING_HOME` is, from a developer point of view, the folder in which you'll find the folders: assets, bin, results, etc. It could be defined as follows: `GATLING_HOME=${where-you-cloned-gatling}/gatling/gatling-bundle/src/main/assembly/assembly-structure`
-
-1. Create a new **running configuration** in the _Scala Application_ category
-2. Choose a name, _Gatling_ is a good one
-3. Select the _gatling-app_ project and the class _com.excilys.ebi.gatling.app.Gatling_ as the main class
-4. Add these arguments in the VM options:
-
-    -XX:+UseThreadPriorities -XX:ThreadPriorityPolicy=42 -Xms512M -Xmx512M -Xmn100M -Xss512k 
-    -XX:+HeapDumpOnOutOfMemoryError -XX:+AggressiveOpts -XX:+OptimizeStringConcat -XX:+UseFastAccessorMethods 
-    -XX:+UseParNewGC  -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:SurvivorRatio=8 
-    -XX:MaxTenuringThreshold=1 -XX:CMSInitiatingOccupancyFraction=75 -XX:+UseCMSInitiatingOccupancyOnly
-5. Set `GATLING_HOME` in the environment tab
-6. Add the folder `$GATLING_HOME/conf` to the classpath **before** `gatling-app`
-7. Add the project `gatling-charts-highcharts` to the classpath **before** `gatling-app`
-8. Ready to launch !
+1. Build Gatling once via command line: `mvn clean install`
+2. Build Gatling-highcharts via command line: `mvn clean install`
+3. In Eclipse, create a new Maven project, from the archetype named `gatling-highcharts-maven-archetype`
+4. The created project should have all the gatling modules as dependencies.
+  * If not, enable workspace resolution in the project's Maven configuration.
+5. Now you can run Gatling via two files:
+  * Engine.scala
+  * Recorder.scala
 
 ## Going further
 
