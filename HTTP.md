@@ -40,6 +40,17 @@ List(
 )
 ```
 
+#### Stressing several servers with client based load balancing
+> Will be in 1.3.0 (is in master)
+
+If you want to stress several servers at the same time, to bypass a load-balancer for example, you can use the method named `baseUrls(String*)` :
+
+```scala
+val httpConf = httpConfig.baseURL("http://my1.website.tld", "http://my2.website.tld", "http://my3.website.tld")
+```
+
+The selection of the URL is made at each request, using the `Random` generator.
+
 ### Outgoing Proxy <a href="#wiki-proxy" name="proxy">#</a>
 
 If your simulation must be run behind a proxy, you can tell Gatling to use a proxy to send the HTTP requests.
