@@ -39,12 +39,12 @@ Depending on your maven architecture, you might have to:
         <artifactId>gatling-maven-plugin</artifactId>
         <version>X.Y.Z</version>
     <dependencies>
-    <dependency>
-        <groupId>com.excilys.ebi.gatling.highcharts</groupId>
-        <artifactId>gatling-charts-highcharts</artifactId>
-        <version>X.Y.Z</version>
-</dependency>
-</dependencies>
+        <dependency>
+            <groupId>com.excilys.ebi.gatling.highcharts</groupId>
+            <artifactId>gatling-charts-highcharts</artifactId>
+            <version>X.Y.Z</version>
+        </dependency>
+    </dependencies>
 </plugin>
 ```
 
