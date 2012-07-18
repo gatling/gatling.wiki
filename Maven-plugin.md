@@ -36,8 +36,8 @@ Depending on your maven architecture, you might have to:
 ```xml
 <plugin>
     <groupId>com.excilys.ebi.gatling</groupId>
-        <artifactId>gatling-maven-plugin</artifactId>
-        <version>X.Y.Z</version>
+    <artifactId>gatling-maven-plugin</artifactId>
+    <version>X.Y.Z</version>
     <dependencies>
         <dependency>
             <groupId>com.excilys.ebi.gatling.highcharts</groupId>
