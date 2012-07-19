@@ -142,7 +142,7 @@ If you're a developer, you are familiar with loops and recognized that times is 
 
 ```scala
 loop(
-    chain.exec( (s: Session) => println(getCounterValue(s, "myLoop")); s ) // This function prints the value of the counter on the console
+    chain.exec( (s: Session) => println(s.getCounterValue("myLoop")); s ) // This function prints the value of the counter on the console
 ).counterName("myLoop").times(10)
 ```
     
