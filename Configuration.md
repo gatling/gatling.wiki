@@ -22,13 +22,13 @@ If you don't specify an option in the configuration file, it will fall back to a
 Gatling can be started with several options listed below:
 
 * **-nr** (**--no-reports**): Runs simulation but does not generate reports
-* **-ro &lt;directoryName&gt;** (**--reports-only &lt;directoryName&gt;**): Generates the reports for the simulation log file located in &lt;gatling_home&gt;/results/&lt;directoryName&gt;
+* **-ro &lt;folderName&gt;** (**--reports-only &lt;folderName&gt;**): Generates the reports for the simulation log file located in &lt;gatling_home&gt;/results/&lt;folderName&gt;
 * **-cf &lt;fileName&gt;** (**--config-file &lt;fileName&gt;**): Uses &lt;fileName&gt; as the configuration file
-* **-df &lt;directoryAbsolutePath&gt;** (**--data-directory &lt;directoryAbsolutePath&gt;**): Uses &lt;directoryAbsolutePath&gt; as the directory where feeders are stored
-* **-rf &lt;directoryAbsolutePath&gt;** (**--results-directory &lt;directoryAbsolutePath&gt;**): Uses &lt;directoryAbsolutePath&gt; as the directory where results are stored
-* **-bf &lt;directoryAbsolutePath&gt;** (**--request-bodies-directory &lt;directoryAbsolutePath&gt;**): Uses &lt;directoryAbsolutePath&gt; as the directory where request bodies are stored
-* **-sf &lt;directoryAbsolutePath&gt;** (**--simulations-directory &lt;directoryAbsolutePath&gt;**): Uses &lt;directoryAbsolutePath&gt; as the directory where simulations are stored
-* **-sbf &lt;directoryAbsolutePath&gt;** (**--simulations-binaries-directory &lt;directoryAbsolutePath&gt;**): Uses &lt;directoryAbsolutePath&gt; as the directory where simulation binaries are stored
+* **-df &lt;folderAbsolutePath&gt;** (**--data-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where feeders are stored
+* **-rf &lt;folderAbsolutePath&gt;** (**--results-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where results are stored
+* **-bf &lt;folderAbsolutePath&gt;** (**--request-bodies-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where request bodies are stored
+* **-sf &lt;folderAbsolutePath&gt;** (**--simulations-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where simulations are stored
+* **-sbf &lt;folderAbsolutePath&gt;** (**--simulations-binaries-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where simulation binaries are stored
 * **-s &lt;classNames&gt;** (**--simulations &lt;classNames&gt;**): Uses &lt;classNames&gt; as the names of the simulations to be run (comma separated)
 
 
