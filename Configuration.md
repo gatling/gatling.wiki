@@ -22,14 +22,14 @@ If you don't specify an option in the configuration file, it will fall back to a
 Gatling can be started with several options listed below:
 
 * **-nr** (**--no-reports**): Runs simulation but does not generate reports
-* **-ro &lt;folderName&gt;** (**--reports-only &lt;folderName&gt;**): Generates the reports for the simulation in &lt;folderName&gt;
+* **-ro &lt;folderName&gt;** (**--reports-only &lt;folderName&gt;**): Generates the reports for the simulation log file located in &lt;gatling_home&gt;/results/&lt;folderName&gt;
 * **-cf &lt;fileName&gt;** (**--config-file &lt;fileName&gt;**): Uses &lt;fileName&gt; as the configuration file
-* **-df &lt;folderName&gt;** (**--data-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where feeders are stored
-* **-rf &lt;folderName&gt;** (**--results-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where results are stored
-* **-bf &lt;folderName&gt;** (**--request-bodies-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where request bodies are stored
-* **-sf &lt;folderName&gt;** (**--simulations-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where simulations are stored
-* **-sbf &lt;folderName&gt;** (**--simulations-binaries-folder &lt;folderName&gt;**): Uses &lt;folderName&gt; as the folder where simulation binaries are stored
-* **-s &lt;fileNames&gt;** (**--simulations &lt;fileNames&gt;**): Uses &lt;fileName&gt; as the names of the simulations to be run (comma separated)
+* **-df &lt;folderAbsolutePath&gt;** (**--data-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where feeders are stored
+* **-rf &lt;folderAbsolutePath&gt;** (**--results-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where results are stored
+* **-bf &lt;folderAbsolutePath&gt;** (**--request-bodies-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where request bodies are stored
+* **-sf &lt;folderAbsolutePath&gt;** (**--simulations-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where simulations are stored
+* **-sbf &lt;folderAbsolutePath&gt;** (**--simulations-binaries-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where simulation binaries are stored
+* **-s &lt;classNames&gt;** (**--simulations &lt;classNames&gt;**): Uses &lt;classNames&gt; as the names of the simulations to be run (comma separated)
 
 
 ## $JAVA_OPTS <a href="#wiki-java-opts" name="java-opts">#</a>
