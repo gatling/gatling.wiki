@@ -4,6 +4,8 @@ Global menu points to consolidated statistics.
 
 Details menu points to per-request-type statistics.
 
+> Note: Reports can be generated from the simulation.log file even if the scenario was interrupted (Ctrl+C ou process killed), use the `-ro` option. See [Configuration page](https://github.com/excilys/gatling/wiki/Configuration#wiki-cli-options).
+
 ### Indicators <a href="#wiki-indicators" name="indicators">#</a>
 ![DetailsIndicators](img/charts-indicators.png)
 
