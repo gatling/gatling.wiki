@@ -37,6 +37,7 @@
   * Extensions
     * [[VTD XML]]
     * [[Maven Plugin]]
+    * [[Jenkins]]
     * [[Debian Package]]
     * [[Third Parties]]
 
