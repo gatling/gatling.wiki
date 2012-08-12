@@ -51,13 +51,14 @@ In this case, Gatling provides a hack for editing the Session programmatically.
 >Notice: As Session is immutable, so when writing a Session function, one has to ensure that it returns the new Session.
 
 ```scala
-.exec((session: Session) =>
+.exec((session: Session) => {
   // print the Session for debugging, don't do that on real Simulations
   println(session)
   session
-)
+})
 .exec((session: Session) =>
   // session.setAttribute returns the new Session, and Scala automatically returns the last assignment
+  // braces are omitted as there's only one instruction
   session.setAttribute("foo", "bar")
 )
 ```
