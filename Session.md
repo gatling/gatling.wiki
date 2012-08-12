@@ -44,16 +44,20 @@ TODO link to the scaladoc
 
 ## Building Session functions <a href="#wiki-functions" name="functions">#</a>
 
-Sometimes, one might want to edit the Session content is a way that is not built in Gatling.
+Sometimes, one might want to manipulate the Session is a way that is not built in Gatling, like printing for debugging or adding custom attribuytes.
 
 In this case, Gatling provides a hack for editing the Session programmatically.
 
+>Notice: As Session is immutable, so when writing a Session function, one has to ensure that it returns the new Session.
+
 ```scala
 .exec((session: Session) =>
+  // print the Session for debugging, don't do that on real Simulations
+  println(session)
+  session
+)
+.exec((session: Session) =>
+  // session.setAttribute returns the new Session, and Scala automatically returns the last assignment
   session.setAttribute("foo", "bar")
 )
 ```
-
->Notice: As Session is immutable, so when writing a Session function, one has to ensure that it returns the new Session.
-
-In the above example, session.setAttribute returns the new Session, and Scala automatically returns the last assignment.
