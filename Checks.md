@@ -54,6 +54,10 @@ Same than above, but _pattern_ is used to apply a regex on the header value.
 
 ### HTTP response body:
 
+HTTP checks are performed in the order of HTTP element precedence: first status, then headers, then response body.
+
+Beware that, as an optimization, Gatling doesn't pile up response chunks unless a check is defined on the response body.
+
 * `responseTimeInMillis` <a href="#wiki-response-time" name="response-time">#</a>
 
 >Since 1.2.4
@@ -112,8 +116,6 @@ jsonPath("//foo/bar[2]/baz")
 Gatling supports [CSS Selectors](http://www.w3.org/TR/CSS2/selector.html).
 
 _expression_ can be a simple String, a String containing an EL expression, or a (Session => String) function.
-
->Note: HTTP checks are performed in the order of HTTP element precedence: first status, then headers, then response body.
 
 * `md5` and `sha1` <a href="#wiki-checksum" name="checksum">#</a>
 
