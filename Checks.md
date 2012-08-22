@@ -228,6 +228,6 @@ check(regex("aWord").notExists)
 ```
 Verifies that the response doesn't contain "aWord"
 
-## Debugging
+## Debugging <a href="#wiki-debug" name="debug">#</a>
 
 Gatling can log requests and responses upon check failure. Just uncomment the appropriate logger in `conf/logback.xml`.
