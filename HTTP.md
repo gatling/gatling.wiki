@@ -137,6 +137,8 @@ The following built-in functions are automatically available:
 * responseContentType
 * responseUri
 
+> Note: Beware that, as an optimization, Gatling doesn't pile up response chunks unless a check is defined on the response body.
+
 ## Cookies handling <a href="#wiki-cookies" name="cookies">#</a>
 
 Gatling transparently handles cookies, just like a browser would (they are actually stored in the user Session).
