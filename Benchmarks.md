@@ -1,3 +1,5 @@
+> **Note: this page is obsolete. Jmeter 2.7 has made some good performance improvements. While not as fast as Gatling, it makes it an acceptable solution for common use cases from a performance stand point. Maintainability is another matter, though. We'll update this benchmark in a near future.
+
 Gatling is brand new, but why would you choose it? After all, there are lots of tools out there that are well known: JMeter, LoadUI, The Grinder, Tsung, etc.
 
 This page, provides data that shows why we made Gatling, and why we think you should use it.
