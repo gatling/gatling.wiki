@@ -5,7 +5,6 @@
   * [[Introduction]]
   * [[Underlying Technologies]]
   * [[Concepts]]
-  * [[Benchmarks]]
   * [[Sponsors]]
   * [[Changelog]]
   * [[Migrating]]
