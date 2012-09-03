@@ -8,6 +8,7 @@
   * [[Sponsors]]
   * [[Changelog]]
   * [[Migrating]]
+  * [[Continuous Integration]]
   * [[License]]
   * [[FAQ]]
   * [[Contributing]]
