@@ -18,8 +18,10 @@ class JSFSimulation extends Simulation {
   def jsfPost(name: String, url: EvaluatableString) =
     http(name)
       .post(url)
-      .param("javax.faces.ViewState", "${viewStateId}") // set previously saved viewStateId
-      .check(regex(viewStateIdRegex).saveAs("viewStateId")) // save new viewStateId
+      // set previously saved viewStateId
+      .param("javax.faces.ViewState", "${viewStateId}")
+      // save new viewStateId
+      .check(regex(viewStateIdRegex).saveAs("viewStateId"))
 
   def apply = {
     val scn = scenario("Foo")
