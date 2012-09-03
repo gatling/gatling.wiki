@@ -21,3 +21,9 @@ Yourkit has been and is still a great help for checking and fixing memory and co
 [Highsoft AS](http://www.highsoft.com) is the company behind [Highcharts](http://www.highcharts.com/products/highcharts) and [Highstock](http://www.highcharts.com/products/highstock), two astonishing JavaScript charting libraries.
 
 Gatling's reports would not be as nice as they are if it wasn't for Highsoft libraries. They add incontestable value to these reports through their look and feel and their abilitiy to display nicely thousands of points.
+
+## Cloudbees
+
+![Cloudbees](img/devcloud-logo.png)
+
+Gatling is built on the excellent [Cloudbees](http://www.cloudbees.com) PAAS.
