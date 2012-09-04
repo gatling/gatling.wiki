@@ -9,3 +9,11 @@ val nbUsers = Integer.getInteger("users", 1)
 val myRamp  = Integer.getInteger("ramp", 0)
 List(scn.configure.users(nbUsers).ramp(myRamp))
 ```
+
+Of course, passing a String is just as easy as:
+
+`JAVA_OPTS="-Dfoo=bar"`
+
+```scala
+val foo = System.getProperty("foo")
+```
