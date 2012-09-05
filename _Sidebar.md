@@ -33,7 +33,7 @@
     * [[Retry]]
     * [[Scaling out]]
     * [[Passing parameters]] 
-    * [[Mutualizing]]
+    * [[Handling JSF]]
   * Extensions
     * [[VTD XML]]
     * [[Maven Plugin]]
