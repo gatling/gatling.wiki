@@ -39,6 +39,16 @@ If Gatling can't reach out this url either because you don't have a connection, 
 
 Either disable this feature, or change the target url. See documentation [here](https://github.com/excilys/gatling/wiki/HTTP#wiki-auto-warmup).
 
+**<a href="#wiki-class-size" name="class-size">Q</a>: The compiler complains my Simulation class is too big**
+
+Scala classes have the same limitations as Java ones. For example, the amount of code inside a method can't exceed 64ko.
+
+If you are in this case (for example, you recorded a big maven installation), you should consider refactoring things a little bit.
+
+If you want to achieve modular and maintainable scenarios, you should consider externalizing processes as chains in other Scala objects.
+
+If you don't care about maintainability but just want to quickly play what you recorded, you can move the chains outside of the `apply` method. Also consider changing them from `val` to `lazy val` if you have multiple Simulations in your directory.
+
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
