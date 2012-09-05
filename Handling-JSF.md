@@ -5,7 +5,7 @@ Hopefully, we can mutualize these operations.
 
 Define factory methods for building JSF requests that would automatically perform those operations:
 
-``scala
+```scala
 import com.excilys.ebi.gatling.core.session.EvaluatableString
 
 val jsfViewStateCheck = regex("""id="javax.faces.ViewState" value="(.*)"""").saveAs("viewState")
