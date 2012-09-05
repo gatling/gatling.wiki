@@ -6,6 +6,7 @@ Hopefully, we can mutualize these operations.
 Define factory methods for building JSF requests that would automatically perform those operations:
 
 ```scala
+
 import com.excilys.ebi.gatling.core.session.EvaluatableString
 
 val jsfViewStateCheck = regex("""id="javax.faces.ViewState" value="(.*)"""").saveAs("viewState")
@@ -16,6 +17,7 @@ def jsfPost(name: String, url: EvaluatableString) = http(name).post(url).param("
 You can then build your requests just like you're used to:
 
 ```scala
+
 val scn = scenario("Scenario Name")
   .exec(jsfGet("request_1", "/showcase-labs/ui/pprUpdate.jsf").headers(headers_1))
   .pause(80 milliseconds)
@@ -29,3 +31,5 @@ val scn = scenario("Scenario Name")
         .param("form", "form")
         .param("form:name", "foo"))
 ```
+
+>Note: The sample above is taken from the [Primefaces demo](http://www.primefaces.org/showcase-labs)
