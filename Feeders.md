@@ -38,7 +38,7 @@ Do not forget that feeders are **shared amongst users** and are accessed concurr
 
 Data Sources are basically Array[Map[String, String]].
 
-Map key are the names of the attributes once a record has been pushed in a user's Session.
+Map keys are the names of the attributes once a record has been pushed in a user's Session.
 
 ### File Parsers <a href="#wiki-fileParsers" name="fileParsers">#</a>
 
