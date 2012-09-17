@@ -168,7 +168,7 @@ Feeder is a simple abstract class with one signe method called `next` that retur
 The example below reuses the Gatling built-ins from a static Data Source.
 
 ```scala
-.feed(Array(Map("foo" -> "bar", "baz" -> "qux").circular)
+val feeder = Array(Map("foo" -> "bar", "baz" -> "qux").circular
 ```
 
 The example below builds a feeder that generated random user data.
