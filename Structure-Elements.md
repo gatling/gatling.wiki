@@ -23,7 +23,7 @@ val myScenarioPart = chain. ...
 ```scala
 val deprecatedWay = chain.exec(...)
 val upToDateWay = exec(...)
-``` 
+```
 
 ## `emptyChain` _(since 1.3.0)_ <a href="#wiki-emptyChain" name="emptyChain">#</a>
 
