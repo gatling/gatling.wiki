@@ -288,4 +288,4 @@ Quite similar to `retryMax`, but without looping on failure.
 . exitHereIfFailed
 ```
 
-Make the user exit the scenario from this point if it previously has an error.
+Make the user exit the scenario from this point if it previously had an error.
