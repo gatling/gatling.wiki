@@ -31,14 +31,18 @@ This part is specific to a given Check implementation.
 
 The HTTP Check implementation provides the following built-ins:
 
-### HTTP status: <a href="#wiki-status" name="status">#</a>
-`status`
+### HTTP status:
+*`status` <a href="#wiki-status" name="status">#</a>
 
 Targets the HTTP response status code.
 
 >Note: A status check is automatically added to a request when you don't specify one. It checks that the HTTP response has a 2XX status code.
 
-### HTTP header: <a href="#wiki-header" name="header">#</a>
+*`currentLocation` _(since 1.3.0)_ <a href="#wiki-location" name="location">#</a>
+
+Targets the current page absolute URL. Useful when following redirects in order to check if the landing page is indeed the expected one.
+
+### HTTP header:
 *`header(headerName)` <a href="#wiki-header-value" name="header-value">#</a>
 
 Targets the HTTP response header of the given name.
@@ -58,15 +62,11 @@ HTTP checks are performed in the order of HTTP element precedence: first status,
 
 Beware that, as an optimization, Gatling doesn't pile up response chunks unless a check is defined on the response body.
 
-* `responseTimeInMillis` <a href="#wiki-response-time" name="response-time">#</a>
-
->Since 1.2.4
+* `responseTimeInMillis` _(since 1.2.4)_ <a href="#wiki-response-time" name="response-time">#</a>
 
 Returns the response time of this request in milliseconds = the time between starting to send the request and finishing to receive the response.
 
-* `latencyInMillis` <a href="#wiki-latency" name="latency">#</a>
-
->Since 1.2.4
+* `latencyInMillis` _(since 1.2.4)_ <a href="#wiki-latency" name="latency">#</a>
 
 Returns the latency of this request in milliseconds = the time between finishing to send the request and starting to receive the response.
 
@@ -110,16 +110,13 @@ _expression_ can be a simple String, a String containing an EL expression, or a 
 jsonPath("//foo/bar[2]/baz")
 ```
 
-* `css(expression)` <a href="#wiki-css" name="css">#</a>
+* `css(expression)` _(since 1.2.0)_ <a href="#wiki-css" name="css">#</a>
 
-> Since 1.2.0
 Gatling supports [CSS Selectors](http://www.w3.org/TR/CSS2/selector.html).
 
 _expression_ can be a simple String, a String containing an EL expression, or a (Session => String) function.
 
-* `md5` and `sha1` <a href="#wiki-checksum" name="checksum">#</a>
-
-> Since 1.2.2
+* `md5` and `sha1` _(since 1.2.2)_ <a href="#wiki-checksum" name="checksum">#</a>
 
 Returns a checksum of the response body. Checksums are computed efficiently against body parts as soon as there's received. Those are then discarded if not needed.
 
