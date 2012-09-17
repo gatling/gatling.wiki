@@ -210,7 +210,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 ## `repeat` _(since 1.3.0)_ <a href="#wiki-repeat" name="repeat">#</a>
 
 ```scala
-repeat(times, counterName) {
+.repeat(times, counterName) {
     myChain
 }
 ```
@@ -228,7 +228,7 @@ repeat(times, counterName) {
 ## `during` _(since 1.3.0)_ <a href="#wiki-during" name="during">#</a>
 
 ```scala
-during(duration, counterName) {
+.during(duration, counterName) {
     myChain
 }
 ```
@@ -245,7 +245,7 @@ during(duration, counterName) {
 ## `asLongAs` _(since 1.3.0)_ <a href="#wiki-asLongAs" name="asLongAs">#</a>
 
 ```scala
-asLongAs(condition, counterName) {
+.asLongAs(condition, counterName) {
     myChain
 }
 ```
@@ -257,3 +257,33 @@ asLongAs(condition, counterName) {
 ```scala
 .asLongAs((session:Session) => true) {myChain}     // will loop forever
 ```
+
+## `tryMax` _(since 1.3.0)_ <a href="#wiki-tryMax" name="tryMax">#</a>
+
+```scala
+.tryMax(times, counterName) {
+    myChain
+}
+```
+
+myChain is expected to succeed as a whole. If an error happens (a technical exception such as a time out, or a failed check), the user will bypass the rest of the chain and start over from the beginning.
+
+`times` is the maximum number of attempts.
+
+`counterName` is optional.
+
+## `exitBlockOnFail ` _(since 1.3.0)_ <a href="#wiki-exitBlockOnFail" name="exitBlockOnFail">#</a>
+
+```scala
+.exitBlockOnFail {
+    myChain
+}
+
+Quite similar to `retryMax`, but without looping on failure.
+
+## `exitHereIfFailed ` _(since 1.3.0)_ <a href="#wiki-exitHereIfFailed" name="exitHereIfFailed">#</a>
+
+```scala
+. exitHereIfFailed
+
+Make the user exit the scenario from this point if it previously has an error.
