@@ -122,6 +122,7 @@ There are several ways of using it:
 
 ```scala
 .pauseCustom(() => Long)
+```
 
 >Deprecated available units are: NANOSECONDS, MICROSECONDS, MILLISECONDS, SECONDS, MINUTES, HOURS, DAYS
 >Available units are: nanosecond(s), microsecond(s), millisecond(s), second(s), minute(s), hour(s), day(s)
