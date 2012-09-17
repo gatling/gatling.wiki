@@ -285,5 +285,6 @@ Quite similar to `retryMax`, but without looping on failure.
 
 ```scala
 . exitHereIfFailed
+```
 
 Make the user exit the scenario from this point if it previously has an error.
