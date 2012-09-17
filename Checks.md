@@ -110,11 +110,13 @@ _expression_ can be a simple String, a String containing an EL expression, or a 
 jsonPath("//foo/bar[2]/baz")
 ```
 
-* `css(expression)` _(since 1.2.0)_ <a href="#wiki-css" name="css">#</a>
+* `css(expression, attribute)` _(since 1.2.0)_ <a href="#wiki-css" name="css">#</a>
 
 Gatling supports [CSS Selectors](http://www.w3.org/TR/CSS2/selector.html).
 
 _expression_ can be a simple String, a String containing an EL expression, or a (Session => String) function.
+
+_attribute_ is an optional String. When filled, check is performed against the attribute value. Otherwise check is performed against the node text content. 
 
 * `md5` and `sha1` _(since 1.2.2)_ <a href="#wiki-checksum" name="checksum">#</a>
 
