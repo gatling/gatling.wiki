@@ -159,6 +159,40 @@ doIf( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin"),
 
 Scala functions may seem complex, but they are really useful. Their usage is covered in [Advanced usage of Gatling](Advanced-Usage#wiki-scala-functions).
 
+## randomSwitch <a href="#wiki-randomSwitch" name="randomSwitch">#</a>
+
+randomSwitch can be used to emulate simple [Markov chains](http://en.wikipedia.org/wiki/Markov_chain). Simple means cyclic graphs are not currently supported.
+
+```scala
+.randomSwitch {
+    percentage1 -> chain1,
+    percentage2 -> chain2
+}
+```
+
+Percentages sum can't exceed 100%. If sum is inferior to 100%, users that won't fall into one of the chains will simply exit the switch and continue.
+Once users are done with the switch, they simply continue with the rest of the scenario.
+
+One can omit the percentages. In this case, percentages will be equally distributed amongst chains.
+
+```scala
+.randomSwitch {
+   chain1,
+   chain2
+}
+```
+
+## roundRobinSwitch <a href="#wiki-roundRobinSwitch" name="roundRobinSwitch">#</a>
+
+Quite similar to `randomSwitch` except dispatch uses a round-robin strategy.
+
+```scala
+.roundRobinSwitch {
+   chain1,
+   chain2
+}
+```
+
 ## loop _(deprecated since 1.3.0, will be removed in 1.4.0)_ <a href="#wiki-loop" name="loop">#</a>
 
 > Note: Since 1.3.0, use `repeat` instead of `loop().times`, `during` instead of `loop().during` and `asLongAs` instead of `loop().asLongAs`.
