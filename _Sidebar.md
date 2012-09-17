@@ -23,7 +23,7 @@
   * Reference
     * [[Session]]
     * [[Configuration]]
-    * [[Scenario Components]]
+    * [[Structure Elements]]
     * [[Feeders]]
     * [[Checks]]
     * [[HTTP]]
