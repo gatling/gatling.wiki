@@ -222,7 +222,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 ```scala
 .repeat(20) {myChain}     // will loop on myChain 20 times
 .repeat("${myKey}") {}    // will loop on myChain as many times as the Int value of the Session attribute myKey
-.times((s:Session) => /* something that returns an Int*/) {}
+.repeat((s:Session) => /* something that returns an Int*/) {}
 ```
 
 ## during _(since 1.3.0)_ <a href="#wiki-during" name="during">#</a>
