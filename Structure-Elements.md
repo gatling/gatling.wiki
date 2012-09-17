@@ -69,9 +69,8 @@ used for inserting multiple actions or chains.
 ```scala
 // build a chain with actions being inserted one by one
 val chain1 = exec(http("Get Homepage").get("http://github.com/excilys/gatling"))
-            .exec(http("Get Wiki").get("http://github.com/excilys/gatling/wiki"))
+             .exec(http("Get Wiki").get("http://github.com/excilys/gatling/wiki"))
 
-// build a chain with actions being inserted all at once
 val chain2 = exec(http("Get Homepage").get("http://github.com/excilys/gatling"))
              .exec(http("Get Issues").get("http://github.com/excilys/gatling/issues"))
 
