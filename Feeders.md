@@ -34,7 +34,7 @@ At the `End of Scenario` line, the data contained in the session for one user is
 
 >Note: If the first `feed` method was called after the loop, there would be no guarantees that the 20th user would have taken the 20th line of the feeder.
 
-Do not forget that feeders are accessed **concurrently** during the simulation.
+Do not forget that feeders are **shared amongst users** and are accessed concurrently during the simulation.
 
 ### What compose a feeder? <a href="#wiki-made-of" name="made-of">#</a>
 
