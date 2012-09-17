@@ -21,8 +21,8 @@ val myScenarioPart = chain. ...
 > Note, since 1.3.0, it is now longer required to bootstrap scenario parts from `.chain`.
 
 ```scala
-val deprecatedWay = chain.exec(...)
-val upToDateWay = exec(...)
+val chain1 = chain.exec(...) // deprecated
+val chain2 = exec(...)
 ```
 
 ## `emptyChain` _(since 1.3.0)_ <a href="#wiki-emptyChain" name="emptyChain">#</a>
