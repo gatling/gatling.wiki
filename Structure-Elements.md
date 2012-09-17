@@ -2,7 +2,7 @@ Reference of the different components available to write scenarios with Gatling.
 
 ## scenario <a href="#wiki-scenario" name="scenario">#</a>
 
-This method is the first one of a scenario. It declares a new scenario with a name as parameter.
+`scenario` is the way to bootstrap a new scenario.
 
 ```scala
 scenario("My Scenario")
@@ -10,13 +10,31 @@ scenario("My Scenario")
 
 You can use any character in the name of the scenario **_except_** tabulations: **\t**.
 
->Note that the method `chain` used in loops and conditional statements can be seen as an anonymous scenario
+## chain _(deprecated since 1.3.0, will be removed in 1.4.0)_ <a href="#wiki-chain" name="chain">#</a>
 
-## insertChain <a href="#wiki-insert-chain" name="insert-chain">#</a>
+A `chain` is a scenario part. It can be used for composing/reusing scenario parts for building multiple scenarios. It is also used a the parameter type for control structures such as loops and conditional statements.
+
+```scala
+val myScenarioPart = chain. ...
+```
+
+> Note, since 1.3.0, it is now longer required to bootstrap scenario parts from `.chain`.
+
+```scala
+val deprecatedWay = chain.exec(...)
+val upToDateWay = exec(...)
+``` 
+
+## `emptyChain` _(since 1.3.0)_ <a href="#wiki-emptyChain" name="emptyChain">#</a>
+
+`emptyChain` can be used for describing an empty chain (used for example for bootstrapping a Scala foldLeft)
+
+## insertChain _(deprecated since 1.3.0, will be removed in 1.4.0)_ <a href="#wiki-insert-chain" name="insert-chain">#</a>
 
 This method allows you to define a chain in the script and use it at different places in the scenario:
 
 ```scala
+// deprecated way
 val myChain = chain.exec( http("...") ... ).pause(4).exec( http("...") ...) ...
 
 scenario("My Scenario")
@@ -27,18 +45,41 @@ scenario("My Scenario")
 
 As the previous example shows, the same chain can be inserted at several places in the scenario. You can use this chain directly in methods expecting chains as parameters.
 
+>Note: As of 1.3.0, one can use the `exec` method for inserting chains.
+
 >Note: If you want to repeat the use of a chain, prefer using a loop
 
 ## exec <a href="#wiki-exec" name="exec">#</a>
 
-This method is used to execute an action. Actions are usually requests (HTTP, LDAP, POP, IMAP, etc) that will be sent during the simulation. For example, using Gatling HTTP one would write the following line:
+This method is used to execute an action. Actions are usually requests (HTTP, LDAP, POP, IMAP, etc) that will be sent during the simulation. Any action that will be executed will be called with exec.
+
+For example, one using Gatling HTTP module would write the following line:
 
 ```scala
 scenario("My Scenario")
     .exec( http("Get Homepage").get("http://github.com/excilys/gatling") )
 ```
 
-Any action that will be executed will be called with exec.
+Since 1.3.0:
+
+* `exec` can be called directly without requiring a `chain` element
+* `exec` can be passed multiple chains
+used for inserting multiple actions or chains.
+
+```scala
+// build a chain with actions being inserted one by one
+val chain1 = exec(http("Get Homepage").get("http://github.com/excilys/gatling"))
+            .exec(http("Get Wiki").get("http://github.com/excilys/gatling/wiki"))
+
+// build a chain with actions being inserted all at once
+val chain2 = exec(
+                 http("Get Homepage").get("http://github.com/excilys/gatling"),
+                 http("Get Wiki").get("http://github.com/excilys/gatling/wiki")
+             )
+
+scenario("My Scenario")
+    .exec(chain1, chain2)
+```
 
 ### Session manipulation
 Apart from actions, exec can take a function (Session => Session) as argument. Using this function, you can set a value in the session between two actions, eg: `exec( (s: Session) => s.setAttribute("myKey", "myValue") )`
@@ -47,30 +88,43 @@ Apart from actions, exec can take a function (Session => Session) as argument. U
 
 ## pause <a href="#wiki-pause" name="pause">#</a>
 
-When a user sees a page he/she often reads what is shown and then chooses to click on another link. To reproduce this behavior, the pause method is used. There are several ways of using it:
+When a user sees a page he/she often reads what is shown and then chooses to click on another link. To reproduce this behavior, the pause method is used.
+
+> Since 1.3.0: Using TimeUnit parameters has been deprecated and will be removed in 1.4.0. See below.
+
+There are several ways of using it:
 
 **With fixed duration**
 
 ```scala
 .pause(4)           // will pause for 4 seconds
-.pause(4, SECONDS)  // if you want to specify the unit
+.pause(4, SECONDS)  // if you want to specify the unit (WARNING: deprecated)
+.pause(4 seconds)   // new syntax since 1.3.0
 ```
 
 **With uniform random duration**
 
 ```scala
 .pause(4, 5)          // will pause between 4 and 5 seconds
-.pause(4, 5, SECONDS) // you can also specify the unit if you need to
+.pause(4, 5, SECONDS) // you can also specify the unit if you need to (WARNING: deprecated)
+.pause(4 seconds, 5 seconds)
 ```
 
-**With exponential random duration (since 1.2.0)**
+**With exponential random duration _(since 1.2.0)_**
 
 ```scala
 .pauseExp(4)          // will pause with a mean value of 4 seconds
-.pauseExp(4, SECONDS) // you can also specify the unit if you need to
+.pauseExp(4, SECONDS) // you can also specify the unit if you need to (WARNING: deprecated)
+.pauseExp(4 seconds)  // new syntax since 1.3.0
 ```
 
->Available units are: NANOSECONDS, MICROSECONDS, MILLISECONDS, SECONDS, MINUTES, HOURS, DAYS
+**With custom duration generator _(since 1.3.0)_**
+
+```scala
+.pauseCustom(() => Long)
+
+>Deprecated available units are: NANOSECONDS, MICROSECONDS, MILLISECONDS, SECONDS, MINUTES, HOURS, DAYS
+>Available units are: nanosecond(s), microsecond(s), millisecond(s), second(s), minute(s), hour(s), day(s)
 
 ## doIf <a href="#wiki-do-if" name="do-if">#</a>
 
@@ -78,12 +132,12 @@ Gatling's DSL has conditional execution support. If you want to execute a specif
 
 ```scala
 doIf("${myKey}", "myValue",
-    chain.exec( http("...") ... ) // executed if the session value stored in "myKey" equals "myValue"
+   exec( http("...") ... ) // executed if the session value stored in "myKey" equals "myValue"
 )
 
 doIf("${myKey}", "myValue",
-    chain.exec( http("if true") ... ), // executed if the session value stored in "myKey" is equal to "myValue"
-    chain.exec( http("if false") ... ) // executed if the session value stored in "myKey" is not equal to "myValue"
+   exec( http("if true") ... ), // executed if the session value stored in "myKey" is equal to "myValue"
+   exec( http("if false") ... ) // executed if the session value stored in "myKey" is not equal to "myValue"
 )
 ```
 
@@ -93,18 +147,20 @@ If you want to test other conditions than equality, you'll have to use a scala f
 
 ```scala
 doIf( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin"),
-    chain.exec( http("if true") ... ) // executed if the session value stored in "myKey" starts with "admin"
+   exec( http("if true") ... ) // executed if the session value stored in "myKey" starts with "admin"
 )
    
 doIf( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin"),
-    chain.exec( http("if true") ... ), // executed if the session value stored in "myKey" starts with "admin",
-    chain.exec( http("if false") ... ) // executed if the session value stored in "myKey" does not start with "admin"
+   exec( http("if true") ... ), // executed if the session value stored in "myKey" starts with "admin",
+   exec( http("if false") ... ) // executed if the session value stored in "myKey" does not start with "admin"
 )
 ```
 
 Scala functions may seem complex, but they are really useful. Their usage is covered in [Advanced usage of Gatling](Advanced-Usage#wiki-scala-functions).
 
-## loop <a href="#wiki-loop" name="loop">#</a>
+## loop _(deprecated since 1.3.0, will be removed in 1.4.0)_ <a href="#wiki-loop" name="loop">#</a>
+
+> Note: Since 1.3.0, use `repeat` instead of `loop().times`, `during` instead of `loop().during` and `asLongAs` instead of `loop().asLongAs`.
 
 Often, you'll want to have your simulated users repeat several tasks. To help you with these iterative actions, Gatling provides 3 loop structures based on: a fixed number of iterations, a duration or a stop condition.
 
@@ -114,7 +170,7 @@ Usage of loops is almost the same for each type. It starts with the method _loop
 
 ```scala
 loop(
-    chain.exec( http("...") ... )
+   exec( http("...") ... )
 )
 ```
 
@@ -142,10 +198,61 @@ If you're a developer, you are familiar with loops and recognized that times is 
 
 ```scala
 loop(
-    chain.exec( (s: Session) => println(s.getCounterValue("myLoop")); s ) // This function prints the value of the counter on the console
+   exec( (s: Session) => println(s.getCounterValue("myLoop")); s ) // This function prints the value of the counter on the console
 ).counterName("myLoop").times(10)
 ```
     
 First you have to specify the name of the counter, here it is named "myLoop". Then, when writing the actions that will be executed, you can access the counter value thanks to the `getCounterValue` method. This example would print the value from 0 to 9 in the console. The session is then returned in order to keep the immutable behaviour of a session (see [Session](Session#wiki-functions) for more details on this).
 
 >Don't forget that the counter starts at 0!
+
+## `repeat` _(since 1.3.0)_ <a href="#wiki-repeat" name="repeat">#</a>
+
+```scala
+repeat(times, counterName) {
+    myChain
+}
+```
+
+`times` can be an Int, an EL pointing to an Int Session attribute, or a function.
+
+`counterName` is optional and can be used to force the name of the loop counter. Current value can be retrieved on the Session with `session.getCounterValue(counterName)`. 
+
+```scala
+.repeat(20) {myChain}     // will loop on myChain 20 times
+.repeat("${myKey}") {}    // will loop on myChain as many times as the Int value of the Session attribute myKey
+.times((s:Session) => /* something that returns an Int*/) {}
+```
+
+## `during` _(since 1.3.0)_ <a href="#wiki-during" name="during">#</a>
+
+```scala
+during(duration, counterName) {
+    myChain
+}
+```
+
+`duration` can be an Int for a duration in seconds, or a duration expressed like `500 milliseconds`.
+
+`counterName` is optional.
+
+```scala
+.during(20) {myChain}     // will loop on myChain 20 seconds
+.during(20 minutes) {myChain}     // will loop on myChain 20 minutes
+```
+
+## `asLongAs` _(since 1.3.0)_ <a href="#wiki-asLongAs" name="asLongAs">#</a>
+
+```scala
+asLongAs(condition, counterName) {
+    myChain
+}
+```
+
+`condition` is session function that returns a boolean.
+
+`counterName` is optional.
+
+```scala
+.asLongAs((session:Session) => true) {myChain}     // will loop forever
+```
