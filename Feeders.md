@@ -22,9 +22,7 @@ val scn = scenario("My Scenario")
   }
   // End of Scenario
   
-List(
-  scn.configure.users(100)
-)
+List(scn.configure.users(100))
 ```
 
 At the `End of Scenario` line, the data contained in the session for one user is half predictible:
@@ -36,49 +34,21 @@ At the `End of Scenario` line, the data contained in the session for one user is
 
 Do not forget that feeders are **shared amongst users** and are accessed concurrently during the simulation.
 
-### What compose a feeder? <a href="#wiki-made-of" name="made-of">#</a>
+## Data Sources
 
-From a user point of view, feeders are made of two parts: the source and the strategy. In the following example, the source is `csv("my_feeder.csv")` and the strategy is `queue`.
+Data Sources are basically Array[Map[String, String]].
 
-```scala
-scenario("My Scenario")
-  .feed( csv("my_feeder.csv").queue )
-```
+Map key are the names of the attributes once a record has been pushed in a user's Session.
 
-The source is the place from where data will be retrieved; the strategy defines how these data should be used.
+### File Parsers <a href="#wiki-fileParsers" name="fileParsers">#</a>
 
-## Feeder Sources <a href="#wiki-sources" name="sources">#</a>
-
-### Simple Feeder <a href="#wiki-simple" name="simple">#</a>
-
->Since 1.2.4
-
-You can programmatically provide data, directly in your Simulation. This can be useful for testing.
-
-```scala
-simpleFeeder(name: String, data: Map[String, String]*)
-```
-
-See the example below:
-
-```scala
-val testData = simpleFeeder("data",
-  Map(("username" -> "user2"), ("password" -> "password2")),
-  Map(("username" -> "user3"), ("password" -> "password3")))
-```
-
-### Separated Values Files <a href="#wiki-csv" name="csv">#</a>
-
->Since v1.0
-
-#### Using CSV files as feeders
-Gatling Feeders provide support for separated values files. There are three types of separated values files supported:
+Gatling provide support for separated values files. There are three types of separated values files supported:
 
 * Comma Separated Values (CSV).
 * Semicolon Separated Values (SSV).
 * Tabulation Separated Values (TSV).
 
-Do declare a feeder with a separated values file as source, use the following methods:
+To parse a file with a separated values file as source, use the following methods:
 
 ```scala
 csv( filename: String ) // If the values are _comma_ separated
@@ -101,7 +71,7 @@ These labels will be used as keys to the values stored in the session, for examp
 #### Using Escaping Character
 >Since v1.1
 
-If you choose to create a CSV file but some values contain the `,` character, you can escape them with the `\` character: Gatling uses OpenCSV to parse separated values files.
+If you choose to create a CSV file but some values contain the `,` character, you can escape them with the `\` character.
 
 If you want to use another escaping character, you can set one while declaring your feeder:
 
@@ -109,10 +79,9 @@ If you want to use another escaping character, you can set one while declaring y
 val userCredentials = csv("user_credentials.csv", '#')
 ```
 
-### JDBC <a href="#wiki-jdbc" name="jdbc">#</a>
->Since v1.1
+### JDBC _(since 1.1.0) <a href="#wiki-jdbc" name="jdbc">#</a>
 
-Gatling feeders provide support for JDBC data. You can ask a feeder to get values from a database instead of a file. The method signatures are all the same for every supported database:
+Gatling provide support for JDBC data. You can get values from a database instead of a file. The method signatures are all the same for every supported database:
 
 ```scala
 <db_code>Feeder( databaseURL: String, username: String, password: String, sql: String)
@@ -133,10 +102,9 @@ The `databaseURL` must be a JDBC URL (ie: `jdbc:postgresql:gatling`), the `usern
  
 >Note: Do not forget to add the required JDBC driver jar in the classpath (`lib/` folder in the bundle)
 
-### Redis <a href="#wiki-redis" name="redis">#</a>
->Since v1.2.2
+### Redis _(since 1.2.2)_ <a href="#wiki-redis" name="redis">#</a>
 
-Redis can be used as a feeder for gatling. The dynamic data can be loaded on a Redis List, popped out for each http request and the value placed in a session variable.
+Redis can be used as a Data Source. The dynamic data can be loaded on a Redis List, popped out for each http request and the value placed in a session variable.
 Since v2.1.14 Redis supports mass insertion of data from a [file] (http://redis.io/topics/mass-insert). It is possible to load millions of keys in a few seconds in Redis and Gatling will
 read them off memory directly.
 
@@ -166,11 +134,11 @@ An example simulation to use this redis feeder can be viewed [here](https://gist
 
 > At the moment only queue feeder strategy is supported for Redis.
 
-## Feeder Strategies <a href="#wiki-strategies" name="strategies">#</a>
-Once the values have been retrieved from the source, the feeder can be consumed. The way it is consumed depends on the strategy used.
+## Built-ins: from Data Source to Feeder <a href="#wiki-builtIns" name="builtIns">#</a>
+Data sources can be converted into Feeders.
+Gatling
 
-### Queue strategy <a href="#wiki-queue" name="queue">#</a>
->Since v1.0
+### Queue strategy _(since 1.0)_ <a href="#wiki-queue" name="queue">#</a>
 
 The default strategy (ie: if you don't specify one) is the queue strategy. Each time `feed` is called, the first record of the feeder is removed from the queue and injected into the session.
 
@@ -182,15 +150,13 @@ csv("user_credentials.csv").queue
 csv("user_credentials.csv")        // It is the same as above since queue is the default strategy
 ```
 
-### Random strategy <a href="#wiki-random" name="random">#</a>
->Since v1.0
+### Random strategy _(since 1.0)_ <a href="#wiki-random" name="random">#</a>
 
 For this strategy, each time `feed` is called, a random record is picked inside the feeder and injected into the session.
 
 The records are not removed from the feeder when injected.
 
-### Circular strategy <a href="#wiki-circular" name="circular">#</a>
->Since v1.1
+### Circular strategy _(since 1.1)_ <a href="#wiki-circular" name="circular">#</a>
 
 The circular strategy will loop on the values contained in the feeder. If there are N values in the feeder and the `feed` method has been called N+1 times, then, the record #1 will be injected.
 
@@ -198,10 +164,17 @@ The circular strategy will loop on the values contained in the feeder. If there 
 
 Feeder is a simple abstract class with one signe method called `next` that return a Map[String, String] of key/values.
 
+
+The example below reuses the Gatling built-ins from a static Data Source.
+
+```scala
+.feed(Array(Map("foo" -> "bar", "baz" -> "qux").circular)
+``
+
 The example below builds a feeder that generated random user data.
 
 ```scala
-val myCustomFeeder = new com.excilys.ebi.gatling.core.feeder.Feeder {
+val myCustomFeeder = new Feeder {
   import org.joda.time.DateTime
   import scala.util.Random
 
@@ -212,7 +185,10 @@ val myCustomFeeder = new com.excilys.ebi.gatling.core.feeder.Feeder {
 
   private def daysOfMonth(year:Int, month:Int) = new DateTime(year, month, 1, 0, 0, 0, 000).dayOfMonth().getMaximumValue()
 
-  def next: Map[String, String] = {
+  // always return true as this feeder can be polled infinitively
+  override def hasNext = true
+
+  override def next: Map[String, String] = {
     val email = scala.math.abs(java.util.UUID.randomUUID.getMostSignificantBits) + "_gatling@dontsend.com"
     val year = randInt(1945, 1994)
     val month = randInt(1, 12)
