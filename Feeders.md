@@ -16,11 +16,10 @@ val recordsInformation = csv("records_information.csv").queue
 
 val scn = scenario("My Scenario")
   .feed(userCredentials)
-  .loop(
-    chain
-      .feed(recordsInformation)
+  .repeat(20) {
+      feed(recordsInformation)
       .http( ...)
-  ).times(20)
+  }
   // End of Scenario
   
 List(
