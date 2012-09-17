@@ -278,6 +278,7 @@ myChain is expected to succeed as a whole. If an error happens (a technical exce
 .exitBlockOnFail {
     myChain
 }
+```
 
 Quite similar to `retryMax`, but without looping on failure.
 
