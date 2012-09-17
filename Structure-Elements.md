@@ -207,7 +207,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 
 >Don't forget that the counter starts at 0!
 
-## `repeat` _(since 1.3.0)_ <a href="#wiki-repeat" name="repeat">#</a>
+## repeat _(since 1.3.0)_ <a href="#wiki-repeat" name="repeat">#</a>
 
 ```scala
 .repeat(times, counterName) {
@@ -225,7 +225,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 .times((s:Session) => /* something that returns an Int*/) {}
 ```
 
-## `during` _(since 1.3.0)_ <a href="#wiki-during" name="during">#</a>
+## during _(since 1.3.0)_ <a href="#wiki-during" name="during">#</a>
 
 ```scala
 .during(duration, counterName) {
@@ -242,7 +242,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 .during(20 minutes) {myChain}     // will loop on myChain 20 minutes
 ```
 
-## `asLongAs` _(since 1.3.0)_ <a href="#wiki-asLongAs" name="asLongAs">#</a>
+## asLongAs _(since 1.3.0)_ <a href="#wiki-asLongAs" name="asLongAs">#</a>
 
 ```scala
 .asLongAs(condition, counterName) {
@@ -258,7 +258,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 .asLongAs((session:Session) => true) {myChain}     // will loop forever
 ```
 
-## `tryMax` _(since 1.3.0)_ <a href="#wiki-tryMax" name="tryMax">#</a>
+## tryMax _(since 1.3.0)_ <a href="#wiki-tryMax" name="tryMax">#</a>
 
 ```scala
 .tryMax(times, counterName) {
@@ -272,7 +272,7 @@ myChain is expected to succeed as a whole. If an error happens (a technical exce
 
 `counterName` is optional.
 
-## `exitBlockOnFail ` _(since 1.3.0)_ <a href="#wiki-exitBlockOnFail" name="exitBlockOnFail">#</a>
+## exitBlockOnFail _(since 1.3.0)_ <a href="#wiki-exitBlockOnFail" name="exitBlockOnFail">#</a>
 
 ```scala
 .exitBlockOnFail {
@@ -282,7 +282,7 @@ myChain is expected to succeed as a whole. If an error happens (a technical exce
 
 Quite similar to `retryMax`, but without looping on failure.
 
-## `exitHereIfFailed ` _(since 1.3.0)_ <a href="#wiki-exitHereIfFailed" name="exitHereIfFailed">#</a>
+## exitHereIfFailed _(since 1.3.0)_ <a href="#wiki-exitHereIfFailed" name="exitHereIfFailed">#</a>
 
 ```scala
 . exitHereIfFailed
