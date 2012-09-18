@@ -2,11 +2,15 @@ This page references all the feeders available in Gatling.
 
 ## Understanding Feeders <a href="#wiki-understanding" name="understanding">#</a>
 
-### Why use feeders? <a href="#wiki-why-feeders" name="why-feeders">#</a>
+### Why use feeders? <a href="#wiki-why" name="why">#</a>
 
 If you want to simulate 100 users, each with its own credentials for example, you need to inject data in the simulation for each user. Another similar use case could be requests consuming data to simulate the creation of records in the database via the tested application (new products, carts, etc.)
 
-This is what feeders are made for. They are used in the simulation thanks to the method `feed`. Each time the `feed` method is called, a record from the feeder is injected in the session (overriding the previous one if any).
+### What feeders are exactly <a href="#wiki-what" name="what">#</a>
+
+A Feeder is an object **shared amongst users** that will inject data into a given user's Session every time it reaches a feed method call.
+
+Technically speaking, it's an Iterator[Map[String, String]], meaning that the component created by the feed method will poll Map[String, String] records and inject its content. 
 
 Depending on where you place the `feed` method, the data injected in the session won't be the same. Imagine the following scenario extract:
 
@@ -31,8 +35,6 @@ At the `End of Scenario` line, the data contained in the session for one user is
 * The data from the `recordsInformation` feeder could be anything. Indeed, each user will get values from the feeder simultaneously (because of the loop). Therefore, one cannot predict what records will be created by which user.
 
 >Note: If the first `feed` method was called after the loop, there would be no guarantees that the 20th user would have taken the 20th line of the feeder.
-
-Do not forget that feeders are **shared amongst users** and are accessed concurrently during the simulation.
 
 ## Data Sources
 
@@ -134,9 +136,9 @@ An example simulation to use this redis feeder can be viewed [here](https://gist
 
 > At the moment only queue feeder strategy is supported for Redis.
 
-## Built-ins: from Data Source to Feeder <a href="#wiki-builtIns" name="builtIns">#</a>
-Data sources can be converted into Feeders.
-Gatling
+## Built-ins: getting a Feeder from a Data Source <a href="#wiki-builtIns" name="builtIns">#</a>
+
+Gatling provides some syntactic sugars for converting Data Source into Feeders.
 
 ### Queue strategy _(since 1.0)_ <a href="#wiki-queue" name="queue">#</a>
 
@@ -163,7 +165,6 @@ The circular strategy will loop on the values contained in the feeder. If there 
 ## Custom Feeders <a href="#wiki-custom" name="custom">#</a>
 
 Feeder is a simple abstract class with one signe method called `next` that return a Map[String, String] of key/values.
-
 
 The example below reuses the Gatling built-ins from a static Data Source.
 
