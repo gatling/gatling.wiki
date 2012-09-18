@@ -248,16 +248,13 @@ http("My secured request").get("http://my.secured.uri").basicAuth("myUser", "myP
 _Sorry for this bizarre title ;-)_
 
 ### Adding a body to a request <a href="#wiki-request-body" name="request-body">#</a>
-When the request's method is POST, PUT or DELETE, it can contain a body. If you want to define the body of a request in Gatling, here are the methods you can use:
+When the request's method is POST, PUT or DELETE, it can contain a body.
 
-* `body(body: String)`
-* `fileBody(fileName: String)`
-* `fileBody(templateFileName: String, valuesToReplace: Map[String, String])`
-* `byteArrayBody (byteArray : () => Array[Byte])`
+>Note: The Content-Length HTTP header will be overridden by gatling for each request since the body length is calculated at run time of the simulation.
 
 #### body(body: String) <a href="#wiki-string-body" name="string-body">#</a>
 
-The first one lets you define a body in place with a String:
+This one one lets you define a body in place with a String:
 
 ```scala
 http("String body").post("my.post.uri")
@@ -267,7 +264,7 @@ http("String body").post("my.post.uri")
 >Note: In scala, you can use escaped strings with this notation: """my "non-escaped" string""". This simplifies the writing and reading of strings containing special characters.
 
 #### fileBody(fileName: String) <a href="#wiki-file-body" name="file-body">#</a>
-The second one lets you include a file as the body of the request. This file must be located in the `user-files/request-bodies` folder of your Gatling directory.
+This one lets you include a file as the body of the request. This file must be located in the `user-files/request-bodies` folder of your Gatling directory.
 
 ```json
     /*user-files/request-bodies/myFile.json*/
@@ -281,7 +278,7 @@ The second one lets you include a file as the body of the request. This file mus
 
 #### fileBody(templateFileName: String, valuesToReplace: Map[String, String]) <a href="#wiki-template-body" name="template-body">#</a>
 
-The third one lets you include the output of a template as the body of the request. The template file must be located in `user-files/request-bodies` and be an SSP file, eg: `myTemplate.ssp`. You can find more information about SSP on the [Scalate website](http://scalate.fusesource.org/documentation/ssp-reference.html).
+This one lets you include the output of a template as the body of the request. The template file must be located in `user-files/request-bodies` and be an SSP file, eg: `myTemplate.ssp`. You can find more information about SSP on the [Scalate website](http://scalate.fusesource.org/documentation/ssp-reference.html).
 
 ```scala
 /* user-files/request-bodies/myTemplate.ssp */
@@ -294,11 +291,13 @@ http("Template Body").post("my.post.uri")
 
 >Note: Instead of `"myValue"`, you can use ELs to insert session values in your template: `Map("value" -> "${mySessionKey}")`
 
-#### byteArrayBody (byteArray : () => Array[Byte]) <a href="#wiki-byteArray-body" name="byteArray-body">#</a>
+#### byteArrayBody (byteArray : () => Array[Byte]) _(deprecated, will be removed in 1.4.0)_<a href="#wiki-byteArray-body" name="byteArray-body">#</a>
 
-The fourth one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/2888208).
+Similar to `byteArrayBody (byteArray : (Session) => Array[Byte])` (see below), except it doesn't take a Session input.
 
->Note: The Content-Length HTTP header will be overridden by gatling for each request since the body length is calculated at run time of the simulation.
+#### byteArrayBody (byteArray : (Session) => Array[Byte]) <a href="#wiki-byteArray-sessionbody" name="byteArray-sessionbody">#</a>
+
+This one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/2888208).
 
 ### POST Parameters <a href="#wiki-post-parameters" name="post-parameters">#</a>
 POST requests can have parameters defined in their body. This is typically used for form submission, where all the values are stored as POST parameters in the body of the request.
