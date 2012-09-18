@@ -29,6 +29,9 @@ package foo.bar (1)
 import com.excilys.ebi.gatling.core.Predef._ (2)
 import com.excilys.ebi.gatling.http.Predef._
 import com.excilys.ebi.gatling.jdbc.Predef._
+import Headers._
+import akka.util.duration._
+import bootstrap._
 
 class SimulationWithFollowRedirect extends Simulation { (3)
 
