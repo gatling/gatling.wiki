@@ -30,7 +30,6 @@
     * [[Recorder]]
     * [[Reports]]
   * Cookbooks
-    * [[Retry]]
     * [[Scaling out]]
     * [[Passing parameters]] 
     * [[Handling JSF]]
