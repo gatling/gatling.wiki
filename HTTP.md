@@ -148,6 +148,16 @@ Gatling transparently handles cookies, just like a browser would (they are actua
 > * Idle expiration is not supported, as having an idle user during a stress test doesn't make sense. However, explicit expiration when the server returns a cookie with an expiration date in the past is perfectly supported.
 > * Gatling currently doesn't support `HttpOnly`property, as it currently handles indifferently http and non-http requests.
 
+## Caching _(since 1.3.0)_ <a href="#wiki-caching" name="caching">#</a>
+
+Gatling supports basic caching, meaning that:
+
+* Cache-Control different from no-cache is interpreted as cache forever
+* Future Expires date is interpreted as cache forever
+* ETag is not supported
+
+To disable this feature, just add `.disableCaching` to an HTTP Protocol Configuration definition.
+
 ## Declaring an HTTP request <a href="#wiki-declaring" name="declaring">#</a>
 
 ### Method and URI <a href="#wiki-method" name="method">#</a>
