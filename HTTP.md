@@ -40,8 +40,7 @@ List(
 )
 ```
 
-#### Stressing several servers with client based load balancing
-> Will be in 1.3.0 (is in master)
+#### Stressing several servers with client based load balancing _(since 1.3.0)_
 
 If you want to stress several servers at the same time, to bypass a load-balancer for example, you can use the method named `baseURLs(String*)` :
 
@@ -63,9 +62,9 @@ val httpConf = httpConfig.proxy("myProxyHost", 8080)
                          .credentials("myUsername","myPassword")
 ```
 
-### Follow Redirects <a href="#wiki-follow-redirects" name="follow-redirects">#</a>
+### Follow Redirects _(since 1.1.0)_ <a href="#wiki-follow-redirects" name="follow-redirects">#</a>
 
-Some requests lead to a redirect response from the server. Gatling supports automatic redirection since 1.1.0.
+Some requests lead to a redirect response from the server.
 Since 1.2.0, this feature is enabled by default.
 
 With this configuration, Gatling will automatically follow redirects until reaching a non 301/302 status code. This checks will be applied on the last page of the redirect chain (ie the final page displayed to the user).
@@ -78,9 +77,9 @@ val httpConf = httpConfig.disableFollowRedirect
 List(scn.configure.users(600).ramp(200).protocolConfig(httpConf))
 ```
 
-### Common Headers <a href="#wiki-common-headers" name="common-headers">#</a>
+### Common Headers _(since 1.2.0)_ <a href="#wiki-common-headers" name="common-headers">#</a>
 
-Since 1.2.0, some HTTP headers can be mutualized in the Http Protocol configuration.
+Some HTTP headers can be mutualized in the Http Protocol configuration.
 Of course, declaring at request level a header that's already been defined at protocol level will override the value.
 
 ```scala
@@ -94,16 +93,14 @@ Of course, declaring at request level a header that's already been defined at pr
 
 > Note that those common headers are automatically computed by the Recorder.
 
-### Automatic Referer <a href="#wiki-auto-referer" name="auto-referer">#</a>
+### Automatic Referer _(since 1.2.0)_ <a href="#wiki-auto-referer" name="auto-referer">#</a>
 
-Since 1.2.0, the `Referer` HTTP header can be automatically computed.
+The `Referer` HTTP header can be automatically computed.
 This feature is enabled by default.
 
 To disable this feature, just add `.disableAutomaticReferer` to an HTTP Protocol Configuration definition.
 
-### Automatic warm up <a href="#wiki-auto-warmup" name="auto-warmup">#</a>
-
->Since 1.2.0
+### Automatic warm up _(since 1.2.0)_ <a href="#wiki-auto-warmup" name="auto-warmup">#</a>
 
 The Java/NIO engine start up introduces an overhead on the first request to be executed.
 In order to compensate this effect, Gatling automatically performs a request to [http://gatling-tool.org].
@@ -111,9 +108,7 @@ In order to compensate this effect, Gatling automatically performs a request to 
 To disable this feature, just add `.disableWarmUp` to an HTTP Protocol Configuration definition.
 To change the warm up url, just add `.warmUp("newUrl")`.
 
-### Dumping custom data <a href="#wiki-custom-dump" name="custom-dump">#</a>
-
->Since 1.2.4
+### Dumping custom data _(since 1.2.4)_ <a href="#wiki-custom-dump" name="custom-dump">#</a>
 
 Some people might want more data than what Gatling normally dumps in the `simulation.log` file.
 
@@ -137,7 +132,10 @@ The following built-in functions are automatically available:
 * responseContentType
 * responseUri
 
-> Note: Beware that, as an optimization, Gatling doesn't pile up response chunks unless a check is defined on the response body.
+#### `disableResponseChunksDiscarding` _(since 1.3.0)_ 
+
+Beware that, as an optimization, Gatling doesn't pile up response chunks unless a check is defined on the response body.
+If you don't want to set up a check and still want to get body from `responseInfoExtractor`, you have to disable this feature. Just add `.disableResponseChunksDiscarding` to an HTTP Protocol Configuration definition.
 
 ## Cookies handling <a href="#wiki-cookies" name="cookies">#</a>
 
