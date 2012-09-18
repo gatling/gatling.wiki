@@ -84,18 +84,17 @@ As you might have seen, we use an Expression Language to get values from the ses
 You might have to execute different actions depending on a value in the session; to do so, you can use conditional execution. As an example, we could simulate that user7 is the only one to click on the logout button:
 
 ```scala
-.doIf("${username}", "user7",
-  chain
-    .exec(
+.doIf("${username}", "user7") {
+    exec(
       http("request_9")
         ...
     )
-    .pause(0, 100, MILLISECONDS)
+    .pause(0 milliseconds, 100 milliseconds)
     .exec(
       http("request_10")
         ...
     )
-)
+}
 ```
 
 ### Using Scala Functions <a href="#wiki-scala-functions" name="scala-functions">#</a>
@@ -105,10 +104,10 @@ You might have to execute different actions depending on a value in the session;
 To illustrate this, we can simulate the opposite of the previous example; that is to say every user will click on `logout` except user7:
 
 ```scala
-.doIf( (s: Session) => s.getAttribute("username") != "user7",
-  chain
+.doIf( (s: Session) => s.getAttribute("username") != "user7") {
+  exec
     ...
-)
+}
 ```
 
 >Note: This version will be used in our scenario.
@@ -174,9 +173,8 @@ class AdvancedExampleSimulation extends Simulation {
 		val urlBase = "http://excilys-bank-web.cloudfoundry.com"
 		val httpConf = httpConfig.baseURL(urlBase)
 
-		List(
-			SomeScenario.scn.configure.users(10).ramp(10).protocolConfig(httpConf),
-                        SomeOtherScenario.otherScn.configure.users(5).ramp(20).delay(30).protocolConfig(httpConf))
+		List(SomeScenario.scn.configure.users(10).ramp(10).protocolConfig(httpConf),
+                     SomeOtherScenario.otherScn.configure.users(5).ramp(20).delay(30).protocolConfig(httpConf))
 	}
 }
 ```
