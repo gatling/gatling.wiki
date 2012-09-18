@@ -281,14 +281,15 @@ user10,password10,34
 Most of the users of web applications will repeat actions while navigating. To represent this behavior, Gatling brings **loops** to you. These loops can be conditioned by either a number of repetitions, a time limit or a condition:
 
 ```scala
-loop(
-  chain // Chains are sequences of actions that can be included in some places of the scenarios
-    .exec( http(...) ... )
+repeat(10) { // Will repeat the actions 10 times
+    exec( http(...) ... )
     .pause(...)
-)
-.times(10) // Will repeat the actions 10 times
+}
 OR
-.during(20, SECONDS) // Will repeat the actions for at least 20s
+.during(20 seconds) { // Will repeat the actions for at least 20s
+    exec( http(...) ... )
+    .pause(...)
+}
 ```
 
 >Note: For more information about conditional loops, you can check the [reference](Scenario-Components#wiki-loop).
@@ -300,10 +301,9 @@ In our scenario, we will set a loop with 5 iterations after the login:
   http("request_3")
     ...
 )
-.pause(0, 100, MILLISECONDS)
-.loop(
-  chain
-    .exec(
+.pause(0 milliseconds, 100 milliseconds)
+.repeat(5) {
+    exec(
       http("request_4")
         ...
     )
@@ -313,7 +313,7 @@ In our scenario, we will set a loop with 5 iterations after the login:
         ...
     )
     .pause(6, 7)
-).times(5)
+}
 ```
 
 ## Running the simulation <a href="#wiki-running" name="running">#</a>
