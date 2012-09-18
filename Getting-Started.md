@@ -65,6 +65,10 @@ And... voila!
 
 >Note: If Gatling does not work as expected, see our [FAQ](FAQ).
 
+## Debugging <a href="#wiki-debug" name="debug">#</a>
+
+Gatling can log requests and responses. See config file `conf/logback.xml`.
+
 ## Going further <a href="#wiki-going-further" name="going-further">#</a>
 
 This is how Gatling works, now you have to write your own simulations. We provide you with several resources to learn how to do it:
