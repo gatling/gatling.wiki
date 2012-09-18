@@ -205,12 +205,12 @@ In case of long scenarios (more than 50 requests), the recorder will split them 
 ```scala
 [...]
 
-val chain_1 = chain.exec(...)...
-val chain_2 = chain.exec(...)...
+val chain_1 = exec(...)...
+val chain_2 = exec(...)...
 
 val scn = scenario("My Scenario")
-            .insertChain(chain_1)
-            .insertChain(chain_2)
+            .exec(chain_1)
+            .exec(chain_2)
 
 [...]
 ```
