@@ -295,7 +295,7 @@ http("Template Body").post("my.post.uri")
 
 Similar to `byteArrayBody (byteArray : (Session) => Array[Byte])` (see below), except it doesn't take a Session input.
 
-#### byteArrayBody (byteArray : (Session) => Array[Byte]) <a href="#wiki-byteArray-sessionbody" name="byteArray-sessionbody">#</a>
+#### byteArrayBody (byteArray : (Session) => Array[Byte]) _(since 1.3.0) _ <a href="#wiki-byteArray-sessionbody" name="byteArray-sessionbody">#</a>
 
 This one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/2888208).
 
