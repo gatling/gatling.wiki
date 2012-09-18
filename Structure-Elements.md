@@ -25,9 +25,13 @@ val chain1 = chain.exec(...) // deprecated
 val chain2 = exec(...)
 ```
 
-## `emptyChain` _(since 1.3.0)_ <a href="#wiki-emptyChain" name="emptyChain">#</a>
+## `bootstrap` _(since 1.3.0)_ <a href="#wiki-bootstrap" name="bootstrap">#</a>
 
-`emptyChain` can be used for describing an empty chain (used for example for bootstrapping a Scala foldLeft)
+Import bootstrap methods with `import bootstrap._` let you directly call DSL methods without having to use `chain` like in old Gatling versions.
+
+`bootstrap` is an element that let you directly call DSL methods.
+
+`bootstrap` is actually an empty chain, so it can be used for example for bootstrapping a Scala foldLeft.
 
 ## insertChain _(deprecated since 1.3.0, will be removed in 1.4.0)_ <a href="#wiki-insert-chain" name="insert-chain">#</a>
 
