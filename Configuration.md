@@ -31,7 +31,7 @@ Gatling can be started with several options listed below:
 * **-bf &lt;folderAbsolutePath&gt;** (**--request-bodies-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where request bodies are stored
 * **-sf &lt;folderAbsolutePath&gt;** (**--simulations-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where simulations are stored
 * **-sbf &lt;folderAbsolutePath&gt;** (**--simulations-binaries-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where simulation binaries are stored
-* **-s &lt;classNames&gt;** (**--simulations &lt;classNames&gt;**): Uses &lt;classNames&gt; as the names of the simulations to be run (comma separated)
+* **-s &lt;className&gt;** (**--simulation &lt;className&gt;**): Uses &lt;className&gt; as the name of the simulation to be run
 
 
 ## $JAVA_OPTS <a href="#wiki-java-opts" name="java-opts">#</a>
