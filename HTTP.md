@@ -135,7 +135,7 @@ The following built-in functions are automatically available:
 #### `disableResponseChunksDiscarding` _(since 1.3.0)_ 
 
 Beware that, as an optimization, Gatling doesn't pile up response chunks unless a check is defined on the response body.
-If you don't want to set up a check and still want to get body from `responseInfoExtractor`, you have to disable this feature. Just add `.disableResponseChunksDiscarding` to an HTTP Protocol Configuration definition.
+If you don't want to set up a check and still want to get the response body from `responseInfoExtractor`, you have to disable this feature. Just add `.disableResponseChunksDiscarding` to an HTTP Protocol Configuration definition.
 
 ## Cookies handling <a href="#wiki-cookies" name="cookies">#</a>
 
