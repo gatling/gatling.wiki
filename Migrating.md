@@ -1,3 +1,51 @@
+## From 1.2.X to 1.3.0 <a href="#wiki-1.3.0" name="wiki-1.3.0">#</a>
+
+* `gatling.conf` file format has changed, beware of not simply replace a 1.3.0 file from a previous 1.2.X settings
+
+* `doIf` has been rewritten to look more like a control structure.
+
+`doIf(condition, chain)` had to be removed due to compatibility issues with the new API.
+
+You should now be using:
+```scala
+doIf(condition) {
+  // then
+}
+
+doIfOrElse(condition) {
+ // then
+} {
+ // else
+} 
+```
+
+* Durations should no longer be expressed as `(value, unit)`. Methods with this kind of signature are now deprecated and will be removed in 1.4.0.
+
+You should now be using the Akka (Scala-to-be) DSL and write them in plain, like in `5 seconds`.
+
+* Loops have been refactored to look more like control structures.
+
+`loop().times/during/asLongAs` has been deprecated and will be removed in 1.4.0.
+
+You should now be using:
+```scala
+repeat(times) {
+  // looped chain
+} 
+
+during(duration) {
+  // looped chain
+}
+
+asLongAs(condition) {
+  // looped chain
+}
+```
+
+* `chain.` usage has been deprecated and will be removed in 1.4.0. You can now directly bootstrap.
+
+* Feeders are now real Iterators. Beware if you've been building your own ones.
+
 ## From 1.1.X to 1.2.0 <a href="#wiki-1.2.0" name="wiki-1.2.0">#</a>
 
 * As the recorder has been ported from Java to Scala, preference serialization has changed. As a consequence, you will have to remove the `gatling-recorder.ini` file from your home directory if you've previously saved your recorder preferences.
