@@ -48,16 +48,16 @@ In $GATLING_HOME/conf/gatling.conf, be sure to :
 
 ### Requests
 
-We recommand you to use `Line Mode\Connected Line`
+All the following graphs have been done with this line mode : `Graph Options\Line Mode\Connected Line`
 
-If you graph the `.max` measure
+Graphing the `.max` is usally a good start to monitor a certain request.
 
 ![MaxEvolution](img/graphite/max.png)
 
-The `.count` measure represents the number of requests per second
+One may be interesting by monitoring the number of requests per second with `.count`.
 
 ![CountEvolution](img/graphite/count.png)
 
-One can easily graph the total number of requests executed
+One can easily graph the total number of requests executed thanks to the `integral()` function of Graphite.
 
 ![CountTotal](img/graphite/count_integral.png)
