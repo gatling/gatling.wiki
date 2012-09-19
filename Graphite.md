@@ -1,4 +1,6 @@
-Gatling offers a way to have some live statistics thru Graphite to that you don't have to wait the generation of the final report to see what happens. 
+Gatling offers a way to have some live statistics through Graphite so that you don't have to wait for the generation of the final report to see what happens.
+
+This way, you can also monitor what happens on the client side AND the server side and collect all the data in one central repository.
 
 ### Configuration of Graphite
 
@@ -9,6 +11,7 @@ priority = 110
 pattern = ^gatling\..*
 retentions = 1s:6d,10s:60d
 ```
+
 In $GRAPHITE_HOME/conf/storage-aggregation.conf:
 ```
 [sum]
@@ -51,16 +54,16 @@ graphite {
 
 ### Requests
 
-All the following graphs have been done with this line mode : `Graph Options\Line Mode\Connected Line`
+All the following charts have been done with this line mode : `Graph Options\Line Mode\Connected Line`
 
-Graphing the `.max` is usally a good start to monitor a certain request.
+Graphing the `.max` is usally a good start to monitor a given request.
 
 ![MaxEvolution](img/graphite/max.png)
 
-One may be interesting by monitoring the number of requests per second with `.count`.
+One may be interested in monitoring the number of requests per second with `.count`.
 
 ![CountEvolution](img/graphite/count.png)
 
-One can easily graph the total number of requests executed thanks to the `integral()` function of Graphite.
+One can easily graph the total number of requests executed thanks to the Graphite `integral()` function.
 
 ![CountTotal](img/graphite/count_integral.png)
