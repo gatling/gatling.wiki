@@ -14,27 +14,28 @@
 * [#592](https://github.com/excilys/gatling/issues/592) Charts: Display mean number of requests/sec in global chart page
 * [#593](https://github.com/excilys/gatling/issues/593) Charts: Generate a csv file with global stats
 * [#604](https://github.com/excilys/gatling/issues/604) and [#672](https://github.com/excilys/gatling/issues/672) Charts: Response time and latency charts now display (min, max) ranges instead of a max values line
-* [#606](https://github.com/excilys/gatling/issues/606) HTTP: New byteArrayBody(Session => Array[Byte])
-* [#607](https://github.com/excilys/gatling/issues/607) HTTP: New baseUrls for round-robin, thanks to @israel
+* [#606](https://github.com/excilys/gatling/issues/606) HTTP: New byteArrayBody(Session => Array[Byte]), see [wiki](https://github.com/excilys/gatling/wiki/HTTP#wiki-byteArray-sessionbody)
+* [#607](https://github.com/excilys/gatling/issues/607) HTTP: New baseUrls for round-robin, thanks to @israel, see [wiki](https://github.com/excilys/gatling/wiki/HTTP#wiki-base-url)
 * [#607](https://github.com/excilys/gatling/issues/607) and [#683](https://github.com/excilys/gatling/issues/683) Charts: New summary table on global page
 * [#621](https://github.com/excilys/gatling/issues/621) Checks: Css checks underlying parser now supports browser conditional tests
-* [#623](https://github.com/excilys/gatling/issues/623) HTTP: New caching support
+* [#623](https://github.com/excilys/gatling/issues/623) HTTP: New caching support, see [wiki](https://github.com/excilys/gatling/wiki/HTTP#wiki-caching)
 * [#624](https://github.com/excilys/gatling/issues/624) Core: New console dashboard
-* [#627](https://github.com/excilys/gatling/issues/627) Checks: New currentLocation check
-* [#628](https://github.com/excilys/gatling/issues/628) Core: New pauseCustom(() => Long)
+* [#627](https://github.com/excilys/gatling/issues/627) Checks: New currentLocation check, see [wiki](https://github.com/excilys/gatling/wiki/Checks#wiki-location)
+* [#628](https://github.com/excilys/gatling/issues/628) Core: New pauseCustom(() => Long), see [wiki](https://github.com/excilys/gatling/wiki/Structure-Elements#wiki-pause)
 * [#641](https://github.com/excilys/gatling/issues/641) and [#658](https://github.com/excilys/gatling/issues/658) HTTP: Log requests and responses on failure
 * [#644](https://github.com/excilys/gatling/issues/644) HTTP: paramKey and fileName upload parameters are now dynamic
 * [#646](https://github.com/excilys/gatling/issues/646) HTTP: Multi file upload support, thanks to @codemnky
-* [#647](https://github.com/excilys/gatling/issues/647), [#690](https://github.com/excilys/gatling/issues/690) and [#706](https://github.com/excilys/gatling/issues/706) Core: New randomSwitch
-* [#652](https://github.com/excilys/gatling/issues/652) HTTP: New disableResponseChunksDiscarding
-* [#652](https://github.com/excilys/gatling/issues/652) Checks: Css checks now support attribute node selection
-* [#674](https://github.com/excilys/gatling/issues/674) and [#675](https://github.com/excilys/gatling/issues/675) Graphite: Gatling can now report to Graphite
+* [#647](https://github.com/excilys/gatling/issues/647) and [#690](https://github.com/excilys/gatling/issues/690) Core: New randomSwitch, see [wiki](https://github.com/excilys/gatling/wiki/Structure-Elements#wiki-randomSwitch)
+* [#652](https://github.com/excilys/gatling/issues/652) HTTP: New disableResponseChunksDiscarding, see [wiki](https://github.com/excilys/gatling/wiki/HTTP#wiki-custom-dump)
+* [#652](https://github.com/excilys/gatling/issues/652) Checks: Css checks now support attribute node selection, see [wiki](https://github.com/excilys/gatling/wiki/Checks#wiki-css)
+* [#674](https://github.com/excilys/gatling/issues/674) and [#675](https://github.com/excilys/gatling/issues/675) Graphite: Gatling can now report to Graphite, see wiki
 * [#685](https://github.com/excilys/gatling/issues/685) Project: Continuous Integration now on Cloudbees
 * [#688](https://github.com/excilys/gatling/issues/688) Charts: New polar chart with request counts
-* [#701](https://github.com/excilys/gatling/issues/701) Core: New exitBlockOnFail and exitHereIfFailed
-* [#702](https://github.com/excilys/gatling/issues/702) Core: New tryMax
-* [#703](https://github.com/excilys/gatling/issues/703) Core: Remove bootstrapping from chain.
-* [#712](https://github.com/excilys/gatling/issues/712) Core: Let exec take a chain vararg
+* [#701](https://github.com/excilys/gatling/issues/701) Core: New exitBlockOnFail and exitHereIfFailed, see [wiki](https://github.com/excilys/gatling/wiki/Structure-Elements#wiki-exitBlockOnFail)
+* [#702](https://github.com/excilys/gatling/issues/702) Core: New tryMax, see [wiki](https://github.com/excilys/gatling/wiki/Structure-Elements#wiki-tryMax)
+* [#703](https://github.com/excilys/gatling/issues/703) Core: Remove bootstrapping from chain, see [wiki](https://github.com/excilys/gatling/wiki/Structure-Elements#wiki-bootstrap)
+* [#706](https://github.com/excilys/gatling/issues/706) Core: new randomRoundRobin, see [wiki](https://github.com/excilys/gatling/wiki/Structure-Elements#wiki-roundRobinSwitch)
+* [#712](https://github.com/excilys/gatling/issues/712) Core: Let exec take a chain vararg, see [wiki](https://github.com/excilys/gatling/wiki/Structure-Elements#wiki-exec)
 * [#714](https://github.com/excilys/gatling/issues/714) Core: Better simulations compilation warnings
 
 ### Fixes
