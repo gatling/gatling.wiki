@@ -96,9 +96,9 @@ There are several ways of using it:
 **With fixed duration**
 
 ```scala
-.pause(4)           // will pause for 4 seconds
-.pause(4, SECONDS)  // if you want to specify the unit (WARNING: deprecated)
-.pause(4 seconds)   // new syntax since 1.3.0
+pause(4)           // will pause for 4 seconds
+pause(4, SECONDS)  // if you want to specify the unit (WARNING: deprecated)
+pause(4 seconds)   // new syntax since 1.3.0
 ```
 
 **With uniform random duration**
@@ -131,7 +131,7 @@ There are several ways of using it:
 Gatling's DSL has conditional execution support. If you want to execute a specific chain of actions only when some condition is satisfied, you can do so using the doIf method. It will check if a value in the session equals the one you specified:
 
 ```scala
-doIf("${myKey}", "myValue") {
+.doIf("${myKey}", "myValue") {
    exec( http("...") ... ) // executed if the session value stored in "myKey" equals "myValue"
 }
 ```
@@ -141,7 +141,7 @@ As you can see, the executed actions if the condition is false are optional.
 If you want to test other conditions than equality, you'll have to use a scala function to write it:
 
 ```scala
-doIf( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin")) {
+.doIf( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin")) {
    exec( http("if true") ... ) // executed if the session value stored in "myKey" starts with "admin"
 }
 ```
@@ -153,13 +153,13 @@ Scala functions may seem complex, but they are really useful. Their usage is cov
 Similar to `doIf`, but with a fallback if the condition evaluates to false.
 
 ```scala
-doIf("${myKey}", "myValue") {
+.doIf("${myKey}", "myValue") {
    exec( http("if true") ... ) // executed if the session value stored in "myKey" is equal to "myValue"
 } {
    exec( http("if false") ... ) // executed if the session value stored in "myKey" is not equal to "myValue"
 }
 
-doIfOrElse( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin")) {
+.doIfOrElse( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin")) {
    exec( http("if true") ... ) // executed if the session value stored in "myKey" starts with "admin"
 } {
    exec( http("if false") ... ) // executed if the session value stored in "myKey" does not start with "admin"
