@@ -34,9 +34,10 @@
     * [[Passing parameters]] 
     * [[Handling JSF]]
   * Extensions
-    * [[VTD XML]]
     * [[Maven Plugin]]
     * [[Jenkins Plugin]]
+    * [[Graphite]]
+    * [[VTD XML]]
     * [[Debian Package]]
     * [[Third Parties]]
 
