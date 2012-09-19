@@ -112,7 +112,7 @@ jsonPath("//foo/bar[2]/baz")
 
 * `css(expression, attribute)` _(since 1.2.0)_ <a href="#wiki-css" name="css">#</a>
 
-Gatling supports [CSS Selectors](http://www.w3.org/TR/CSS2/selector.html).
+Gatling supports [CSS Selectors](http://jodd.org/doc/csselly).
 
 _expression_ can be a simple String, a String containing an EL expression, or a (Session => String) function.
 
