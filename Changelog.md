@@ -1,3 +1,56 @@
+## [v1.3.0](https://github.com/excilys/gatling/issues?milestone=20&state=closed) <a href="#wiki-1.3.0" name="1.3.0">#</a>
+
+>_Warning_: Migration required, see [migration guide](https://github.com/excilys/gatling/wiki/Migrating#wiki-1.3.0)
+
+### API changes:
+* [#669](https://github.com/excilys/gatling/issues/669) Core: Config file format change
+* [#698](https://github.com/excilys/gatling/issues/698) Core: Durations expressed as (value, unit) are deprecated
+* [#699](https://github.com/excilys/gatling/issues/699) Core: Loops refactoring, old ones are deprecated
+* [#705](https://github.com/excilys/gatling/issues/705) Core: insertChain deprecated, use exec
+* [#711](https://github.com/excilys/gatling/issues/711) Core: Feeders are now Iterators
+* [#730](https://github.com/excilys/gatling/issues/730) Core: doIf refactoring
+
+### Features
+* [#592](https://github.com/excilys/gatling/issues/592) Charts: Display mean number of requests/sec in global chart page
+* [#593](https://github.com/excilys/gatling/issues/593) Charts: Generate a csv file with global stats
+* [#604](https://github.com/excilys/gatling/issues/604) and [#672](https://github.com/excilys/gatling/issues/672) Charts: Response time and latency charts now display (min, max) ranges instead of a max values line
+* [#606](https://github.com/excilys/gatling/issues/606) HTTP: New byteArrayBody(Session => Array[Byte])
+* [#607](https://github.com/excilys/gatling/issues/607) HTTP: New baseUrls for round-robin, thanks to @israel
+* [#607](https://github.com/excilys/gatling/issues/607) and [#683](https://github.com/excilys/gatling/issues/683) Charts: New summary table on global page
+* [#621](https://github.com/excilys/gatling/issues/621) Checks: Css checks underlying parser now supports browser conditional tests
+* [#623](https://github.com/excilys/gatling/issues/623) HTTP: New caching support
+* [#624](https://github.com/excilys/gatling/issues/624) Core: New console dashboard
+* [#627](https://github.com/excilys/gatling/issues/627) Checks: New currentLocation check
+* [#628](https://github.com/excilys/gatling/issues/628) Core: New pauseCustom(() => Long)
+* [#641](https://github.com/excilys/gatling/issues/641) and [#658](https://github.com/excilys/gatling/issues/658) HTTP: Log requests and responses on failure
+* [#644](https://github.com/excilys/gatling/issues/644) HTTP: paramKey and fileName upload parameters are now dynamic
+* [#646](https://github.com/excilys/gatling/issues/646) HTTP: Multi file upload support, thanks to @codemnky
+* [#647](https://github.com/excilys/gatling/issues/647), [#690](https://github.com/excilys/gatling/issues/690) and [#706](https://github.com/excilys/gatling/issues/706) Core: New randomSwitch
+* [#652](https://github.com/excilys/gatling/issues/652) HTTP: New disableResponseChunksDiscarding
+* [#652](https://github.com/excilys/gatling/issues/652) Checks: Css checks now support attribute node selection
+* [#674](https://github.com/excilys/gatling/issues/674) and [#675](https://github.com/excilys/gatling/issues/675) Graphite: Gatling can now report to Graphite
+* [#685](https://github.com/excilys/gatling/issues/685) Project: Continuous Integration now on Cloudbees
+* [#688](https://github.com/excilys/gatling/issues/688) Charts: New polar chart with request counts
+* [#701](https://github.com/excilys/gatling/issues/701) Core: New exitBlockOnFail and exitHereIfFailed
+* [#702](https://github.com/excilys/gatling/issues/702) Core: New tryMax
+* [#703](https://github.com/excilys/gatling/issues/703) Core: Remove bootstrapping from chain.
+* [#712](https://github.com/excilys/gatling/issues/712) Core: Let exec take a chain vararg
+* [#714](https://github.com/excilys/gatling/issues/714) Core: Better simulations compilation warnings
+
+### Fixes
+* [#571](https://github.com/excilys/gatling/issues/571) HTTP: Better cookies support
+* [#609](https://github.com/excilys/gatling/issues/609) HTTP: NPE when Location header missing
+* [#615](https://github.com/excilys/gatling/issues/615) HTTP: Url is encoded twice on redirect
+* [#630](https://github.com/excilys/gatling/issues/630) Charts: Fix percentiles
+* [#639](https://github.com/excilys/gatling/issues/639) and [#687](https://github.com/excilys/gatling/issues/687) Recorder: should ask before overwriting
+* [#651](https://github.com/excilys/gatling/issues/651) Check: responseTime and latency checks mustn't cause body to be stored
+* [#653](https://github.com/excilys/gatling/issues/653) HTTP: Duration computation problems
+* [#664](https://github.com/excilys/gatling/issues/664) Core: Don't display Abstract simulations
+* [#665](https://github.com/excilys/gatling/issues/665) Core: LinkageError when using inheritance
+* [#709](https://github.com/excilys/gatling/issues/709) Recorder: support empty valued parameters
+* [#713](https://github.com/excilys/gatling/issues/713) and [#715](https://github.com/excilys/gatling/issues/715) Charts: support quotes in request names
+
+
 ## [v1.2.5](https://github.com/excilys/gatling/issues?milestone=21&state=closed) <a href="#wiki-1.2.5" name="1.2.5">#</a>
 
 ### Features
