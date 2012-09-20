@@ -44,6 +44,10 @@ asLongAs(condition) {
 
 * `chain.` usage has been deprecated and will be removed in 1.4.0. You can now directly bootstrap.
 
+In order to to do, you have to add the following line in existing simulations:
+
+`import boostrap._`
+
 * Feeders are now real Iterators. Beware if you've been building your own ones.
 
 ## From 1.1.X to 1.2.0 <a href="#wiki-1.2.0" name="wiki-1.2.0">#</a>
