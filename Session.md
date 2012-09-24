@@ -44,7 +44,7 @@ TODO link to the scaladoc
 
 ## Building Session functions <a href="#wiki-functions" name="functions">#</a>
 
-Sometimes, one might want to manipulate the Session is a way that is not built in Gatling, like printing for debugging or adding custom attribuytes.
+Sometimes, one might want to manipulate the Session is a way that is not built in Gatling, like printing for debugging or adding custom attributes.
 
 In this case, Gatling provides a hack for editing the Session programmatically.
 
