@@ -153,7 +153,7 @@ Scala functions may seem complex, but they are really useful. Their usage is cov
 Similar to `doIf`, but with a fallback if the condition evaluates to false.
 
 ```scala
-.doIf("${myKey}", "myValue") {
+.doIfOrElse("${myKey}", "myValue") {
    exec( http("if true") ... ) // executed if the session value stored in "myKey" is equal to "myValue"
 } {
    exec( http("if false") ... ) // executed if the session value stored in "myKey" is not equal to "myValue"
