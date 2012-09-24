@@ -32,23 +32,23 @@ This part is specific to a given Check implementation.
 The HTTP Check implementation provides the following built-ins:
 
 ### HTTP status:
-*`status` <a href="#wiki-status" name="status">#</a>
+* `status` <a href="#wiki-status" name="status">#</a>
 
 Targets the HTTP response status code.
 
 >Note: A status check is automatically added to a request when you don't specify one. It checks that the HTTP response has a 2XX status code.
 
-*`currentLocation` _(since 1.3.0)_ <a href="#wiki-location" name="location">#</a>
+* `currentLocation` _(since 1.3.0)_ <a href="#wiki-location" name="location">#</a>
 
 Targets the current page absolute URL. Useful when following redirects in order to check if the landing page is indeed the expected one.
 
 ### HTTP header:
-*`header(headerName)` <a href="#wiki-header-value" name="header-value">#</a>
+* `header(headerName)` <a href="#wiki-header-value" name="header-value">#</a>
 
 Targets the HTTP response header of the given name.
 _headerName_ can be a simple String, an evaluatable String containing expression, or a (Session => String) function.
 
-*`headerRegex(headerName, pattern)` <a href="#wiki-header-regex" name="header-regex">#</a>
+* `headerRegex(headerName, pattern)` <a href="#wiki-header-regex" name="header-regex">#</a>
 
 Same than above, but _pattern_ is used to apply a regex on the header value.
 
