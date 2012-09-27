@@ -15,7 +15,9 @@ One can of course perform multiple checks:
 http("My Request").get("myUrl").check(status.not(404), status.not(500)))
 ```
 
-> Be wary of defining multiple checks with **only 1 call to the check method**. Don't write `.check(check1).check(check2)`, or you'll be overwriting `check1` with `check2`.
+> __Before 1.3.0__ Be wary of defining multiple checks with **only 1 call to the check method**. Don't write `.check(check1).check(check2)`, or you'll be overwriting `check1` with `check2`.
+
+> __Since 1.3.0__ Checks are appended if you call `.check` several times
 
 This API provides a dedicated DSL for chaining the following steps:
 
