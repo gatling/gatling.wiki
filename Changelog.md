@@ -1,3 +1,20 @@
+## [v1.3.1](https://github.com/excilys/gatling/issues?milestone=24&state=closed) <a href="#wiki-1.3.1" name="1.3.1">#</a>
+
+### Features
+* [#743](https://github.com/excilys/gatling/issues/743) Checks: Add new bodyString check, see [wiki](https://github.com/excilys/gatling/wiki/Checks#wiki-responseBody)
+* [#752](https://github.com/excilys/gatling/issues/752) Config: Add aliases for built-ins data readers and writers: console, file and graphite
+
+### Fixes
+* [#732](https://github.com/excilys/gatling/issues/732) HTTP: responseChunksDiscardingEnabled was not working properly
+* [#734](https://github.com/excilys/gatling/issues/734) HTTP: Host header was being ignored, fixed thanks to @dustinbarnes
+* [#735](https://github.com/excilys/gatling/issues/735) Core: NPE when using chain
+* [#736](https://github.com/excilys/gatling/issues/736) Charts: Drop Scalding/Cascading, considerably reduce memory footprint, introduce accuracy config parameter defaulting to 10ms
+* [#745](https://github.com/excilys/gatling/issues/745) Recorder: Tags were not dumped in the generated Simulation
+* [#747](https://github.com/excilys/gatling/issues/747) Charts: Some charts disappear. This is due to a Highstock bug that has been fixed yet, so a workaround was introduced
+* [#751](https://github.com/excilys/gatling/issues/751) Feeders and Charts: File streams were not properly closed
+
+>_Note_: Due to the new accuracy parameter, you will experience less precise values in the charts. You can get the old behavior by setting a 1 ms value, at the cost of a higher memory usage.
+
 ## [v1.3.0](https://github.com/excilys/gatling/issues?milestone=20&state=closed) <a href="#wiki-1.3.0" name="1.3.0">#</a>
 
 >_Warning_: Migration required, see [migration guide](https://github.com/excilys/gatling/wiki/Migrating#wiki-1.3.0)
