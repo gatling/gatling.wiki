@@ -221,6 +221,14 @@ If you'd like to specify a query parameter without value, you must use `queryPar
 http("Empty value example").get("https://github.com/excilys/gatling").queryParam("myKey", "")
 ```
 
+If you'd like to pass multiple values for your parameter, but all at once, you can use `multiValuedQueryParam`:
+
+```scala
+multiValuedQueryParam("omg", "${foo}")) // where foo is the name of a Seq Session attribute
+multiValuedQueryParam("omg", List("foo")))
+multiValuedQueryParam("omg", (session: Session) => List("foo")))
+```
+
 ### HTTP Headers <a href="#wiki-headers" name="headers">#</a>
 HTTP protocol uses headers to exchange information between client and server that is not part of the message (stored in the body of the request, if there is one). Gatling HTTP allows you to specify any header you want to with the `header` and `headers` methods. Here are some examples:
 
@@ -315,6 +323,14 @@ To add such parameters to a POST request, you must use the method `param(key: St
 ```scala
 http("My Form Data").post("my.form-action.uri")
   .param("myKey", "myValue")
+```
+
+If you'd like to pass multiple values for your parameter, but all at once, you can use `multiValuedParam`:
+
+```scala
+multiValuedParam("omg", "${foo}")) // where foo is the name of a Seq Session attribute
+multiValuedParam("omg", List("foo")))
+multiValuedParam("omg", (session: Session) => List("foo")))
 ```
 
 ### Multipart encoded requests <a href="#wiki-multipart" name="multipart">#</a>
