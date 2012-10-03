@@ -1,3 +1,11 @@
+## [v1.3.2](https://github.com/excilys/gatling/issues?milestone=25&state=closed) <a href="#wiki-1.3.2" name="1.3.2">#</a>
+
+### Features
+* [#750](https://github.com/excilys/gatling/issues/750) HTTP: better support of multivalued params and queryParams with multiValuedParam and multiValueQueryParam, see [wiki](https://github.com/excilys/gatling/wiki/HTTP#wiki-query-params)
+
+### Fixes
+* [#753](https://github.com/excilys/gatling/issues/753) HTTP: regression: params were being sent as query params
+
 ## [v1.3.1](https://github.com/excilys/gatling/issues?milestone=24&state=closed) <a href="#wiki-1.3.1" name="1.3.1">#</a>
 
 ### Features
