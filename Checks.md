@@ -72,6 +72,10 @@ Returns the response time of this request in milliseconds = the time between sta
 
 Returns the latency of this request in milliseconds = the time between finishing to send the request and starting to receive the response.
 
+* `responseBody`_(since 1.3.1)_ <a href="#wiki-responseBody" name="responseBody">#</a>
+
+Return the full response body.
+
 * `regex(expression)` <a href="#wiki-regex" name="regex">#</a>
 
 Defines a Java regular expression to be applied on any text response body.
