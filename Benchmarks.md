@@ -62,8 +62,8 @@ And here are the results, run in quite similar conditions:
 
 See by yourself!
 
-[[benchmark-jmeter-transactions.png]]
+![JMeter](img/benchmark-jmeter-transactions.png)
 JMeter 2.8 (as of 10/05/2012)
 
-[benchmark-gatling-transactions]]
+![Gatling](img/benchmark-gatling-transactions.png)
 Gatling 3.1.2 
