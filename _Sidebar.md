@@ -9,6 +9,7 @@
   * [[Changelog]]
   * [[Migrating]]
   * [[Continuous Integration]]
+  * [[Benchmarks]]
   * [[License]]
   * [[FAQ]]
   * [[Contributing]]
