@@ -60,7 +60,7 @@ And here are the results, run in quite similar conditions:
 * 2.3 GHz Intel Core i7 proc
 * default Gatling JVM options (512Mo heap)
 
-See by yourself!
+See for yourself!
 
 ![JMeter](img/benchmark-jmeter-transactions.png)
 JMeter 2.8 (as of 10/05/2012)
