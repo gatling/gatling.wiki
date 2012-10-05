@@ -58,7 +58,7 @@ And here are the results, run in quite similar conditions:
 * Mac OS X 10.8.2
 * Hotspot 1.6.0_35
 * 2.3 GHz Intel Core i7 proc
-* default Gatling JVM option (512Mo heap)
+* default Gatling JVM options (512Mo heap)
 
 See by yourself!
 
