@@ -70,8 +70,7 @@ john,doe43
 
 These labels will be used as keys to the values stored in the session, for example `${username}`.
 
-#### Using Escaping Character
->Since v1.1
+#### Using Escaping Character _(since 1.1.0)_
 
 If you choose to create a CSV file but some values contain the `,` character, you can escape them with the `\` character.
 
@@ -81,7 +80,7 @@ If you want to use another escaping character, you can set one while declaring y
 val userCredentials = csv("user_credentials.csv", '#')
 ```
 
-### JDBC _(since 1.1.0) <a href="#wiki-jdbc" name="jdbc">#</a>
+### JDBC _(since 1.1.0)_ <a href="#wiki-jdbc" name="jdbc">#</a>
 
 Gatling provide support for JDBC data. You can get values from a database instead of a file. The method signatures are all the same for every supported database:
 
