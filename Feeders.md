@@ -86,21 +86,11 @@ val userCredentials = csv("user_credentials.csv", '#')
 Gatling provide support for JDBC data. You can get values from a database instead of a file. The method signatures are all the same for every supported database:
 
 ```scala
-<db_code>Feeder( databaseURL: String, username: String, password: String, sql: String)
+jdbcFeeder( databaseURL: String, username: String, password: String, sql: String)
 ```
+The `databaseURL` must be a JDBC URL (ie: `jdbc:postgresql:gatling`), the `username` and `password` are the credentials to access the database and `sql` is the request that will get the values needed.
 
-The `databaseURL` must be a JDBC URL (ie: `jdbc:postgresql:gatling`), the `username` and `password` are the credentials to access the database and `sql` is the request that will get the values needed. Here are the supported Databases along with the method to use and the JDBC connector to use
-
- Database   | Method to use       
-------------|--------------------
- DB2        | `db2Feeder`         
- HSQLDB     | `hsqldbFeeder`     
- H2         | `h2Feeder`         
- SQL Server | `mssqlFeeder`      
- MySQL      | `mysqlFeeder`      
- Oracle     | `oracleFeeder`     
- PostgreSQL | `postgresqlFeeder` 
- Sybase     | `sybaseFeeder`     
+Only JDBC4 drivers are supported, so that they automatically registers to the DriverManager.
  
 >Note: Do not forget to add the required JDBC driver jar in the classpath (`lib/` folder in the bundle)
 
