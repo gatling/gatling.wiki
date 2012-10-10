@@ -13,6 +13,7 @@
   * [[License]]
   * [[FAQ]]
   * [[Contributing]]
+  * [[Events]]
   * [[Links]]
 
 ### User Documentation
