@@ -13,4 +13,4 @@
 * _September 13th, 2012_ JUG Lausanne with Nicolas Rémond
 * _April 19th, 2012_ DevoxxFR with Stéphane Landelle and Romain Sertelon
 * _February 22th, 2012_ Riviera Scala Clojure with Stéphane Landelle and Romain Sertelon
-* _January 26th, 2012 Paris Scala User Group with Stéphane Landelle and Romain Sertelon
+* _January 26th, 2012_ Paris Scala User Group with Stéphane Landelle and Romain Sertelon
