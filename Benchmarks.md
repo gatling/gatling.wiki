@@ -25,7 +25,7 @@ class JMeterBenchmark extends Simulation {
       .userAgentHeader("Mozilla/5.0 (Macintosh; Intel Mac OS X 10.6; rv:8.0.1) Gecko/20100101 Firefox/8.0.1")
 
     val scn = scenario("JMeter Benckmark with Gatling")
-      .during(600) {
+      .repeat(30) {
         exec(http("sessionExample1")
           .get("/servlet/SessionExample")
           .check(status.is(200)))
