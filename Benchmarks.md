@@ -35,7 +35,7 @@ class JMeterBenchmark extends Simulation {
             .param("dataname", "TOTO")
             .param("datavalue", "TITI")
             .header(CONTENT_TYPE, "application/x-www-form-urlencoded")
-            .check(status.is(200), md5.whatever))
+            .check(status.is(200)))
           .pause(5)
           .exec(http("index")
             .get("/index.html")
