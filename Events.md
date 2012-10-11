@@ -10,8 +10,8 @@
 
 ## Passed
 
-* _September 13th, 2012_ JUG Lausanne with Nicolas Rémond
+* _September 13th, 2012_ [JUG Lausanne](http://jugevents.org/jugevents/event/46721) with Nicolas Rémond
 * _April 26th, 2012_ [MixIT](http://www.mix-it.fr/session/25/stresser-son-application-avec-gatling) with Stéphane Landelle and Romain Sertelon
-* _April 19th, 2012_ DevoxxFR with Stéphane Landelle and Romain Sertelon
-* _February 22th, 2012_ Riviera Scala Clojure with Stéphane Landelle and Romain Sertelon
+* _April 19th, 2012_ [DevoxxFR](http://devoxx.com/display/FR12/Realiser+des+tests+de+charges+avec+Gatling) with Stéphane Landelle and Romain Sertelon
+* _February 22th, 2012_ [Riviera Scala Clojure](http://www.meetup.com/riviera-scala-clojure/events/45135892/?goback=%2Egde_1871734_member_96064244) with Stéphane Landelle and Romain Sertelon
 * _January 26th, 2012_ Paris Scala User Group with Stéphane Landelle and Romain Sertelon
