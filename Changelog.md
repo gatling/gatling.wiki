@@ -1,3 +1,23 @@
+## [v1.3.3](https://github.com/excilys/gatling/issues?milestone=26&state=closed) <a href="#wiki-1.3.3" name="1.3.3">#</a>
+
+### Features
+* [#754](https://github.com/excilys/gatling/issues/754) Core: Use Zinc incremental compiler
+* [#763](https://github.com/excilys/gatling/issues/763) and * [#769](https://github.com/excilys/gatling/issues/769) Charts: Redesign statistic summary table
+* [#775](https://github.com/excilys/gatling/issues/775) HTTP/Recorder: DNT common header support
+* [#779](https://github.com/excilys/gatling/issues/779) Core: Loop index is now directly exposed as Session attribute
+
+### Fixes
+* [#755](https://github.com/excilys/gatling/issues/755) Charts: Square and curly braces in request names mess up with javascript
+* [#756](https://github.com/excilys/gatling/issues/756) HTTP: Fix abusing caching
+* [#759](https://github.com/excilys/gatling/issues/759) Core: Fix check when forcing Simulation
+* [#760](https://github.com/excilys/gatling/issues/760) Maven: add missing logback.xml file
+* [#762](https://github.com/excilys/gatling/issues/762) HTTP: Support Expires headers numerical values
+* [#766](https://github.com/excilys/gatling/issues/766) Metrics: Max and count should be reseted along with the buckets
+* [#770](https://github.com/excilys/gatling/issues/770) Charts: Run description is not properly printed
+* [#777](https://github.com/excilys/gatling/issues/777) Core: Fix unrecoverable crash on while condition evaluation
+* [#778](https://github.com/excilys/gatling/issues/778) Core: Counter should be incremented before the loop content
+* [#780](https://github.com/excilys/gatling/issues/780) Recorder: Fix pauses shift
+
 ## [v1.3.2](https://github.com/excilys/gatling/issues?milestone=25&state=closed) <a href="#wiki-1.3.2" name="1.3.2">#</a>
 
 ### Features
