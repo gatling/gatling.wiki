@@ -258,7 +258,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 
 `times` can be an Int, an EL pointing to an Int Session attribute, or a function.
 
-`counterName` is optional and can be used to force the name of the loop counter. Current value can be retrieved on the Session with `session.getCounterValue(counterName)`. 
+`counterName` is optional and can be used to force the name of the loop counter. Current value can be retrieved on the Session as an attribute with a `counterName` name.
 
 ```scala
 .repeat(20) {myChain}     // will loop on myChain 20 times
