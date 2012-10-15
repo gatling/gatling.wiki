@@ -5,7 +5,7 @@
 * _December 18th, 2012_ Normandy JUG with Stéphane Landelle
 * _November 27th, 2012_ Geneva JUG with Nicolas Rémond
 * _November 12th, 2012_ [Devoxx](http://www.devoxx.com/display/DV12/Blast+your+webapp+with+Gatling) with Stéphane Landelle and Romain Sertelon
-* _Octover 31th, 2012_ [YaJUG](http://www.yajug.org/confluence/display/Public/Future+Events) with Stéphane Landelle
+* _Octover 31th, 2012_ [YaJUG](http://www.yajug.org/confluence/pages/viewpage.action?pageId=1672387) with Stéphane Landelle
 * _October 17th, 2012_ [Duchess France](http://www.duchess-france.org/hands-on-gatling) with Stéphane Landelle and Romain Sertelon
 
 ## Passed
