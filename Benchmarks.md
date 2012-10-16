@@ -52,6 +52,11 @@ class JMeterBenchmark extends Simulation {
 }
 ```
 
+You can also compare the verbosity of both scripts:
+
+* JMeter: https://gist.github.com/3870492
+* Gatling: https://gist.github.com/3870509 
+
 And here are the results, run in quite similar conditions:
 
 * same local Tomcat 6.0.24 with same heap options,
