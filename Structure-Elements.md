@@ -321,7 +321,7 @@ myChain is expected to succeed as a whole. If an error happens (a technical exce
 }
 ```
 
-Quite similar to `retryMax`, but without looping on failure.
+Quite similar to `tryMax`, but without looping on failure.
 
 ## exitHereIfFailed _(since 1.3.0)_ <a href="#wiki-exitHereIfFailed" name="exitHereIfFailed">#</a>
 
