@@ -17,13 +17,13 @@
   * [[Links]]
 
 ### User Documentation
+  [**DSL Cheat Sheet](http://gatling-tool.org/cheat-sheet)
   * Tutorial
     * [[Getting Started]]
     * [[First Steps with Gatling]]
     * [[Advanced Usage]]
     * [[IDE Integration]]
   * Reference
-    * [DSL Cheat Sheet](http://gatling-tool.org/cheat-sheet)
     * [[Session]]
     * [[Configuration]]
     * [[Structure Elements]]
