@@ -35,3 +35,7 @@ http://blog.bluepyth.fr/en/2012/04/01/gatling-:-stress-tool-made-efficient/
 * Rossi Oddet (in french):
 
 http://blog.roddet.com/2012/05/gatling-integration-maven-eclipse.html
+
+* Jetoile (general stuff about load testing,in french):
+
+http://jetoile.blogspot.fr/2012/10/test-de-charge-mode-demploi.html
