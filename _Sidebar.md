@@ -17,7 +17,7 @@
   * [[Links]]
 
 ### User Documentation
-  [**DSL Cheat Sheet**](http://gatling-tool.org/cheat-sheet)
+  * [**DSL Cheat Sheet**](http://gatling-tool.org/cheat-sheet)
   * Tutorial
     * [[Getting Started]]
     * [[First Steps with Gatling]]
