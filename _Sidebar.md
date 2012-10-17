@@ -23,6 +23,7 @@
     * [[Advanced Usage]]
     * [[IDE Integration]]
   * Reference
+    * [DSL Cheat Sheet](http://gatling-tool.org/cheat-sheet)
     * [[Session]]
     * [[Configuration]]
     * [[Structure Elements]]
