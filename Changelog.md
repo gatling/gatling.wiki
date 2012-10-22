@@ -1,8 +1,15 @@
+## [v1.3.4](https://github.com/excilys/gatling/issues?milestone=27&state=closed) <a href="#wiki-1.3.4" name="1.3.4">#</a>
+
+### Fixes
+* [#785](https://github.com/excilys/gatling/issues/785) Recorder: Fix followRedirect support
+* [#786](https://github.com/excilys/gatling/issues/786) Core: Fix during loop timer
+* [#787](https://github.com/excilys/gatling/issues/787) Core: Fix JsonPath
+
 ## [v1.3.3](https://github.com/excilys/gatling/issues?milestone=26&state=closed) <a href="#wiki-1.3.3" name="1.3.3">#</a>
 
 ### Features
 * [#754](https://github.com/excilys/gatling/issues/754) Core: Use Zinc incremental compiler
-* [#763](https://github.com/excilys/gatling/issues/763) and * [#769](https://github.com/excilys/gatling/issues/769) Charts: Redesign statistic summary table
+* [#763](https://github.com/excilys/gatling/issues/763) and [#769](https://github.com/excilys/gatling/issues/769) Charts: Redesign statistic summary table
 * [#775](https://github.com/excilys/gatling/issues/775) HTTP/Recorder: DNT common header support
 * [#779](https://github.com/excilys/gatling/issues/779) Core: Loop index is now directly exposed as Session attribute
 
