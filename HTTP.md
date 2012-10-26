@@ -226,7 +226,7 @@ If you'd like to pass multiple values for your parameter, but all at once, you c
 ```scala
 multiValuedQueryParam("omg", "${foo}")) // where foo is the name of a Seq Session attribute
 multiValuedQueryParam("omg", List("foo")))
-multiValuedQueryParam("omg", (session: Session) => List("foo")))
+multiValuedQueryParam("omg", session => List("foo")))
 ```
 
 ### HTTP Headers <a href="#wiki-headers" name="headers">#</a>
@@ -330,7 +330,7 @@ If you'd like to pass multiple values for your parameter, but all at once, you c
 ```scala
 multiValuedParam("omg", "${foo}")) // where foo is the name of a Seq Session attribute
 multiValuedParam("omg", List("foo")))
-multiValuedParam("omg", (session: Session) => List("foo")))
+multiValuedParam("omg", session => List("foo")))
 ```
 
 ### Multipart encoded requests <a href="#wiki-multipart" name="multipart">#</a>
