@@ -154,7 +154,7 @@ Transforming is an **optional** step for transforming the result of the extracti
 _transformationFunction_ is a function whose input is the extraction result and output is the result of your transformation.
 
 ```scala
-transform((s: String) => s + "foo")'
+transform(string => string + "foo")'
 ```
 ## Verifying <a href="#wiki-verifying" name="verifying">#</a>
 
