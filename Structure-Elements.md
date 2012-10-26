@@ -81,7 +81,7 @@ scenario("My Scenario")
 ```
 
 ### Session manipulation
-Apart from actions, exec can take a function (Session => Session) as argument. Using this function, you can set a value in the session between two actions, eg: `exec( (s: Session) => s.setAttribute("myKey", "myValue") )`
+Apart from actions, exec can take a function (Session => Session) as argument. Using this function, you can set a value in the session between two actions, eg: `exec(session => session.setAttribute("myKey", "myValue") )`
 
 >Be advised that Sessions are immutable in Gatling. That's why the signature of the function is `Session => Session`. Don't forget to return the session if needed.
 
@@ -141,7 +141,7 @@ As you can see, the executed actions if the condition is false are optional.
 If you want to test other conditions than equality, you'll have to use a scala function to write it:
 
 ```scala
-.doIf( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin")) {
+.doIf(session => session.getTypedAttribute[String]("myKey").startsWith("admin")) {
    exec( http("if true") ... ) // executed if the session value stored in "myKey" starts with "admin"
 }
 ```
@@ -159,7 +159,7 @@ Similar to `doIf`, but with a fallback if the condition evaluates to false.
    exec( http("if false") ... ) // executed if the session value stored in "myKey" is not equal to "myValue"
 }
 
-.doIfOrElse( (s: Session) => s.getTypedAttribute[String]("myKey").startsWith("admin")) {
+.doIfOrElse(session => session.getTypedAttribute[String]("myKey").startsWith("admin")) {
    exec( http("if true") ... ) // executed if the session value stored in "myKey" starts with "admin"
 } {
    exec( http("if false") ... ) // executed if the session value stored in "myKey" does not start with "admin"
@@ -221,13 +221,13 @@ This keyword indicated that the chain in the loop will eventually be executed se
 ```scala
 .times(20)                       // will loop on the chain 20 times
 .times("${myKey}")               // will loop on the chain as many times as the Int value of the Session attribute myKey
-.times((s:Session) => /* something that returns an Int*/)
+.times(session => /* something that returns an Int*/)
 OR
 .during(20)                      // will execute the chain until 20 seconds passed at least
 .during(20, SECONDS)             // you can specify the time unit if you want
 OR
 .asLongAs("${myKey}", "myValue") // will execute the chain while the session value in "myKey" equals "myValue"
-.asLongAs((s:Session) => /* something that returns an Boolean*/)
+.asLongAs(session => /* something that returns an Boolean*/)
 ```
  
 Regarding the during method, keep in mind that the duration time is checked each time the chain has been executed. Therefore, it could last **more** than the time you specified.
@@ -240,7 +240,7 @@ If you're a developer, you are familiar with loops and recognized that times is 
 
 ```scala
 loop(
-   exec( (s: Session) => println(s.getCounterValue("myLoop")); s ) // This function prints the value of the counter on the console
+   exec(session => println(session.getCounterValue("myLoop")); session ) // This function prints the value of the counter on the console
 ).counterName("myLoop").times(10)
 ```
     
@@ -263,7 +263,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 ```scala
 .repeat(20) {myChain}     // will loop on myChain 20 times
 .repeat("${myKey}") {}    // will loop on myChain as many times as the Int value of the Session attribute myKey
-.repeat((s:Session) => /* something that returns an Int*/) {}
+.repeat(session => /* something that returns an Int*/) {}
 ```
 
 ## during _(since 1.3.0)_ <a href="#wiki-during" name="during">#</a>
