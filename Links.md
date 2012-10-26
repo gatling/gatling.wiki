@@ -6,11 +6,15 @@ http://www.devoxx.fr/display/FR12/Realiser+des+tests+de+charges+avec+Gatling
 
 ## Articles about Gatling:
 
+* Terrence Miao: General Melchett: "Performance isn't a dirty word, Blackadder
+
+http://blog.terrencemiao.com/archives/general-melchett-performance-isnt-a-dirty-word-blackadder
+
 * The Mind Candy: Using giter8 to build Scala REST projects with Unfiltered, Netty and Gatling load testing
 
 http://tech.mindcandy.com/2012/10/using-giter8-to-build-scala-rest-projects-with-unfiltered-netty-and-gatling-load-testing/
 
-* Jetoile (general stuff about load testing,in french):
+* Jetoile (general stuff about load testing, in french):
 
 http://jetoile.blogspot.fr/2012/10/test-de-charge-mode-demploi.html
 
