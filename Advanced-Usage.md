@@ -104,7 +104,7 @@ You might have to execute different actions depending on a value in the session;
 To illustrate this, we can simulate the opposite of the previous example; that is to say every user will click on `logout` except user7:
 
 ```scala
-.doIf(sessions => session.getAttribute("username") != "user7") {
+.doIf(session => session.getAttribute("username") != "user7") {
   exec
     ...
 }
