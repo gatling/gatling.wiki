@@ -296,7 +296,7 @@ First you have to specify the name of the counter, here it is named "myLoop". Th
 `counterName` is optional.
 
 ```scala
-.asLongAs((session:Session) => true) {myChain}     // will loop forever
+.asLongAs(true) {myChain}     // will loop forever
 ```
 
 ## tryMax _(since 1.3.0)_ <a href="#wiki-tryMax" name="tryMax">#</a>
