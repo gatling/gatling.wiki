@@ -32,7 +32,7 @@ http://lescastcodeurs.com/2012/05/les-cast-codeurs-podcast-episode-58-interview-
 
 * Axones (in french):
 
-https://blog.axones.com/index.php/2012/02/15/gatling-un-stress-tool-simple-et-ultra-performant
+http://blog.axones.com/index.php/2012/02/15/gatling-un-stress-tool-simple-et-ultra-performant
 
 * Touilleur-Express (in french):
 
