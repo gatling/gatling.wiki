@@ -49,6 +49,11 @@ If you want to achieve modular and maintainable scenarios, you should consider e
 
 If you don't care about maintainability but just want to quickly play what you recorded, you can move the chains outside of the `apply` method. Also consider changing them from `val` to `lazy val` if you have multiple Simulations in your directory.
 
+**<a href="#wiki-maven-log" name="maven-log">Q</a>: How can I override the maven-gatling-plugin log level?**
+
+* either set a JVM param `-Dlogback.configurationFile=/path/to/config.xml`
+* or add a `logback-test.xml` or `logback.groovy` to your classpath that will have precedence over the embedded `logback.xml` file
+
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
