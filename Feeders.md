@@ -147,9 +147,32 @@ For this strategy, each time `feed` is called, a random record is picked inside 
 
 The records are not removed from the feeder when injected.
 
+```scala
+csv("user_credentials.csv").random
+```
+
 ### Circular strategy _(since 1.1)_ <a href="#wiki-circular" name="circular">#</a>
 
 The circular strategy will loop on the values contained in the feeder. If there are N values in the feeder and the `feed` method has been called N+1 times, then, the record #1 will be injected.
+
+```scala
+csv("user_credentials.csv").circular
+```
+
+### Concurrent Queue strategy _(since 1.3)_ <a href="#wiki-concurrentQueue" name="concurrentQueue">#</a>
+
+The above built-ins are not thread-safe, mainly because you usually don't need sync as long as:
+
+* you only pop from a given feeder at one and only one place in your scenario
+* or, you don't really care about sync in your use case (ex: do you really really need sync on a random feeder?)
+
+This works well thanks to [how Akka works with the Java Memory Model](http://doc.akka.io/docs/akka/snapshot/general/jmm.html).
+
+For those who don't fall in one of the above cases, please use this strategy.
+
+```scala
+csv("user_credentials.csv").concurrentQueue
+```
 
 ## Custom Feeders <a href="#wiki-custom" name="custom">#</a>
 
