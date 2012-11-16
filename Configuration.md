@@ -25,7 +25,6 @@ Gatling can be started with several options listed below:
 
 * **-nr** (**--no-reports**): Runs simulation but does not generate reports
 * **-ro &lt;folderName&gt;** (**--reports-only &lt;folderName&gt;**): Generates the reports for the simulation log file located in &lt;gatling_home&gt;/results/&lt;folderName&gt;
-* **-cf &lt;fileName&gt;** (**--config-file &lt;fileName&gt;**): Uses &lt;fileName&gt; as the configuration file
 * **-df &lt;folderAbsolutePath&gt;** (**--data-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where feeders are stored
 * **-rf &lt;folderAbsolutePath&gt;** (**--results-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where results are stored
 * **-bf &lt;folderAbsolutePath&gt;** (**--request-bodies-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where request bodies are stored
