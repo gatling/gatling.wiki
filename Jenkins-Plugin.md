@@ -26,7 +26,7 @@ To configure the plugin post-build action follow these few steps :
 2. Fill the "Output directory prefix" field with the prefix of the output directories of your simulation. For instance if your your output directories are : _mysimulation-20120924141227, mysimulation-20121015175258, and so on..._ Fill the field with _mysimulation_.
 ![Gatling Jenkins plugin configuration - Step 2](img/gatling-jenkins-plugin-configuration-step-2.png)
 
-3. Add some unstable or fail condition. If one of the conditions threshold is exceeded, the build is marked respectively unstable or failed.  
+3. Add some unstable or fail conditions. If one of the conditions threshold is exceeded, the build is marked respectively unstable or failed.  
 ![Gatling Jenkins plugin configuration - Step 3](img/gatling-jenkins-plugin-configuration-step-3.png)
 
 ## Using Gatling Jenkins plugin <a href="#wiki-usage" name="usage">#</a>
