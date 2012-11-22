@@ -14,7 +14,7 @@ You can install the plugin by following the official Jenkins documentation [here
 
 If you want to execute and track a Gatling simulations from Jenkins :
 
-1. Create a job that will execute the Gatling simulation through the Maven plugin
+1. Create a job that will execute the Gatling simulation through the [Gatling Maven plugin](Maven-plugin)
 
 2. Configure a post-build action that will track the simulation through the Gatling Jenkins plugin
 
