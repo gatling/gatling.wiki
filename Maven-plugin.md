@@ -69,7 +69,7 @@ The example below shows the default values.
     </excludes>
 <!--    <noReports>false</noReports> -->
 <!-- 	<reportsOnly>false</reportsOnly> -->
-<!-- 	<simulations>foo.Bar,foo.Baz</simulations> -->
+<!-- 	<simulation>foo.Bar</simulation> -->
 <!-- 	<jvmArgs> -->
 <!-- 	    <jvmArg>-DmyExtraParam=foo</jvmArg> -->
 <!-- 	</jvmArgs> -->
