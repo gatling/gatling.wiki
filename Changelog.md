@@ -1,3 +1,19 @@
+## [v1.3.5](https://github.com/excilys/gatling/issues?milestone=28&state=closed) <a href="#wiki-1.3.5" name="1.3.5">#</a>
+
+### Fixes
+* [#799](https://github.com/excilys/gatling/issues/799) Maven: src/test/scala directory missing in projects generated with the archetype
+* [#800](https://github.com/excilys/gatling/issues/800) Core: Fix debig logger in logback.xml
+* [#808](https://github.com/excilys/gatling/issues/808) HTTP: Original ContentType header shouldn't be propagated when redirecting
+* [#813](https://github.com/excilys/gatling/issues/813) HTTP: followRedirect not working properly when Location contains a query
+* [#816](https://github.com/excilys/gatling/issues/816) HTTP: CookieStore not accounting for port number in domain computation
+* [#820](https://github.com/excilys/gatling/issues/820) Core: JsonPath not supporting wildcards
+
+### Features
+* [#765](https://github.com/excilys/gatling/issues/765) and [#814](https://github.com/excilys/gatling/issues/814) HTTP: Print HTTP params in debug
+* [#792](https://github.com/excilys/gatling/issues/792) Core: Make request names dynamic
+* [#817](https://github.com/excilys/gatling/issues/817) HTTP: Authorization header can now be declared as a common header in HttpProtocolConfiguration
+* [#818](https://github.com/excilys/gatling/issues/818) HTTP: Support for non UTF-8 encoded cookies (value containing an "=" character)
+
 ## [v1.3.4](https://github.com/excilys/gatling/issues?milestone=27&state=closed) <a href="#wiki-1.3.4" name="1.3.4">#</a>
 
 ### Fixes
