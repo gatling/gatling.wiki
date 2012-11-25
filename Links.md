@@ -1,5 +1,9 @@
 ## Videos about Gatling:
 
+* YaJUG:
+
+http://www.parleys.com/#st=5&id=3416
+
 * DevoxxFR 2012 Tool In Action (in french):
 
 http://www.devoxx.fr/display/FR12/Realiser+des+tests+de+charges+avec+Gatling
