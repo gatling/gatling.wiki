@@ -5,12 +5,12 @@
 * _January 10th, 2013_ Bordeaux JUG with Stéphane Landelle and François Dussert
 * _December 18th, 2012_ Normandy JUG with Stéphane Landelle
 * _November 27th, 2012_ [Geneva JUG](http://www.eventbrite.fr/event/4830547297?ebtv=C) with Nicolas Rémond
-* _November 12th, 2012_ [Devoxx](http://www.devoxx.com/display/DV12/Blast+your+webapp+with+Gatling) with Stéphane Landelle and Romain Sertelon
-* _Octover 31th, 2012_ [YaJUG](http://www.yajug.org/confluence/pages/viewpage.action?pageId=1672387) with Stéphane Landelle
-* _October 17th, 2012_ [Duchess France](http://www.duchess-france.org/hands-on-gatling) with Stéphane Landelle and Romain Sertelon
 
 ## Passed
 
+* _November 12th, 2012_ [Devoxx](http://www.devoxx.com/display/DV12/Blast+your+webapp+with+Gatling) with Stéphane Landelle and Romain Sertelon
+* _Octover 31th, 2012_ [YaJUG](http://www.yajug.org/confluence/pages/viewpage.action?pageId=1672387) with Stéphane Landelle
+* _October 17th, 2012_ [Duchess France](http://www.duchess-france.org/hands-on-gatling) with Stéphane Landelle and Romain Sertelon
 * _September 13th, 2012_ [JUG Lausanne](http://jugevents.org/jugevents/event/46721) with Nicolas Rémond
 * _April 26th, 2012_ [MixIT](http://www.mix-it.fr/session/25/stresser-son-application-avec-gatling) with Stéphane Landelle and Romain Sertelon
 * _April 19th, 2012_ [DevoxxFR](http://devoxx.com/display/FR12/Realiser+des+tests+de+charges+avec+Gatling) with Stéphane Landelle and Romain Sertelon
