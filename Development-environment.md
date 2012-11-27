@@ -2,10 +2,10 @@ As we chose to push Gatling on Github, it is likely that other people will want 
 
 ## Software Requirements
 
-* Java Development Kit 6 or later.
-* Git 1.7 or later. (really ? ;))
-* Eclipse 3.7 (Indigo) or 3.8 (Juno). Eclipse v4 is not yet supported for Scala IDE
-* Scala IDE plugin. Update Site: http://download.scala-ide.org/releases-29/stable/site
+* Java Development Kit 6.
+* Git 1.7 or later.
+* Eclipse 3.7 (Indigo) or 4.2 (Juno).
+* Scala IDE plugin: http://scala-ide.org You'll have to grab the nighly builds in running on Juno.
 * Maven Integration for Eclipse Plugin : Juno Update Site > Collaboration > m2e
 * Maven Integration for Scala Plugin. Update Site: http://alchim31.free.fr/m2e-scala/update-site
 
