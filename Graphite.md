@@ -43,12 +43,13 @@ In $GATLING_HOME/conf/gatling.conf, be sure to :
 
 ```
 data {
-  writers = [com.excilys.ebi.gatling.core.result.writer.ConsoleDataWriter, com.excilys.ebi.gatling.core.result.writer.FileDataWriter, com.excilys.ebi.gatling.metrics.GraphiteDataWriter]
-  reader = com.excilys.ebi.gatling.charts.result.reader.FileDataReader
+  writers = [console, file, graphite]
+  reader = file
 }
 graphite {
   host = "192.168.56.101"
   port = 2003
+  bucketWidth = 100
 }
 ```
 
