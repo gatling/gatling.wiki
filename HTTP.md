@@ -123,7 +123,7 @@ The following built-in functions are automatically available:
 * requestUrl
 * requestRawUrl
 
-#### `responseInfoExtractor(function: (ExtendedResponse => List[String]))`
+#### `responseInfoExtractor(function: (Response => List[String]))`
 
 The following built-in functions are automatically available:
 
