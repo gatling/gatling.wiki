@@ -10,6 +10,10 @@ http://www.devoxx.fr/display/FR12/Realiser+des+tests+de+charges+avec+Gatling
 
 ## Articles about Gatling:
 
+* [GridInit](http://gridinit.com) announcing Gatling support
+
+http://gridinit.wordpress.com/2012/11/29/announcing-support-for-gatling-on-the-grid/
+
 * Terrence Miao: General Melchett: "Performance isn't a dirty word, Blackadder
 
 http://blog.terrencemiao.com/archives/general-melchett-performance-isnt-a-dirty-word-blackadder
