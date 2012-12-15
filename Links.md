@@ -10,7 +10,7 @@ http://www.devoxx.fr/display/FR12/Realiser+des+tests+de+charges+avec+Gatling
 
 ## Articles about Gatling:
 
-* Jan-Pieter van den Heuvel: An introduction to Gatling
+* Jan-Pieter van den Heuvel, from [Plotprojects](http://www.plotprojects.com/en/index): An introduction to Gatling
 
 http://www.plotprojects.com/en/blog/an-introduction-to-gatling
 
