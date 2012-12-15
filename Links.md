@@ -10,6 +10,14 @@ http://www.devoxx.fr/display/FR12/Realiser+des+tests+de+charges+avec+Gatling
 
 ## Articles about Gatling:
 
+* Jan-Pieter van den Heuvel: An introduction to Gatling
+
+http://www.plotprojects.com/en/blog/an-introduction-to-gatling
+
+* [GridInit](http://gridinit.com) announcing websockets support thanks to Gatling
+
+http://gridinit.wordpress.com/2012/12/12/testing-socket-io-and-websockets-on-the-grid/
+
 * [GridInit](http://gridinit.com) announcing Gatling support
 
 http://gridinit.wordpress.com/2012/11/29/announcing-support-for-gatling-on-the-grid/
