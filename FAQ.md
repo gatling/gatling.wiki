@@ -54,6 +54,12 @@ If you don't care about maintainability but just want to quickly play what you r
 * either set a JVM param `-Dlogback.configurationFile=/path/to/config.xml`
 * or add a `logback-test.xml` or `logback.groovy` to your classpath that will have precedence over the embedded `logback.xml` file
 
+**<a href="#wiki-http-caching" name="http-caching">Q</a>: I don't get the number of HTTP requests I expect?**
+
+Are you sure that some requests are not being cached? Gatling does its best to simulate real users behavior, so HTTP caching is enabled by default.
+
+Depending on your use case, you might either realize that the number of requests is actually perfectly fine, or you might want to [disable caching](https://github.com/excilys/gatling/wiki/HTTP#wiki-caching).
+
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
