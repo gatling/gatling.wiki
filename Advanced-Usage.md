@@ -129,9 +129,9 @@ val otherScn = scenario("Other Scenario Name")
 There you go, you have defined several scenarios in one simulation file. If you try to run this simulation like this, you'll notice that Gatling won't see the difference; indeed, you need to add this scenario to the List of scenarios to be simulated:
 
 ```scala
-List(
-  scn.configure.users(10).ramp(10).protocolConfig(httpConf),
-  otherScn.configure.users(5).ramp(20).protocolConfig(httpConf)
+setUp(
+  scn.users(10).ramp(10).protocolConfig(httpConf),
+  otherScn.users(5).ramp(20).protocolConfig(httpConf)
 )
 ```
 
@@ -140,7 +140,7 @@ List(
 If you want to delay the beginning of a scenario, you can use the method `delay(duration: Int)`:
 
 ```scala
-otherScn.configure.users(5).ramp(20).delay(30).protocolConfig(httpConf)
+otherScn.users(5).ramp(20).delay(30).protocolConfig(httpConf)
 ```
 
 With this configuration `otherScn` will start 30 seconds after `scn`.
@@ -169,13 +169,11 @@ import com.excilys.ebi.gatling.http.Predef._
 import com.excilys.ebi.gatling.jdbc.Predef._
 
 class AdvancedExampleSimulation extends Simulation {
-  def apply = {
-    val urlBase = "http://excilys-bank-web.cloudfoundry.com"
-    val httpConf = httpConfig.baseURL(urlBase)
+  val urlBase = "http://excilys-bank-web.cloudfoundry.com"
+  val httpConf = httpConfig.baseURL(urlBase)
 
-    List(SomeScenario.scn.configure.users(10).ramp(10).protocolConfig(httpConf),
-         SomeOtherScenario.otherScn.configure.users(5).ramp(20).delay(30).protocolConfig(httpConf))
-  }
+  setUp(SomeScenario.scn.users(10).ramp(10).protocolConfig(httpConf),
+        SomeOtherScenario.otherScn.users(5).ramp(20).delay(30).protocolConfig(httpConf))
 }
 ```
 ```scala
