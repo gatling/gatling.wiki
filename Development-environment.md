@@ -31,7 +31,9 @@ As a developer, you'll want to run Gatling from Eclipse, sparing the long proces
 3. In Eclipse, create a new Maven project, from the archetype named `gatling-highcharts-maven-archetype`
 4. The created project should have all the gatling modules as dependencies.
   * If not, enable workspace resolution in the project's Maven configuration.
-5. Now you can run Gatling via two files:
+5. Your project should now have the following structure : 
+![Eclipse project](img/eclipse_archetype.png)
+6. Now you can run Gatling via two files:
   * Engine.scala
   * Recorder.scala
 
