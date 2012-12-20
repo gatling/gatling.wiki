@@ -83,7 +83,6 @@ Of course, declaring at request level a header that's already been defined at pr
 .acceptCharsetHeader("foo")
 .acceptEncodingHeader("foo")
 .acceptLanguageHeader("foo")
-.hostHeader("foo")
 .userAgentHeader("foo")
 ```
 
