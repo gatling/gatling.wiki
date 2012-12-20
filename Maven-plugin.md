@@ -75,7 +75,6 @@ The example below shows the default values.
 <!-- 	</jvmArgs> -->
 <!--    <fork>true</fork>
 <!-- 	<failOnError>true</failOnError> -->
-<!-- 	<runName>The name of my very cool run</runName> -->
 </configuration>
 ```
 
