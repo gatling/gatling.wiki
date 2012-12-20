@@ -5,7 +5,7 @@ Like most XPath implementations, it loads a DOM tree of the document in memory. 
 
 To palliate this, we wrote this plugin using VTD-XML, an XML parsing library that still loads the XML document in memory; but instead of creating the DOM, it creates index, leading to big memory savings.
 
-VTD-XML check plugin is available for download [here](https://github.com/excilys/gatling/downloads).
+VTD-XML check plugin is available for download [here](http://goo.gl/6KdrK).
 
 The VTD-XML binaries can be downloaded [here](http://vtd-xml.sourceforge.net).
 
