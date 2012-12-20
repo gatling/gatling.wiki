@@ -5,6 +5,32 @@
   * New setUp method used to register configured scenarios: `setUp(scn.users(100))`
   * No more `.configure` when configuring a scenario (see example above)
 
+So, a 1.3.X that looked like that : 
+```scala
+class GoogleSimulation extends Simulation {
+  val httpConf = httpConfig.baseURL("http://www.google.com")
+  def apply = {
+    val scn = scenario("Google scenario")
+                .exec(http("Google gatling")
+                  .get("/search")
+                  .queryParam("q", "gatling tool"))
+    List(scn.configure.users(10).ramp(10).protocolConfig(httpConf))  
+  }
+}
+```
+should now be written like that : 
+```scala
+class GoogleSimulation extends Simulation {
+  val httpConf = httpConfig.baseURL("http://www.google.com")
+  val scn = scenario("Google scenario")
+              .exec(http("Google gatling")
+                .get("/search")
+                .queryParam("q", "gatling tool"))
+  setUp(scn.users(10).ramp(10).protocolConfig(httpConf))
+}
+```
+
+
 ## From 1.2.X to 1.3.0 <a href="#wiki-1.3.0" name="wiki-1.3.0">#</a>
 
 * `gatling.conf` file format has changed, beware of not simply replace a 1.3.0 file from a previous 1.2.X settings
