@@ -1,5 +1,3 @@
-Contributed by @nhuray.
-
 Thanks to this plugin, Gatling can be launched when building your project, for example with your favorite CI solution.
 
 ## Set up the repositories <a href="#wiki-repositories" name="repositories">#</a>
@@ -34,21 +32,23 @@ Depending on your maven architecture, you might have to:
 ## Set up the gatling-maven-plugin<a href="#wiki-plugin" name="plugin">#</a>
 
 ```xml
+<dependencies>
+    <dependency>
+        <groupId>com.excilys.ebi.gatling.highcharts</groupId>
+        <artifactId>gatling-charts-highcharts</artifactId>
+        <version>X.Y.Z</version>
+        <scope>test</scope>
+    </dependency>
+<dependencies>
+
 <plugin>
     <groupId>com.excilys.ebi.gatling</groupId>
     <artifactId>gatling-maven-plugin</artifactId>
     <version>X.Y.Z</version>
-    <dependencies>
-        <dependency>
-            <groupId>com.excilys.ebi.gatling.highcharts</groupId>
-            <artifactId>gatling-charts-highcharts</artifactId>
-            <version>X.Y.Z</version>
-        </dependency>
-    </dependencies>
 </plugin>
 ```
 
->Note: as the Highcharts based reports library is developed as a separate project, you are required to provide it to the plugin as a dependency
+>Note: as the Highcharts based reports library is developed as a separate project, you are required to provide it as a dependency.
 
 ## Optional advanced configuration <a href="#wiki-advanced" name="advanced">#</a>
 
@@ -73,6 +73,7 @@ The example below shows the default values.
 <!-- 	<jvmArgs> -->
 <!-- 	    <jvmArg>-DmyExtraParam=foo</jvmArg> -->
 <!-- 	</jvmArgs> -->
+<!--    <fork>true</fork>
 <!-- 	<failOnError>true</failOnError> -->
 <!-- 	<runName>The name of my very cool run</runName> -->
 </configuration>
@@ -82,4 +83,4 @@ See [source code](https://github.com/excilys/gatling/blob/master/gatling-maven-p
 
 ## Sample <a href="#wiki-sample" name="sample">#</a>
 
-See sample project [here](https://github.com/nhuray/gatling-maven-project).
+See sample project [here](https://github.com/excilys/gatling-maven-plugin-demo).
