@@ -26,7 +26,7 @@ val scn = scenario("My Scenario")
   }
   // End of Scenario
   
-List(scn.configure.users(100))
+setUp(scn.users(100))
 ```
 
 At the `End of Scenario` line, the data contained in the session for one user is half predictible:
