@@ -68,27 +68,27 @@ Target the rate of requests per seconds.
 
 * `min` <a href="#wiki-min" name="min">#</a>
 
-Perform the assertion on the minimum of the statistic.
+Check the assertion on the minimum of the statistic.
 
 * `max` <a href="#wiki-max" name="max">#</a>
 
-Perform the assertion on the maximum of the statistic.
+Check the assertion on the maximum of the statistic.
 
 * `mean` <a href="#wiki-mean" name="mean">#</a>
 
-Perform the assertion on the mean of the statistic.
+Check the assertion on the mean of the statistic.
 
 * `stdDev` <a href="#wiki-stddev" name="stddev">#</a>
 
-Perform the assertion on the standard deviation of the statistic.
+Check the assertion on the standard deviation of the statistic.
 
 * `percentile1` <a href="#wiki-percentile1" name="percentile1">#</a>
 
-Perform the assertion on the first percentile of the statistic.
+Check the assertion on the first percentile of the statistic.
 
 * `percentile2` <a href="#wiki-percentile2" name="percentile2">#</a>
 
-Perform the assertion on the second percentile of the statistic.
+Check the assertion on the second percentile of the statistic.
 
 ### Applicable to number of requests (all, failed or successful) <a href="#wiki-transform-number-of-requests" name="transform-number-of-requests">#</a>
 
