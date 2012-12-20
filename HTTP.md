@@ -24,14 +24,14 @@ As you may have seen in the previous example, you can set a base URL. This base 
 val httpConf = httpConfig.baseURL("http://my.website.tld")
 
 val scn = scenario("My Scenario")
-           .exec(
-             http("My Request")
-               .get("/my_path") // Will actually make a request on "http://my.website.tld/my_path"
-           )
-           .exec(
-             http("My Other Request")
-               .get("http://other.website.tld") // Will make a request on "http://other.website.tld"
-           ...
+  .exec(
+    http("My Request")
+    .get("/my_path") // Will actually make a request on "http://my.website.tld/my_path"
+  )
+  .exec(
+    http("My Other Request")
+    .get("http://other.website.tld") // Will make a request on "http://other.website.tld"
+  ...
 
 setUp(scn.protocolConfig(httpConf)...)
 ```
