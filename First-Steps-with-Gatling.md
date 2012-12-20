@@ -188,8 +188,8 @@ The example above produces a POST HTTP request that authenticate the user with i
 The last part of the file contains the simulation definition, this is where you define the load you want to inject to your server, eg:
 
 ```scala
-List(
-    scn.configure.users(1).protocolConfig(httpConf)
+setUp(
+    scn.users(1).protocolConfig(httpConf)
 )
 ```
 
@@ -222,7 +222,7 @@ So, this is great, we can load test our server with... one user! We are going to
 To increase the number of simulated users, all you have to do is to change the configuration of the simulation as follows:
 
 ```scala
-scn.configure.users(10).protocolConfig(httpConf)
+scn.users(10).protocolConfig(httpConf)
 ```
 
 >Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our CloudFoundry instance ;-)
@@ -233,9 +233,9 @@ For more information about Feeders, see the [Feeders reference section](Feeders)
 If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually. Gatling provides the `ramp` option to describe this phenomenon. The value of the ramp indicates in how much time the users must be started:
 
 ```scala
-scn.configure.users(10).ramp(10) // One user every second
-scn.configure.users(10).ramp(20) // One user every two seconds
-scn.configure.users(1000).ramp(100) // One user every 100ms
+scn.users(10).ramp(10) // One user every second
+scn.users(10).ramp(20) // One user every two seconds
+scn.users(1000).ramp(100) // One user every 100ms
 ```
 
 In our scenario, we will set a ramp of 10 seconds.
