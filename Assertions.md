@@ -60,7 +60,7 @@ Target the number of successful requests.
 
 * `requestsPerSec` <a href="#wiki-requests-per-sec" name="requests-per-sec">#</a>
 
-Target the rate of requests per seconds.
+Target the rate of requests per second.
 
 ## Transforming the statistic <a href="#wiki-transform" name="transform">#</a>
 
