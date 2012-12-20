@@ -162,7 +162,7 @@ Assert that the percentage of failed requests for the request named `Index` in t
 assertThat(details("Search").requestsPerSec.greaterThan(100).lessThan(1000))
 ```
 
-Assert that the rate of requests per seconds for the group `Search` is between 10 and 1000. This is the same as :
+Assert that the rate of requests per seconds for the group `Search` is between 100 and 1000. This is the same as :
 
 ```scala
 assertThat(details("Search").requestsPerSec.between(100, 1000))
