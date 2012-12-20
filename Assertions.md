@@ -17,7 +17,7 @@ The API provides a dedicated DSL for chaining the following steps :
 
 1. defining the scope of the assertion
 2. selecting the statistic
-3. transforming
+3. selecting the metric
 4. defining the condition
 
 All the assertions are evaluated after running the simulation. If at least one assertion fails, the simulation fails.
@@ -62,39 +62,39 @@ Target the number of successful requests.
 
 Target the rate of requests per second.
 
-## Transforming the statistic <a href="#wiki-transform" name="transform">#</a>
+## Selecting the metric <a href="#wiki-select-metric" name="select-metric">#</a>
 
 ### Applicable to response time <a href="#wiki-transform-response-time" name="transform-response-time">#</a>
 
 * `min` <a href="#wiki-min" name="min">#</a>
 
-Check the assertion on the minimum of the statistic.
+Perform the assertion on the minimum of the statistic.
 
 * `max` <a href="#wiki-max" name="max">#</a>
 
-Check the assertion on the maximum of the statistic.
+Perform the assertion on the maximum of the statistic.
 
 * `mean` <a href="#wiki-mean" name="mean">#</a>
 
-Check the assertion on the mean of the statistic.
+Perform the assertion on the mean of the statistic.
 
 * `stdDev` <a href="#wiki-stddev" name="stddev">#</a>
 
-Check the assertion on the standard deviation of the statistic.
+Perform the assertion on the standard deviation of the statistic.
 
 * `percentile1` <a href="#wiki-percentile1" name="percentile1">#</a>
 
-Check the assertion on the first percentile of the statistic.
+Perform the assertion on the first percentile of the statistic.
 
 * `percentile2` <a href="#wiki-percentile2" name="percentile2">#</a>
 
-Check the assertion on the second percentile of the statistic.
+Perform the assertion on the second percentile of the statistic.
 
 ### Applicable to number of requests (all, failed or successful) <a href="#wiki-transform-number-of-requests" name="transform-number-of-requests">#</a>
 
 * `percent` <a href="#wiki-percent" name="percent">#</a>
 
-Transform the value to a percentage between 0 and 100.
+Use the value as a percentage between 0 and 100.
 
 * `count` <a href="#wiki-count" name="count">#</a>
 
