@@ -11,7 +11,7 @@ assertThat(
 )
 ```
 
-This method takes as many assertions as you need.
+This method takes as many assertions as you like.
 
 The API provides a dedicated DSL for chaining th following steps :
 
