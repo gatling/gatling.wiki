@@ -302,10 +302,6 @@ http("Template Body").post("my.post.uri")
 
 >Note: Instead of `"myValue"`, you can use ELs to insert session values in your template: `Map("value" -> "${mySessionKey}")`
 
-#### byteArrayBody (byteArray : () => Array[Byte]) _(deprecated, will be removed in 1.4.0)_<a href="#wiki-byteArray-body" name="byteArray-body">#</a>
-
-Similar to `byteArrayBody (byteArray : (Session) => Array[Byte])` (see below), except it doesn't take a Session input.
-
 #### byteArrayBody (byteArray : (Session) => Array[Byte]) _(since 1.3.0) _ <a href="#wiki-byteArray-sessionbody" name="byteArray-sessionbody">#</a>
 
 This one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/4345254).
