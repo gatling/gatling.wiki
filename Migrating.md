@@ -2,7 +2,7 @@
 
 * Simulation classes format has changed:
   * No more apply method that has to return a List
-  * New setUp method used to register configured scenarios: `setUp(scn.users(100))``
+  * New setUp method used to register configured scenarios: `setUp(scn.users(100))`
   * No more `.configure` when configuring a scenario (see example above)
 
 ## From 1.2.X to 1.3.0 <a href="#wiki-1.3.0" name="wiki-1.3.0">#</a>
