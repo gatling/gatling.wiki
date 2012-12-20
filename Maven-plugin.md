@@ -56,11 +56,11 @@ The example below shows the default values.
 
 ```xml
 <configuration>
-    <configFile>src/main/resources/gatling.conf</configFile>
-    <dataFolder>src/main/resources/data</dataFolder>
-    <resultsFolder>target/gatling</resultsFolder>
-    <requestBodiesFolder>src/main/resources/request-bodies</requestBodiesFolder>
-    <simulationsFolder>src/main/resources/simulations</simulationsFolder>
+    <configDir>src/test/resources</configDir>
+    <dataFolder>src/test/resources/data</dataFolder>
+    <resultsFolder>target/gatling/results</resultsFolder>
+    <requestBodiesFolder>src/test/resources/request-bodies</requestBodiesFolder>
+    <simulationsFolder>src/test/scala</simulationsFolder>
     <includes>
         <include>**/*.scala</include>
     </includes>
