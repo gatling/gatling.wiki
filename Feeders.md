@@ -10,7 +10,7 @@ If you want to simulate 100 users, each with its own credentials for example, yo
 
 A Feeder is an object **shared amongst users** that will inject data into a given user's Session every time it reaches a feed method call.
 
-Technically speaking, it's an Iterator[Map[String, String]], meaning that the component created by the feed method will poll Map[String, String] records and inject its content. 
+Technically speaking, it's an Iterator[Map[String, Any]], meaning that the component created by the feed method will poll Map[String, Any] records and inject its content. 
 
 Depending on where you place the `feed` method, the data injected in the session won't be the same. Imagine the following scenario extract:
 
@@ -38,7 +38,7 @@ At the `End of Scenario` line, the data contained in the session for one user is
 
 ## Data Sources
 
-Data Sources are basically Array[Map[String, String]].
+Data Sources are basically Array[Map[String, Any]].
 
 Map keys are the names of the attributes once a record has been pushed in a user's Session.
 
@@ -176,7 +176,7 @@ csv("user_credentials.csv").concurrentQueue
 
 ## Custom Feeders <a href="#wiki-custom" name="custom">#</a>
 
-Feeder is a simple abstract class with one signe method called `next` that return a Map[String, String] of key/values.
+Feeder is a simple abstract class with one signe method called `next` that return a Map[String, Any] of key/values.
 
 The example below reuses the Gatling built-ins from a static Data Source.
 
@@ -201,7 +201,7 @@ val myCustomFeeder = new Feeder {
   // always return true as this feeder can be polled infinitively
   override def hasNext = true
 
-  override def next: Map[String, String] = {
+  override def next: Map[String, Any] = {
     val email = scala.math.abs(java.util.UUID.randomUUID.getMostSignificantBits) + "_gatling@dontsend.com"
     val year = randInt(1945, 1994)
     val month = randInt(1, 12)
