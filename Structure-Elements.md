@@ -243,3 +243,13 @@ Quite similar to `tryMax`, but without looping on failure.
 ```
 
 Make the user exit the scenario from this point if it previously had an error.
+
+## group _(since 1.4.0)_ <a href="#wiki-group" name="group">#</a>
+
+```scala
+.group(groupName) {
+	myChain
+}
+```
+
+Create group of requests to modelize process or requests in a same page. Groups can be imbricated into another.
