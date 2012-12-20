@@ -30,6 +30,7 @@
     * [[Feeders]]
     * [[Checks]]
     * [[HTTP]]
+    * [[Assertions]]
     * [[Recorder]]
     * [[Reports]]
   * Cookbooks
