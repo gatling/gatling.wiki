@@ -13,9 +13,7 @@ As every protocol in Gatling, the HTTP protocol can be configured for a scenario
 ```scala
 val httpConf = httpConfig.baseURL("http://my.website.tld")
 ...
-List(
-  scn.configure.protocolConfig(httpConf)
-)
+setUp(scn.protocolConfig(httpConf))
 ```
 
 ### Base URL <a href="#wiki-base-url" name="base-url">#</a>
@@ -35,9 +33,7 @@ val scn = scenario("My Scenario")
                .get("http://other.website.tld") // Will make a request on "http://other.website.tld"
            ...
 
-List(
-  scn.configure.protocolConfig(httpConf)...
-)
+setUp(scn.protocolConfig(httpConf)...)
 ```
 
 #### Stressing several servers with client based load balancing _(since 1.3.0)_
@@ -74,7 +70,7 @@ To disable this feature, just add `.disableFollowRedirect` to an HTTP Protocol C
 ```scala
 val httpConf = httpConfig.disableFollowRedirect
 
-List(scn.configure.users(600).ramp(200).protocolConfig(httpConf))
+setUp(scn.users(600).ramp(200).protocolConfig(httpConf))
 ```
 
 ### Common Headers _(since 1.2.0)_ <a href="#wiki-common-headers" name="common-headers">#</a>
