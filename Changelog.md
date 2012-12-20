@@ -4,10 +4,6 @@
 * [#844](https://github.com/excilys/gatling/issues/844) Charts: Handle parentheses in request names
 * [#846](https://github.com/excilys/gatling/issues/846) Core: Fix possible NPE in FileDataWriter.sanitize
 * [#866](https://github.com/excilys/gatling/issues/866) [#867](https://github.com/excilys/gatling/issues/867) Charts: Fix stats.tsv file header, thanks to @caps (Pete Capra)
-* [#](https://github.com/excilys/gatling/issues/)
-* [#](https://github.com/excilys/gatling/issues/)
-* [#](https://github.com/excilys/gatling/issues/)
-* [#](https://github.com/excilys/gatling/issues/)
 
 ### Features
 * [#170](https://github.com/excilys/gatling/issues/170) [#322](https://github.com/excilys/gatling/issues/322) Charts: New API for grouping requests
