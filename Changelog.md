@@ -1,3 +1,42 @@
+## [v1.4.0](https://github.com/excilys/gatling/issues?milestone=22&state=closed) <a href="#wiki-1.4.0" name="1.4.0">#</a>
+
+### Fixes
+* [#844](https://github.com/excilys/gatling/issues/844) Charts: Handle parentheses in request names
+* [#846](https://github.com/excilys/gatling/issues/846) Core: Fix possible NPE in FileDataWriter.sanitize
+* [#866](https://github.com/excilys/gatling/issues/866) [#867](https://github.com/excilys/gatling/issues/867) Charts: Fix stats.tsv file header, thanks to @caps (Pete Capra)
+* [#](https://github.com/excilys/gatling/issues/)
+* [#](https://github.com/excilys/gatling/issues/)
+* [#](https://github.com/excilys/gatling/issues/)
+* [#](https://github.com/excilys/gatling/issues/)
+
+### Features
+* [#170](https://github.com/excilys/gatling/issues/170) [#322](https://github.com/excilys/gatling/issues/322) Charts: New API for grouping requests
+* [#560](https://github.com/excilys/gatling/issues/560) Core: New API for acceptance criteria
+* [#594](https://github.com/excilys/gatling/issues/594) Maven: New Jenkins plugin
+* [#772](https://github.com/excilys/gatling/issues/772) Charts: Reorganize description
+* [#782](https://github.com/excilys/gatling/issues/782) Core: 1.3.X deprecated APIs removed
+* [#788](https://github.com/excilys/gatling/issues/788) [#810](https://github.com/excilys/gatling/issues/810) Core: Jackson fully configurable through gatling.conf
+* [#802](https://github.com/excilys/gatling/issues/802) HTTP: Host header doesn't have to be specified as AHC computes it
+* [#829](https://github.com/excilys/gatling/issues/829) Core: Feeder is now Iterator[Map[String, T]]
+* [#832](https://github.com/excilys/gatling/issues/832) Charts: Upgrade jQuery 1.8.3
+* [#838](https://github.com/excilys/gatling/issues/838) [#840](https://github.com/excilys/gatling/issues/840) Core: Breaking change in Simulation structure: remove apply and configure, introduce setUp
+* [#839](https://github.com/excilys/gatling/issues/839) Maven: maven plugin now use src/test/scala and src/test/resources folders
+* [#841](https://github.com/excilys/gatling/issues/841) Core: New `.size` EL function
+* [#847](https://github.com/excilys/gatling/issues/847) Core: Make extraResponseInfoExtractor take an ExtendedResponse
+* [#848](https://github.com/excilys/gatling/issues/848) [#879](https://github.com/excilys/gatling/issues/879) HTTP: Better tracing/debugging of requests and responses
+* [#849](https://github.com/excilys/gatling/issues/849) HTTP: Upgrade Netty 3.6.0.Final
+* [#857](https://github.com/excilys/gatling/issues/857) Core: Stop engine nicely instead of System.exit on feeder starvation
+* [#860](https://github.com/excilys/gatling/issues/860) Core: Upgrade Logback 1.0.9
+* [#861](https://github.com/excilys/gatling/issues/861) Core: Upgrade Jackson 2.1.2
+* [#864](https://github.com/excilys/gatling/issues/864) [#872](https://github.com/excilys/gatling/issues/872) Maven: maven-gatling-plugin refactoring
+* [#870](https://github.com/excilys/gatling/issues/870) HTTP: Make fileBody dynamic
+* [#874](https://github.com/excilys/gatling/issues/874) Core: Fix Zinc when Gatling path contains special characters
+* [#876](https://github.com/excilys/gatling/issues/876) App: Rename deb package name into gatling-tool
+* [#877](https://github.com/excilys/gatling/issues/877) HTTP: Upgrade AHC 1.7.9, fix bug when no headers
+* [#880](https://github.com/excilys/gatling/issues/880) Charts: Upgrade Highcharts 2.3.5 and Highstock 1.2.5
+
+>_Note_: This release introduce a breaking change in the Simulation classes format. Deprecated methods in 1.3.X have been removed. See [migration guide](https://github.com/excilys/gatling/wiki/Migrating#wiki-1.4.0)
+
 ## [v1.3.5](https://github.com/excilys/gatling/issues?milestone=28&state=closed) <a href="#wiki-1.3.5" name="1.3.5">#</a>
 
 ### Fixes
