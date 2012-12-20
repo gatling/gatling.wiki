@@ -34,23 +34,21 @@ import akka.util.duration._
 import bootstrap._
 
 class SimulationWithFollowRedirect extends Simulation { (3)
-
-  def apply = { (4)
-    // your code starts here
-    val scn = scenario("My scenario")
-              .exec(http("My Page").get("http://mywebsite.com/page.html")) (5)
-    List(scn.configure.users(10)) (6)
-    // your code ends here
-  }
+  // your code starts here
+  val scn = scenario("My scenario")
+            .exec(http("My Page")
+              .get("http://mywebsite.com/page.html")) (4)
+  
+  setUp(scn.users(10)) (5)
+  // your code ends here
 }
 ```
 
 1. the optional package
 2. the required imports
 3. the class declaration. Note that your simulation extends Simulation
-4. the `apply` method definition. `def` is the keyword for defining a method.
-5. your scenario definition. `val`is the keyword for defining a non-re-assignable value
-6. the list of the configured scenario returned by the apply method. Note that in Scala, you can omit the `return` keywork for the last instruction of the method.
+4. your scenario definition. `val`is the keyword for defining a non-re-assignable value
+5. the list of the scenarios declared in the class.
 
 ## The application under test <a href="#wiki-app-under-test" name="app-under-test">#</a>
 
