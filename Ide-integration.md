@@ -38,7 +38,7 @@ This repository hosts Gatling binaries and all the required dependencies that ar
 
 Simply launch the `Recorder` Scala class located in the default package.
 
-Simulations are generated in the `src/main/scala` directory (you might have to refresh your project).
+Simulations are generated in the `src/test/scala` directory (you might have to refresh your project).
 
 ## Running the Engine <a href="#wiki-engine" name="engine">#</a>
 
