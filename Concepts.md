@@ -55,10 +55,10 @@ val stdUser = scenario("Standard User")...
 val admUser = scenario("Admin User")...
 val advUser = scenario("Advanced User")...
 
-List(
-  stdUser.configure.users(2000).ramp(60),
-  admUser.configure.users(5).ramp(400).delay(60),
-  advUser.configure.users(500).ramp(200)
+setUp(
+  stdUser.users(2000).ramp(60),
+  admUser.users(5).ramp(400).delay(60),
+  advUser.users(500).ramp(200)
 )
 ```
 
