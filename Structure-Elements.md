@@ -252,4 +252,4 @@ Make the user exit the scenario from this point if it previously had an error.
 }
 ```
 
-Create group of requests to modelize process or requests in a same page. Groups can be imbricated into another.
+Create group of requests to model process or requests in a same page. Groups can be imbricated into another.
