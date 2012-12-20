@@ -313,7 +313,7 @@ Similar to `byteArrayBody (byteArray : (Session) => Array[Byte])` (see below), e
 
 #### byteArrayBody (byteArray : (Session) => Array[Byte]) _(since 1.3.0) _ <a href="#wiki-byteArray-sessionbody" name="byteArray-sessionbody">#</a>
 
-This one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/2888208).
+This one allows for injection of a byte array body in the http request during a simulation. The method accepts a callback function that returns an Array[Byte]. It is useful for testing APIs that accept binary data (i.e protocol buffers) and you want to generate the data dynamically in memory on the fly. An example simulation where the binary data was loaded beforehand in Redis can be viewed [here](https://gist.github.com/4345254).
 
 ### POST Parameters <a href="#wiki-post-parameters" name="post-parameters">#</a>
 POST requests can have parameters defined in their body. This is typically used for form submission, where all the values are stored as POST parameters in the body of the request.
