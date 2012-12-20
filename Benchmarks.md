@@ -71,4 +71,4 @@ See for yourself!
 JMeter 2.8
 
 ![Gatling](img/benchmark-gatling-transactions.png)
-Gatling 3.1.2 
+Gatling 1.3.2 
