@@ -1,5 +1,8 @@
 ## From 1.3.X to 1.4.0 <a href="#wiki-1.4.0" name="wiki-1.4.0">#</a>
 
+* Maven plugin has been rewritten :
+  * gatling-charts-highcharts is now a project dependency instead of a plugin dependency
+  * Maven plugin supports both fork (fork a new JVM to execute Gatling) and in-process (execute Gatling in the same process as Maven) execution modes
 * Simulation classes format has changed:
   * No more apply method that has to return a List
   * New setUp method used to register configured scenarios: `setUp(scn.users(100))`
@@ -29,8 +32,7 @@ class GoogleSimulation extends Simulation {
   setUp(scn.users(10).ramp(10).protocolConfig(httpConf))
 }
 ```
-
-
+ 
 ## From 1.2.X to 1.3.0 <a href="#wiki-1.3.0" name="wiki-1.3.0">#</a>
 
 * `gatling.conf` file format has changed, beware of not simply replace a 1.3.0 file from a previous 1.2.X settings
