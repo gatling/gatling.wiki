@@ -13,7 +13,7 @@ assertThat(
 
 This method takes as many assertions as you like.
 
-The API provides a dedicated DSL for chaining th following steps :
+The API provides a dedicated DSL for chaining the following steps :
 
 1. defining the scope of the assertion
 2. selecting the statistic
