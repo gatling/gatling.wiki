@@ -5,7 +5,7 @@
   * New setUp method used to register configured scenarios: `setUp(scn.users(100))`
   * No more `.configure` when configuring a scenario (see example above)
 
-So, a 1.3.X that looked like that : 
+So, a 1.3.X simulation that looked like this one : 
 ```scala
 class GoogleSimulation extends Simulation {
   val httpConf = httpConfig.baseURL("http://www.google.com")
