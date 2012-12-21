@@ -2,11 +2,11 @@ Thanks to this plugin, you can track a Gatling simulation launched by the Maven 
 
 ## Getting Gatling Jenkins plugin <a href="#wiki-download" name="download">#</a>
 
-You can get Gatling Jenkins plugin as a `.hpi` file [here](http://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/gatling/1.0.0/gatling-1.0.0.hpi).
+Gatling Jenkins plugin is available in Jenkins plugin manager.
+
+You can also get Gatling Jenkins plugin as a `.hpi` file [here](http://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/gatling/1.0.0/gatling-1.0.0.hpi).
 
 Source code is hosted in a dedicated project: [gatling-plugin](https://github.com/jenkinsci/gatling-plugin).
-
-Jenkins plugin will soon be available in Jenkins plugin manager.
 
 ## Installing Gatling Jenkins plugin in Jenkins <a href="#wiki-installation" name="installation">#</a>
 
