@@ -123,19 +123,18 @@ To add a tag, fill in the text field provided and press the `Add` button. After 
 
 >**Example:** `TAG | my tag`
 
-### Secured hosts requiring acceptance of a certificate
-
-The window lists all the hosts that might require accepting a certificate.
-
-The browser will automatically prompt asking for accepting the certificate for the main url. However, it won't for the resources loaded in the page, such as images hosted on a external CDN.
-
-In this case, you have to copy and go to this url so that the browser can prompt for accepting the certificate. You then have to restart recording from scratch.
-
 ### Clear
 The `Clear` button removes all logged events. It allows you to restart the recording from scratch.
 
 ### Stop
 When you have finished recording your scenario, press the `Stop` button to save it in the different formats defined in the configuration.
+
+## A word about recording over HTTPS  <a href="#wiki-https" name="https">#</a>
+
+The recorder ships its own auto signed certificate. 
+
+* If the browser hasn't already registered a certificate for this domain, it will automatically prompt asking for accepting Gatling's certificate. Note that browsers only do so for the certificate of the main url, note for the resources loaded in the page, such as images hosted on a secured external CDN. If you have such resources, you'll have to first browse manually to these other domains in order to accept Gatling's certificate for them. Gatling will list all secure domains that you browse in order to help you register certificates (note that it can't tell apart already accepted certificates, and to be accepted ones).
+* If the browser has already registered a validated certificate for this domain, the browser will detect Gatling as a security breach (well, that's what man-in-the-middle softwares are usually about) and will refuse to load the page. If so, you have to remove the trusted certificate from you your browser's keystore.
 
 ## Command Line Options
 For those who prefer the command line, command line options can be passed to the gatling-recorder:
