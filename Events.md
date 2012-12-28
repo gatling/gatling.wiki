@@ -2,7 +2,7 @@
 
 * _March 4th, 2013_ [Alpes](http://www.alpesjug.org) [JUG](https://www.google.com/calendar/render?eid=MzZuczRhbHVqb203cG10dHQ2ZjVzaXFuMGMgM2VhcGgyZmR1M2xyMWVxdXBuNmxhNWpxZGtAZw&ctz=Europe/Paris&sf=true&output=xml) with Stéphane Landelle
 * _February 12th, 2013_ Ch'ti JUG with Stéphane Landelle
-* _January 10th, 2013_ Bordeaux JUG with Stéphane Landelle and François Dussert
+* _January 10th, 2013_ [Bordeaux JUG](http://www.bordeauxjug.org/20130110_Gatling) with Stéphane Landelle and François Dussert
 
 ## Passed
 
