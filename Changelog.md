@@ -1,3 +1,17 @@
+## [v1.4.1](https://github.com/excilys/gatling/issues?milestone=29&state=closed) <a href="#wiki-1.4.1" name="1.4.1">#</a>
+
+### Fixes
+
+* [#882](https://github.com/excilys/gatling/issues/882) Core: Possible SOE when too many requests
+* [#884](https://github.com/excilys/gatling/issues/884) Recorder: Not working with HTTPS
+* [#886](https://github.com/excilys/gatling/issues/886) Charts: wrong statistics for groups
+* [#893](https://github.com/excilys/gatling/issues/893) Maven: reportsOnly not work with maven plugin
+
+### Features
+* [#889](https://github.com/excilys/gatling/issues/889) Core: Upgrade Scala 2.9.3-RC1
+* [#892](https://github.com/excilys/gatling/issues/892) Core: Upgrade Akka 2.0.5
+* [#894](https://github.com/excilys/gatling/issues/894) HTTP: Upgrade Netty 3.6.1
+
 ## [v1.4.0](https://github.com/excilys/gatling/issues?milestone=22&state=closed) <a href="#wiki-1.4.0" name="1.4.0">#</a>
 
 ### Fixes
