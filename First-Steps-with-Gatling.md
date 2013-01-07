@@ -32,6 +32,7 @@ import com.excilys.ebi.gatling.jdbc.Predef._
 import Headers._
 import akka.util.duration._
 import bootstrap._
+import assertions._
 
 class SimulationWithFollowRedirect extends Simulation { (3)
   // your code starts here
