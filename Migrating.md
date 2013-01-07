@@ -3,7 +3,7 @@
 * Maven plugin has been rewritten :
   * gatling-charts-highcharts is now a project dependency instead of a plugin dependency
   * Maven plugin supports both fork (fork a new JVM to execute Gatling) and in-process (execute Gatling in the same process as Maven) execution modes
-* `Host` header is now automatically computed, so `.hostHeader` method on HttpProtocolConfiguration has been removed.
+* `Host` HTTP header is now automatically computed, so `.hostHeader` method on HttpProtocolConfiguration has been removed.
 * Simulation classes format has changed:
   * No more apply method that has to return a List
   * New setUp method used to register configured scenarios: `setUp(scn.users(100))`
