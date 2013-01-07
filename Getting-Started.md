@@ -36,7 +36,7 @@ You could also have to increase your [ephemeral port range](http://www.ncftp.com
 
 ## A word on encoding <a href="#wiki-encoding" name="encoding">#</a>
 
-Gatling uses by defaults **UTF-8**. If you want to sue a different one, you have to:
+Gatling uses by default **UTF-8**. If you want to use a different one, you have to:
 
 * select the proper encoding in the Recorder
 * configure the proper encoding in the `gatling.conf` file. This is the one that will be used for compiling your simulations and building your requests.
