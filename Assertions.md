@@ -54,7 +54,7 @@ Target the number of requests.
 
 Target the number of failed requests.
 
-* `succesfulRequests` <a href="#wiki-successful-requests" name="successful-requests">#</a>
+* `successfulRequests` <a href="#wiki-successful-requests" name="successful-requests">#</a>
 
 Target the number of successful requests.
 
