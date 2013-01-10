@@ -120,7 +120,7 @@ Check that the value of the statistic is between two thresholds.
 
 Check that the value of the statistic is equal to the given value.
 
-* `in(range)` <a href="#wiki-in" name="in">#</a>
+* `in(sequence)` <a href="#wiki-in" name="in">#</a>
 
 Check that the value of statistic is in a sequence.
 
