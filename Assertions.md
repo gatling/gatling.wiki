@@ -98,7 +98,7 @@ Use the value as a percentage between 0 and 100.
 
 * `count` <a href="#wiki-count" name="count">#</a>
 
-Check the assertion directly on the count of requests.
+Perform the assertion directly on the count of requests.
 
 ## Condition <a href="#wiki-condition" name="condition">#</a>
 
