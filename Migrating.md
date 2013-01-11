@@ -33,6 +33,9 @@ class GoogleSimulation extends Simulation {
   setUp(scn.users(10).ramp(10).protocolConfig(httpConf))
 }
 ```
+* In order to use the new Assertions API, you need to add the following import :
+
+`import assertions._`
  
 ## From 1.2.X to 1.3.0 <a href="#wiki-1.3.0" name="wiki-1.3.0">#</a>
 
@@ -80,7 +83,7 @@ asLongAs(condition) {
 
 * `chain.` usage has been deprecated and will be removed in 1.4.0. You can now directly bootstrap.
 
-In order to to do, you have to add the following line in existing simulations:
+In order to do so, you have to add the following line in existing simulations:
 
 `import boostrap._`
 
