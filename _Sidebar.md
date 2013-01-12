@@ -1,8 +1,8 @@
-### 01/03/2013 Gatling 1.4.1 is out
+# 01/03/2013 Gatling 1.4.1 is out
 
-## [[Downloads]]
+# [[Downloads]]
 
-### General Information
+# General Information
   * [[Introduction]]
   * [[Underlying Technologies]]
   * [[Concepts]]
@@ -17,7 +17,7 @@
   * [[Events]]
   * [[Links]]
 
-### User Documentation
+# User Documentation
   * [**DSL Cheat Sheet**](http://gatling-tool.org/cheat-sheet)
   * Tutorial
     * [[Getting Started]]
@@ -46,7 +46,7 @@
     * [[Debian Package]]
     * [[Third Parties]]
 
-### Developing Gatling
+# Developing Gatling
 
   * General information
     * [[Development Environment]]
