@@ -1,6 +1,7 @@
 ## 01/03/2013 Gatling 1.4.1 is out
 
 ## [[Downloads]]
+## [**DSL Cheat Sheet**](http://gatling-tool.org/cheat-sheet)
 
 ## General Information
   * [[Introduction]]
@@ -18,7 +19,6 @@
   * [[Links]]
 
 ## User Documentation
-  * [**DSL Cheat Sheet**](http://gatling-tool.org/cheat-sheet)
   * Tutorial
     * [[Getting Started]]
     * [[First Steps with Gatling]]
