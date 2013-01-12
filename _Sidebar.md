@@ -2,7 +2,6 @@
 
 ## [[Downloads]]
 
-## Contents
 ### General Information
   * [[Introduction]]
   * [[Underlying Technologies]]
