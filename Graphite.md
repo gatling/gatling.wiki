@@ -52,9 +52,36 @@ graphite {
   bucketWidth = 100
 }
 ```
+### Metrics
 
-### Requests
+Two types of metrics are provided by Gatling  : 
+ * Users metrics
+ * Requests metrics
 
+### User metrics
+Users metrics give you, for each scenario of your simulation (or all scenarios using _allUsers_) :
+ * _waiting_ : # of users waiting to start the scenario
+ * _active_ : # of users currently running the scenario
+ * _done_ : # of users who have completed the scenario
+
+The metric path for users metrics is _gatling.scenarioName.users.category_, where : 
+ * __scenarioName__ is the name of your scenario
+ * __metric__ is one of the metrics described above
+
+### Request metrics
+
+Requests metrics give you, for each request (or all requests using _allRequests_) and by status (OK, KO and both) :
+ * _count_ : requests/sec
+ * _min_ and _max_ : Min and Max response time for the request
+ * _percentilesXX_ :  First and second percentiles, as defined in gatling.conf (defaults are 95th and 99th percentiles)
+
+The metric path for requests metrics is _gatling.scenarioName.requestName.status.metric_, where : 
+ * __scenarioName__ is the name of your scenario
+ * __requestName__ is the name of your request
+ * __status__ is either _ok_ (for successful requests), _ko_ (for failed requests) or _all_ (for both successful and failed requests)
+ * __metric__ is one of the metrics described above
+
+### Examples
 All the following charts have been done with this line mode : `Graph Options\Line Mode\Connected Line`
 
 Graphing the `.max` is usally a good start to monitor a given request.
