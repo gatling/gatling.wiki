@@ -1,3 +1,13 @@
+
+## [v1.4.2](https://github.com/excilys/gatling/issues?milestone=30&state=closed) <a href="#wiki-1.4.2" name="1.4.2">#</a>
+
+### Fixes
+
+* [#881](https://github.com/excilys/gatling/issues/881) and [#910](https://github.com/excilys/gatling/issues/910) Core: Fix Zinc incremental compiler NPE
+* [#898](https://github.com/excilys/gatling/issues/898) Charts: invalid group OK/KO stats
+* [#899](https://github.com/excilys/gatling/issues/899) HTTP: Cookies are not propagated from HTTP to HTTPS
+* [#907](https://github.com/excilys/gatling/issues/907) JDBC: JdbcFeeder SQLException with Oracle
+
 ## [v1.4.1](https://github.com/excilys/gatling/issues?milestone=29&state=closed) <a href="#wiki-1.4.1" name="1.4.1">#</a>
 
 ### Fixes
