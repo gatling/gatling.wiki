@@ -2,17 +2,22 @@
 
 * Devoxx 2012 Tool in Action:
 
-http://www.devoxx.com/display/DV12/Blast+your+webapp+with+Gatling
+  * http://www.devoxx.com/display/DV12/Blast+your+webapp+with+Gatling
+  * http://parleys.com/#st=5&id=3542
+  * Slides: http://www.slideshare.net/slandelle/gatling-tool-in-action-at-devoxx-2012
 
-http://parleys.com/#st=5&id=3542
+* YaJUG (in french):
 
-* YaJUG:
+  * http://www.parleys.com/#st=5&id=3416
 
-http://www.parleys.com/#st=5&id=3416
+* Lausanne JUG (in french):
+  * http://parleys.com/#st=5&id=3665&sl=0
 
 * DevoxxFR 2012 Tool in Action (in french):
 
-http://www.devoxx.fr/display/FR12/Realiser+des+tests+de+charges+avec+Gatling
+  * http://www.devoxx.fr/display/FR12/Realiser+des+tests+de+charges+avec+Gatling
+  * http://parleys.com/#st=5&id=3317
+  * Slides: http://www.slideshare.net/slandelle/gatling-devoxxfr-2012-12715696
 
 ## Articles about Gatling:
 
