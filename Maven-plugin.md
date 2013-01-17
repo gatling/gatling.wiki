@@ -80,6 +80,10 @@ The example below shows the default values.
 
 See [source code](https://github.com/excilys/gatling/blob/master/gatling-maven-plugin/src/main/java/com/excilys/ebi/gatling/mojo/GatlingMojo.java) for more documentation. 
 
+## Override the logback.xml file
+
+You can either have a `logback-test.xml` that has precedence over the embedded `logback.xml` file, or add a JVM option `-Dlogback.configurationFile=myFilePath`.
+
 ## Sample <a href="#wiki-sample" name="sample">#</a>
 
 See sample project [here](https://github.com/excilys/gatling-maven-plugin-demo).
