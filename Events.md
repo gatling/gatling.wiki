@@ -1,7 +1,8 @@
 ## Upcoming
 
-* _March 4th, 2013_ [Alpes](http://www.alpesjug.org) [JUG](https://www.google.com/calendar/render?eid=MzZuczRhbHVqb203cG10dHQ2ZjVzaXFuMGMgM2VhcGgyZmR1M2xyMWVxdXBuNmxhNWpxZGtAZw&ctz=Europe/Paris&sf=true&output=xml) with Stéphane Landelle
 * _February 12th, 2013_ Ch'ti JUG with Stéphane Landelle
+* _March 4th, 2013_ [Alpes](http://www.alpesjug.org) [JUG](https://www.google.com/calendar/render?eid=MzZuczRhbHVqb203cG10dHQ2ZjVzaXFuMGMgM2VhcGgyZmR1M2xyMWVxdXBuNmxhNWpxZGtAZw&ctz=Europe/Paris&sf=true&output=xml) with Stéphane Landelle
+* _May 16th, 2013_ MarsJUG with Stéphane Landelle and Romain Sertelon
 
 ## Passed
 
