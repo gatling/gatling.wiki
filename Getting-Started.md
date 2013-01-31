@@ -4,8 +4,6 @@ In this quick start guide, you'll follow the minimal steps to have Gatling up an
 
 You can get Gatling **bundles** as a `.tar.gz` or `.zip` file [here](Downloads).
 
->**Warning**: Don't get confused, the Github buttons `Download as zip` and `Download as tar.gz` are for downloading the sources! To download the binaries, use the links below them.
-
 ## Requirements <a href="#wiki-requirements" name="requirements">#</a>
 
 Gatling is compiled and tested with JDK6.
