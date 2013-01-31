@@ -20,7 +20,7 @@ A scenario represents a typical user's behavior, for example, in an e-commerce a
 This is a functional scenario, understandable by anyone. There can be as many scenarios as different use cases of the application. We can also imagine the use of a product comparator or an admin panel; each use case can be described as a scenario.
 
 ### Scenarios in Gatling
-In Gatling, scenarios are represented as easy-to-maintain scripts in conjunction with a [DSL](DSL-Reference) ([Domain Specific Language](http://en.wikipedia.org/wiki/Domain-specific_language)). This allows fast writing of scenarios and easy understanding of existing scenarios. Here is a simple example of scenario written for Gatling:
+In Gatling, scenarios are represented as easy-to-maintain scripts in conjunction with a DSL ([Domain Specific Language](http://en.wikipedia.org/wiki/Domain-specific_language)). This allows fast writing of scenarios and easy understanding of existing scenarios. Here is a simple example of scenario written for Gatling:
 
 ```scala
     scenario("Standard User")
