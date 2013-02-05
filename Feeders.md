@@ -22,7 +22,7 @@ val scn = scenario("My Scenario")
   .feed(userCredentials)
   .repeat(20) {
       feed(recordsInformation)
-      .http( ...)
+      .exec( ...)
   }
   // End of Scenario
   
