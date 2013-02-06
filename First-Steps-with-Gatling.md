@@ -228,7 +228,7 @@ scn.users(10).protocolConfig(httpConf)
 
 >Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our CloudFoundry instance ;-)
 
-For more information about Feeders, see the [Feeders reference section](Feeders).
+For more information about Feeders, see the [Feeders](Feeders) reference section.
 
 ### Ramping for the win! <a href="#wiki-ramp" name="ramp">#</a>
 If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually. Gatling provides the `ramp` option to describe this phenomenon. The value of the ramp indicates in how much time the users must be started:
@@ -245,7 +245,7 @@ In our scenario, we will set a ramp of 10 seconds.
 
 We have set our simulation to run 10 users, but they all use the same credentials. Wouldn't it be nice if every user could use its own credentials? This is where Feeders will be useful. 
 
-Feeders are data sources containing all the values you want to use in your scenarios. There are several types of Feeders, the simpliest being the CSV Feeder: this is the one we will use in our test. Feeders are explained in details in the [Feeders Reference](Feeders-Reference). 
+Feeders are data sources containing all the values you want to use in your scenarios. There are several types of Feeders, the simpliest being the CSV Feeder: this is the one we will use in our test. Feeders are explained in details in the [Feeders](Feeders) reference. 
 
 Here are the feeder we use and the modifications we made to our scenario:
 
