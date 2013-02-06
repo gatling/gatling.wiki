@@ -1,4 +1,4 @@
-> Work in Progress!
+> Work in Progress! See also tutorial by James Gregory: https://github.com/jagregory/gatling/blob/master/GatlingProtocolBreakdown.md
 
 ## The Action
 
