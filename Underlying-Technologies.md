@@ -24,7 +24,7 @@ In the end, the Scala language was a huge help for building powerful and yet cle
 
 ## Asynchronous HTTP Client and Netty  <a href="#wiki-ahc-netty" name="ahc-netty">#</a>
 
-To take advantage of the asynchronous nature of the actor model, and to optimize performances, Gatling uses an asynchronous HTTP Client library which is named after its purpose: [Async HTTP Client](http://github.com/sonatype/async-http-client). This library is an abstraction layer with a nice DSL for building and sending async requests.
+To take advantage of the asynchronous nature of the actor model, and to optimize performances, Gatling uses an asynchronous HTTP Client library which is named after its purpose: [Async HTTP Client](https://github.com/AsyncHttpClient/async-http-client). This library is an abstraction layer with a nice DSL for building and sending async requests.
 
 We use [Netty](http://www.netty.io) as the underlying HTTP technology.
 
