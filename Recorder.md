@@ -143,6 +143,7 @@ For those who prefer the command line, command line options can be passed to the
 * **_-rbf_**: Folder for requests bodies (alias = "--request-bodies-folder")
 * **_-cn_**: Name of the generated class (alias = "--class-name")
 * **_-pkg_**: Package of the generated class (alias = "--package")
-* **_-enc**: Encoding used in the Recorder (alias = "--encoding")
+* **_-enc_**: Encoding used in the Recorder (alias = "--encoding")
 * **_-fr_**: Enable "Follow Redirects"  (alias = "--follow-redirect")
+
 >Note: Command line options override saved preferences.
