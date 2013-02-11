@@ -68,11 +68,6 @@ Once you have recorded all the requests you wanted, the recorder will save them 
 
 >Note: If you specify a non-existing folder, Gatling Recorder will create it for you. Therefore, the specified path must be writable. Don't make mistakes ;-).
 
-Gatling Recorder can generate all the formats supported by Gatling's engine:
-
-* _Text_
-* _Scala_
-
 ### Preferences
 Next to the `Start` button, you'll find a "Save preferences" checkbox. If selected, all the configuration settings will be saved in the `gatling-recorder.ini` file located in your home directory.
 
@@ -146,9 +141,8 @@ For those who prefer the command line, command line options can be passed to the
 * **_-pps_**: Outgoing proxy SSL port (alias = "--proxy-port-ssl")
 * **_-of_**: Output folder for results (alias = "--output-folder")
 * **_-rbf_**: Folder for requests bodies (alias = "--request-bodies-folder")
-* **_-text_**: Save scenario as Text (default if nothing specified)
-* **_-scala_**: Save scenario as Scala
-* **_-run_**: Skip the configuration frame (need to set '**_-of_**', listens on 8000 & 8001)
-* **_-ide_**: Define the package for the projet which will use the gatling archetype (advanced usage)
-
+* **_-cn_**: Name of the generated class (alias = "--class-name")
+* **_-pkg_**: Package of the generated class (alias = "--package")
+* **_-enc**: Encoding used in the Recorder (alias = "--encoding")
+* **_-fr_**: Enable "Follow Redirects"  (alias = "--follow-redirect")
 >Note: Command line options override saved preferences.
