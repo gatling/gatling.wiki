@@ -83,7 +83,7 @@ pause(4 seconds)   // new syntax since 1.3.0
 .pauseCustom(() => Long)
 ```
 
->Available units are: nanosecond(s), microsecond(s), millisecond(s), second(s), minute(s), hour(s), day(s)
+>Available units are: nanosecond(s), microsecond(s), millisecond(s), second(s), minute(s), hour(s), day(s). Note that you'll need to import `akka.util.duration._`. This import is automatically added when using the Recorder.
 
 ## doIf <a href="#wiki-do-if" name="do-if">#</a>
 
