@@ -98,6 +98,7 @@ _namespaces_ is an optional List of couples of (prefix, uri)
 
 ```scala
 xpath("//input[@id='text1']/@value")
+xpath("//foo:input[@id='text1']/@value", List("foo" -> "http://foo.com"))
 ```
 
 >Note: You can also use vtdXpath(xpathExpression: String), this check uses VTD as the XPath engine, it is available as a [separate module](https://github.com/excilys/gatling-vtd).
