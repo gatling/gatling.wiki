@@ -1,13 +1,13 @@
 ## Upcoming
 
-* _February 12th, 2013_ [Ch'ti JUG](http://chtijug.org/session-tests-de-charge-avec-gatling-le-12-fevrier) with Stéphane Landelle and Pierre Dal-Pra
-* _February 12th, 2013_ [Human Talks Paris](http://humantalks.com/cities/paris/events/18) with Romain Sertelon
 * _March 4th, 2013_ [Alpes](http://www.alpesjug.org) [JUG](https://www.google.com/calendar/render?eid=MzZuczRhbHVqb203cG10dHQ2ZjVzaXFuMGMgM2VhcGgyZmR1M2xyMWVxdXBuNmxhNWpxZGtAZw&ctz=Europe/Paris&sf=true&output=xml) with Stéphane Landelle and Grégory Coutant
 * _March 27th, 2013_ [DevoxxFR](http://www.devoxx.com/display/FR13/Lab+Day+1) Lab with Stéphane Landelle and Pierre Dal-Pra
 * _May 16th, 2013_ MarsJUG with Stéphane Landelle and Romain Sertelon
 
 ## Passed
 
+* _February 12th, 2013_ [Ch'ti JUG](http://chtijug.org/session-tests-de-charge-avec-gatling-le-12-fevrier) with Stéphane Landelle and Pierre Dal-Pra
+* _February 12th, 2013_ [Human Talks Paris](http://humantalks.com/talks/78-tests-de-charge-avec-gatling) with Romain Sertelon
 * _January 10th, 2013_ [Bordeaux JUG](http://www.bordeauxjug.org/20130110_Gatling) with Stéphane Landelle and François Dussert
 * _December 18th, 2012_ [Normandy JUG](http://www.normandyjug.org/2012/12/01/session-performance-avec-stephane-landelle-et-dimitri-baeli/) with Stéphane Landelle
 * _November 27th, 2012_ [Geneva JUG](http://www.eventbrite.fr/event/4830547297?ebtv=C) with Nicolas Rémond
