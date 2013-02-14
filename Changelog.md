@@ -1,3 +1,19 @@
+## [v1.4.3](https://github.com/excilys/gatling/issues?milestone=31&state=closed) <a href="#wiki-1.4.3" name="1.4.3">#</a>
+
+### Fixes
+
+* [#914](https://github.com/excilys/gatling/issues/914), [#915](https://github.com/excilys/gatling/issues/915), [#918](https://github.com/excilys/gatling/issues/918), [#919](https://github.com/excilys/gatling/issues/919) Charts: Charts not rendering when request/group name contains special characters
+* [#922](https://github.com/excilys/gatling/issues/922) Core: Fix pause shift computation
+* [#926](https://github.com/excilys/gatling/issues/926) HTTP: Improve domain matching in cookie handling
+* [#942](https://github.com/excilys/gatling/issues/942) Recorder: Handle poorly encoded queries
+* [#944](https://github.com/excilys/gatling/issues/944) Core: NPE when running a simulation with 2 scenarios with the same name
+* [#954](https://github.com/excilys/gatling/issues/954) and [#956](https://github.com/excilys/gatling/issues/956) HTTP: Filtered out multiple cookies with the same name/path (support PHP bug)
+
+### Features
+* [#913](https://github.com/excilys/gatling/issues/913) HTTP: Upgrade Netty 3.6.2
+* [#934](https://github.com/excilys/gatling/issues/934) HTTP: Upgrade async-http-client 2.10
+* [#941](https://github.com/excilys/gatling/issues/941) Core: Loops clean up
+* [#957](https://github.com/excilys/gatling/issues/957) HTTP: Add Connection to possible common headers
 
 ## [v1.4.2](https://github.com/excilys/gatling/issues?milestone=30&state=closed) <a href="#wiki-1.4.2" name="1.4.2">#</a>
 
