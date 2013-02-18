@@ -1,3 +1,2 @@
-* [TAR](http://goo.gl/EQ6Fs)
-* [ZIP](http://goo.gl/QBqeF)
-* [DEB](http://goo.gl/Bavr5)
+* [TAR](http://goo.gl/OH7ve)
+* [ZIP](http://goo.gl/zBLcn)
