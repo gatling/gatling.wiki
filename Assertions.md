@@ -1,3 +1,11 @@
+## Set up <a href="#wiki-setup" name="setup">#</a>
+
+You need the following import in your Simulation (automatically added by the Recorder):
+
+```scala
+import assertions._
+```
+
 ## Concepts <a href="#wiki-assertions" name="assertions">#</a>
 
 The Assertions API is used to verify that global statistics like response time or number of failed requests matches expectations for a whole simulation.
