@@ -1,6 +1,6 @@
 ## Upcoming
 
-* _March 4th, 2013_ [Alpes](http://www.alpesjug.org) [JUG](https://www.google.com/calendar/render?eid=MzZuczRhbHVqb203cG10dHQ2ZjVzaXFuMGMgM2VhcGgyZmR1M2xyMWVxdXBuNmxhNWpxZGtAZw&ctz=Europe/Paris&sf=true&output=xml) with Stéphane Landelle and Grégory Coutant
+* _March 4th, 2013_ [Alpes JUG](http://www.alpesjug.fr/?p=1878) with Stéphane Landelle and Grégory Coutant
 * _March 27th, 2013_ [DevoxxFR](http://www.devoxx.com/display/FR13/Lab+Day+1) Lab with Stéphane Landelle and Pierre Dal-Pra
 * _May 16th, 2013_ MarsJUG with Stéphane Landelle and Romain Sertelon
 
