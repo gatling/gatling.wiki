@@ -1,11 +1,11 @@
 ## Upcoming
 
-* _March 4th, 2013_ [Alpes JUG](http://www.alpesjug.fr/?p=1878) with Stéphane Landelle and Pierre Dal-Pra
 * _March 27th, 2013_ [DevoxxFR](http://www.devoxx.com/display/FR13/Lab+Day+1) Lab with Stéphane Landelle and Pierre Dal-Pra
 * _May 16th, 2013_ MarsJUG with Stéphane Landelle and Romain Sertelon
 
 ## Passed
 
+* _March 4th, 2013_ [Alpes JUG](http://www.alpesjug.fr/?p=1878) with Stéphane Landelle and Pierre Dal-Pra
 * _February 12th, 2013_ [Ch'ti JUG](http://chtijug.org/session-tests-de-charge-avec-gatling-le-12-fevrier) with Stéphane Landelle and Pierre Dal-Pra
 * _February 12th, 2013_ [Human Talks Paris](http://humantalks.com/talks/78-tests-de-charge-avec-gatling) with Romain Sertelon
 * _January 10th, 2013_ [Bordeaux JUG](http://www.bordeauxjug.org/20130110_Gatling) with Stéphane Landelle and François Dussert
