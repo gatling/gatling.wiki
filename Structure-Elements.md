@@ -212,6 +212,20 @@ Quite similar to `randomSwitch` except dispatch uses a round-robin strategy.
 .asLongAs(true) {myChain}     // will loop forever
 ```
 
+## foreach _(since 1.4.4)_ <a href="#wiki-foreach" name="foreach">#</a>
+
+```scala
+.foreach(sequence, elementName, counterName) {
+    myChain
+}
+```
+
+`sequence` can be an EL that points to a collection attribute, or a session function that returns a Sequence.
+
+`elementName` is a the name of the Session attribute that will hold the current element.
+
+`counterName` is optional.
+
 ## tryMax _(since 1.3.0)_ <a href="#wiki-tryMax" name="tryMax">#</a>
 
 ```scala
