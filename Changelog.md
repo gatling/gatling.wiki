@@ -1,3 +1,19 @@
+## [v1.4.4](https://github.com/excilys/gatling/issues?milestone=32&state=closed) <a href="#wiki-1.4.4" name="1.4.4">#</a>
+
+### Fixes
+* [#971](https://github.com/excilys/gatling/issues/971) Maven: Plugin broken, wrong Scala version resolved
+* [#974](https://github.com/excilys/gatling/issues/974) HTTP: XPath and JsonPath checks crash on empty body
+* [#984](https://github.com/excilys/gatling/issues/984) and [#993](https://github.com/excilys/gatling/issues/993) Charts: stats.tsv file broken
+
+### Features
+* [#906](https://github.com/excilys/gatling/issues/906), * [#911](https://github.com/excilys/gatling/issues/911) and * [#972](https://github.com/excilys/gatling/issues/972) Core: add new `foreach` DSL, see [doc](https://github.com/excilys/gatling/wiki/Structure-Elements#wiki-foreach)
+* [#960](https://github.com/excilys/gatling/issues/960) Core: Make user ids unique
+* [#977](https://github.com/excilys/gatling/issues/977) Maven: Propagate System properties in fork mode
+* [#983](https://github.com/excilys/gatling/issues/983) Charts: Make Graphite root configurable, defaulting to gatling
+* [#996](https://github.com/excilys/gatling/issues/996) HTTP: Make SslContext configurable
+
++ tons of optimizations, see full issues list for details
+
 ## [v1.4.3](https://github.com/excilys/gatling/issues?milestone=31&state=closed) <a href="#wiki-1.4.3" name="1.4.3">#</a>
 
 ### Fixes
@@ -30,7 +46,7 @@
 
 * [#882](https://github.com/excilys/gatling/issues/882) Core: Possible SOE when too many requests
 * [#884](https://github.com/excilys/gatling/issues/884) Recorder: Not working with HTTPS
-* [#886](https://github.com/excilys/gatling/issues/886) Charts: wrong statistics for groups
+* [#886](https://github.com/excilys/gatling/issues/886) Charts: Wrong statistics for groups
 * [#893](https://github.com/excilys/gatling/issues/893) Maven: reportsOnly not work with maven plugin
 
 ### Features
