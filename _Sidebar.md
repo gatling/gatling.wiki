@@ -38,6 +38,7 @@
     * [[Scaling out]]
     * [[Passing parameters]] 
     * [[Handling JSF]]
+    * [[Inject User Specific Data]]
   * Extensions
     * [[Maven Plugin]]
     * [[Jenkins Plugin]]

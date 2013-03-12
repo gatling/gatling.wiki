@@ -12,19 +12,28 @@ In the following example, we assume that:
 * the `documents.csv` contains at least one record per user
 
 ```scala
-val credentials = csv("credentials.csv") // use the default/implicit queue strategy
-val documents = csv("documents.csv").groupBy(_("username")) // group the document records by username
+// use the default/implicit queue strategy
+val credentials = csv("credentials.csv")
+
+// group the document records by username
+val documents = csv("documents.csv").groupBy(_("username"))
 
 val scn = scenario("Sample")
-  .feed(credentials) // inject credentials into the user Session
+  // inject credentials into the user Session
+  .feed(credentials)
   .exec( session =>
-    val username = session.getTypedAttribute[String]("username") // get the username
-    session.setAttribute("documents", documents(username)) // inject into the Session the documents specifi to the users
+    // get the username
+    val username = session.getTypedAttribute[String]("username")
+   // inject into the Session the documents specific to the user
+    session.setAttribute("documents", documents(username))
   )
-  .foreach("${documents}", "document") { // loop on the documents and store the current document record
+  // loop on the documents and store the current document record
+  .foreach("${documents}", "document") {
     exec( session =>
-      val document = session.getTypedAttribute[Map[String, String]]("document") // get the current document
-      session.setAttributes(documents) // inject the record as separate attributes into the Session
+      // get the current document
+      val document = session.getTypedAttribute[Map[String, String]]("document")
+      // inject the record as separate attributes into the Session
+      session.setAttributes(documents)
     )
     ... // do work with the document data
   }
