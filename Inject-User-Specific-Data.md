@@ -21,20 +21,20 @@ val documents = csv("documents.csv").groupBy(_("username"))
 val scn = scenario("Sample")
   // inject credentials into the user Session
   .feed(credentials)
-  .exec( session =>
+  .exec{ session =>
     // get the username
     val username = session.getTypedAttribute[String]("username")
    // inject into the Session the documents specific to the user
     session.setAttribute("documents", documents(username))
-  )
+  }
   // loop on the documents and store the current document record
   .foreach("${documents}", "document") {
-    exec( session =>
+    exec{ session =>
       // get the current document
       val document = session.getTypedAttribute[Map[String, String]]("document")
       // inject the record as separate attributes into the Session
       session.setAttributes(documents)
-    )
+    }
     ... // do work with the document data
   }
 ```
