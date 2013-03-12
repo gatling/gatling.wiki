@@ -8,8 +8,8 @@ Rest assured, this can be achieve programmatically, with the support of Gatling 
 
 In the following example, we assume that:
 * the `credential.csv` file contains 2 columns named `username` and `password`
-* the `documents.csv` contains document records indexed by a column named `username`. This way, we intend to have every user picks its specific records.
-* the `documents.csv` contains at least one record per user
+* the `documents.csv` file contains document records indexed by a column named `username`. This way, we intend to have every user picks its specific records.
+* the `documents.csv` file contains at least one record per user
 
 ```scala
 // use the default/implicit queue strategy
