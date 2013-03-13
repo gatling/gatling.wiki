@@ -220,7 +220,7 @@ Quite similar to `randomSwitch` except dispatch uses a round-robin strategy.
 }
 ```
 
-`sequence` can be an EL that points to a collection attribute, or a session function that returns a Sequence.
+`sequence` is the name of a sequence attribute in the Session.
 
 `elementName` is a the name of the Session attribute that will hold the current element.
 
