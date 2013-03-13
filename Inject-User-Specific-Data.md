@@ -21,7 +21,7 @@ val documents = csv("documents.csv").groupBy(_("username"))
 // inject into the Session the documents specific to the user
 val injectUserDocuments = (session: Session) => {
   val username: String = session.getTypedAttribute("username")
-  session.setAttribute("documents", documents(username))
+  session.setAttribute("documents", documents(username).toSeq)
 }
 
 // inject the record as separate attributes into the Session
