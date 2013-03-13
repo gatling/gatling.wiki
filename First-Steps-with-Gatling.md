@@ -231,12 +231,14 @@ scn.users(10).protocolConfig(httpConf)
 For more information about Feeders, see the [Feeders](Feeders) reference section.
 
 ### Ramping for the win! <a href="#wiki-ramp" name="ramp">#</a>
-If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually. Gatling provides the `ramp` option to describe this phenomenon. The value of the ramp indicates in how much time the users must be started:
+If you want to simulate 3 000 users, you don't want them to start at the same time. Indeed, they are more likely to connect to your web application gradually.
+
+Gatling provides the `ramp` option to implement this behavior. The value of the ramp indicates the duration over which the users must be linearly started. Just like every duration in Gatling, the default unit is second.
 
 ```scala
-scn.users(10).ramp(10) // One user every second
-scn.users(10).ramp(20) // One user every two seconds
-scn.users(1000).ramp(100) // One user every 100ms
+scn.users(10).ramp(10) // 10 users/10s = 1 user/s
+scn.users(10).ramp(20) // 10 users/20s = 0.5 user/s = 1 user every 2s
+scn.users(1000).ramp(100) // 1000 users/100s = 10 users/s
 ```
 
 In our scenario, we will set a ramp of 10 seconds.
