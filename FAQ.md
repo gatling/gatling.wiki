@@ -60,6 +60,14 @@ Are you sure that some requests are not being cached? Gatling does its best to s
 
 Depending on your use case, you might either realize that the number of requests is actually perfectly fine, or you might want to [disable caching](https://github.com/excilys/gatling/wiki/HTTP#wiki-caching).
 
+**<a href="#wiki-scheduler" name="scheduler">Q</a>: Does Gatling have a scheduler?**
+
+No, and it won't. We consider this is not a task for a stress tool. We provide a Jenkins plugin, and it's easy to call the Gatling launch scripts from the scheduler of your choice.
+
+**<a href="#wiki-multiple-simulations" name="multiple-simulations">Q</a>: Can Gatling launch several simulations sequentially?**
+
+No. It was possible in old versions, but it caused tons of problems, so we removed this feature. However, just like scheduling, that's something very easy to achieve outside Gatling. For example, one can configure [multiple executions](http://maven.apache.org/guides/mini/guide-default-execution-ids.html) of the Gatling maven plugin, or multiple Jenkins jobs. 
+
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
