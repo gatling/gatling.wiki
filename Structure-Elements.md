@@ -215,12 +215,12 @@ Quite similar to `randomSwitch` except dispatch uses a round-robin strategy.
 ## foreach _(since 1.4.4)_ <a href="#wiki-foreach" name="foreach">#</a>
 
 ```scala
-.foreach(sequence, elementName, counterName) {
+.foreach(sequenceName, elementName, counterName) {
     myChain
 }
 ```
 
-`sequence` is the name of a sequence attribute in the Session.
+`sequenceName` is the name of a sequence attribute in the Session.
 
 `elementName` is a the name of the Session attribute that will hold the current element.
 
