@@ -35,7 +35,7 @@ val scn = scenario("Sample")
   .feed(credentials)
   .exec(injectUserDocuments)
   // loop on the documents and store the current document record
-  .foreach("${documents}", "document") {
+  .foreach("documents", "document") {
     exec(injectDocumentData)
     ... // do work with the document data
   }
