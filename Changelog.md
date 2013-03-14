@@ -1,3 +1,13 @@
+## [v1.4.5](https://github.com/excilys/gatling/issues?milestone=33&state=closed) <a href="#wiki-1.4.5" name="1.4.5">#</a>
+
+### Fixes
+* [#995](https://github.com/excilys/gatling/issues/995) and [#1013](https://github.com/excilys/gatling/issues/1013) Core: Can't use assertions with "manual scaling" procedure, see [wiki](https://github.com/excilys/gatling/wiki/Scaling-out)
+* [#1003](https://github.com/excilys/gatling/issues/1003) Maven: line.separator disappears when propagation System properties
+* [#1009](https://github.com/excilys/gatling/issues/1009) Core: config doesn't get overridden with System properties
+
+### Features
+* [#1017](https://github.com/excilys/gatling/issues/1017) HTTP: Upgrade to [async-http-client 1.7.2](https://github.com/AsyncHttpClient/async-http-client/issues?milestone=2&page=1&state=closed)
+
 ## [v1.4.4](https://github.com/excilys/gatling/issues?milestone=32&state=closed) <a href="#wiki-1.4.4" name="1.4.4">#</a>
 
 ### Fixes
