@@ -10,3 +10,5 @@ Gatling doesn't have a cluster mode yet, but you can achieve similar results man
 * rename them so they don't clash
 * place them into a folder in the results folder of a Gatling instance
 * generate the reports with Gatling with the `-ro name-of-the-simulation-folder`(reports only), Gatling will pick all the files that match `.*\.log`
+
+> Note: If you want to use assertions on the consolidated results, you have to deploy the simulation on the consoldating node and force it through the `-s` option
