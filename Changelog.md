@@ -6,7 +6,7 @@
 * [#1009](https://github.com/excilys/gatling/issues/1009) Core: config doesn't get overridden with System properties
 
 ### Features
-* [#1017](https://github.com/excilys/gatling/issues/1017) HTTP: Upgrade to [async-http-client 1.7.2](https://github.com/AsyncHttpClient/async-http-client/issues?milestone=2&page=1&state=closed)
+* [#1017](https://github.com/excilys/gatling/issues/1017) HTTP: Upgrade to [async-http-client 1.7.12](https://github.com/AsyncHttpClient/async-http-client/issues?milestone=2&page=1&state=closed)
 
 ## [v1.4.4](https://github.com/excilys/gatling/issues?milestone=32&state=closed) <a href="#wiki-1.4.4" name="1.4.4">#</a>
 
