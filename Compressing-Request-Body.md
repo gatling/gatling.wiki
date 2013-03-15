@@ -1,6 +1,6 @@
 Compressing Request Body is something that should be supported out of the box by async-http-client, but it's sadly currently [broxen](https://github.com/AsyncHttpClient/async-http-client/issues/93).
 
-Have faith, Gatling user, there's a work around!
+Have faith, Gatling user, there's a work around! Let's compress the body manually and pass it to `byteArrayBody`.
 
 The exemple below use [JZlib](https://github.com/ymnk/jzlib) in order to compress the outcome of a Scalate ssp template. The lib has to be provided in the classpath (add to the lib directory if running from CLI). Of course, one can use the regular yet less efficient `java.util.zip.GZIPOutputStream`.
 
