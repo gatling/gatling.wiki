@@ -33,14 +33,14 @@ def generateGzippedBytesFromSsp(templateName: String, attributes: Map[String, St
 }
 
 val users = scenario("RequestCompression")
-  .exec(session => session.set("bar", "BAR"))
   .exec(
-    http("PostXml")
-      .post("/post/test")
+    http("Gzip")
+      .post("postUrl")
+      // important: properly set header so the server understand the request is compressed
       .header("Content-Encoding", "gzip")
       .byteArrayBody { session =>
-        val sspParams = Map("bar" -> session("bar").toString)
-        // ssp file contains <foo><%=bar%></foo>
-        generateGzippedBytesFromSsp("xml.ssp", sspParams)
+        // assumes there's a "foo" attribute in Session
+        val sspParams = Map("foo" -> session.getAttribute("foo").toString)
+        generateGzippedBytesFromSsp("template.ssp", sspParams)
       })
 ```
