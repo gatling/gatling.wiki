@@ -1,4 +1,4 @@
-Compressing Request Body is something that should be supported out of the box by async-http-client, but it's sadly currently [broxen](https://github.com/AsyncHttpClient/async-http-client/issues/93).
+Compressing Request Body is something that should be supported out of the box by async-http-client, but it's sadly currently [broken](https://github.com/AsyncHttpClient/async-http-client/issues/93).
 
 Have faith, Gatling user, there's a work around! Let's compress the body manually and pass it to `byteArrayBody`.
 

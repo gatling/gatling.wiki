@@ -39,6 +39,7 @@
     * [[Passing parameters]] 
     * [[Handling JSF]]
     * [[Inject User Specific Data]]
+    * [[Compressing Request Body]]
   * Extensions
     * [[Maven Plugin]]
     * [[Jenkins Plugin]]
