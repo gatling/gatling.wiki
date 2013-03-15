@@ -7,7 +7,7 @@ The exemple below use [JZlib](https://github.com/ymnk/jzlib) in order to compres
 ```scala
 // note: pass parameters as Strings so we can transparently set up extra bindings
 // otherwise, explicitly define all the bindings in the ssp file
-def resolveGzipped(templateName: String, attributes: Map[String, String]) = {
+def generateGzippedBytesFromSsp(templateName: String, attributes: Map[String, String]) = {
 
   import java.io.{ ByteArrayOutputStream, PrintWriter }
   import org.fusesource.scalate.{ Binding, DefaultRenderContext }
@@ -41,6 +41,6 @@ val users = scenario("RequestCompression")
       .byteArrayBody { session =>
         val sspParams = Map("bar" -> session("bar").toString)
         // ssp file contains <foo><%=bar%></foo>
-        resolveGzipped("xml.ssp", sspParams)
+        generateGzippedBytesFromSsp("xml.ssp", sspParams)
       })
 ```
