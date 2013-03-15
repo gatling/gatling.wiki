@@ -2,7 +2,7 @@ Compressing Request Body is something that should be supported out of the box by
 
 Have faith, Gatling user, there's a work around!
 
-The exemple below use [JZlib](https://github.com/ymnk/jzlib) in order to compress the outcome of a Scalate ssp template.
+The exemple below use [JZlib](https://github.com/ymnk/jzlib) in order to compress the outcome of a Scalate ssp template. The lib has to be provided in the classpath (add to the lib directory if running from CLI). Of course, one can use the regular yet less efficient `java.util.zip.GZIPOutputStream`.
 
 ```scala
 // note: pass parameters as Strings so we can transparently set up extra bindings
