@@ -12,21 +12,17 @@ def generateGzippedBytesFromSsp(templateName: String, attributes: Map[String, St
   import java.io.{ ByteArrayOutputStream, PrintWriter }
   import org.fusesource.scalate.{ Binding, DefaultRenderContext }
   import com.excilys.ebi.gatling.http.request.builder.AbstractHttpRequestWithBodyBuilder
+  import com.excilys.ebi.gatling.core.util.IOHelper
   import com.jcraft.jzlib.GZIPOutputStream
 
   val out = new ByteArrayOutputStream
-  val pw = new PrintWriter(new GZIPOutputStream(out))
 
-  val extraBindings = attributes.keySet.map(Binding(_, "String"))
-  val renderContext = new DefaultRenderContext("templateName", AbstractHttpRequestWithBodyBuilder.TEMPLATE_ENGINE, pw)
-  for ((key, value) <- attributes) {
-    renderContext.attributes(key) = value
-  }
+  IOHelper.use(new PrintWriter(new GZIPOutputStream(out))) { pw => // just a borrow pattern
+    val extraBindings = attributes.keySet.map(Binding(_, "String"))
+    val renderContext = new DefaultRenderContext("templateName", AbstractHttpRequestWithBodyBuilder.TEMPLATE_ENGINE, pw)
+    for ((key, value) <- attributes) { renderContext.attributes(key) = value }
 
-  try {
     AbstractHttpRequestWithBodyBuilder.TEMPLATE_ENGINE.layout(templateName, renderContext, extraBindings)
-  } finally {
-    pw.close
   }
   
   out.toByteArray
