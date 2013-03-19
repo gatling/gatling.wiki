@@ -219,7 +219,7 @@ http("Empty value example").get("https://github.com/excilys/gatling").queryParam
 If you'd like to pass multiple values for your parameter, but all at once, you can use `multiValuedQueryParam`:
 
 ```scala
-multiValuedQueryParam("omg", "${foo}")) // where foo is the name of a Seq Session attribute
+multiValuedQueryParam("omg", "foo")) // where foo is the name of a Seq Session attribute
 multiValuedQueryParam("omg", List("foo")))
 multiValuedQueryParam("omg", session => List("foo")))
 ```
