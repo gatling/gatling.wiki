@@ -73,7 +73,7 @@ The example below shows the default values.
 <!-- 	<jvmArgs> -->
 <!-- 	    <jvmArg>-DmyExtraParam=foo</jvmArg> -->
 <!-- 	</jvmArgs> -->
-<!--    <fork>true</fork>
+<!--    <fork>true</fork> -->
 <!--    <propagateSystemProperties>true</propagateSystemProperties> -->
 <!-- 	<failOnError>true</failOnError> -->
 </configuration>
