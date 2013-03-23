@@ -67,7 +67,6 @@ The example below shows the default values.
     <excludes>
         <exclude>advanced/*.scala</exclude>
     </excludes>
-<!--  <configuration> -->
 <!--    <noReports>false</noReports> -->
 <!-- 	<reportsOnly>false</reportsOnly> -->
 <!-- 	<simulation>foo.Bar</simulation> -->
@@ -77,7 +76,6 @@ The example below shows the default values.
 <!--    <fork>true</fork> -->
 <!--    <propagateSystemProperties>true</propagateSystemProperties> -->
 <!-- 	<failOnError>true</failOnError> -->
-<!--  </configuration> -->
 </configuration>
 ```
 
