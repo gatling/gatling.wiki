@@ -19,7 +19,7 @@ What's the point in having to run the stress tool with more horse power than the
 Simulation scripts should be written in a concise and user-friendly manner so that they can be handled by a version control system.
 Why is that? Because performing performance tests should be part of the release process, so a version of a scenario is to be bound to a version of the application sources, and one should be able to perform diffs between versions.
 This can't be achieved if the script are huge dumps of XML that can only be read from a specific GUI.
-Gatling provides a [concise, elegant and easy to learn syntax](Scenario-Components):
+Gatling provides a [concise, elegant and easy to learn syntax](Structure-Elements):
 
 ```scala
 scenario("Standard User")
