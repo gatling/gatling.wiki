@@ -1,3 +1,19 @@
+## [v1.4.6](https://github.com/excilys/gatling/issues?milestone=34&state=closed) <a href="#wiki-1.4.6" name="1.4.6">#</a>
+
+### Fixes
+* [#1018](https://github.com/excilys/gatling/issues/1018) and [#1019](https://github.com/excilys/gatling/issues/1019) Core: Possible race condition on initialization
+* [#1020](https://github.com/excilys/gatling/issues/1020) HTTP: Warm up done twice, slowing down start up
+* [#1037](https://github.com/excilys/gatling/issues/1037) Maven: Renaming property `simulation` into `simulationClass` in order to avoid clash when passing as System property
+* [#1042](https://github.com/excilys/gatling/issues/1042) Recorder: Invalid generated simulation when first element is a tag
+* [#1044](https://github.com/excilys/gatling/issues/1044) Maven: Fails when propagating a System property with a space
+
+### Features
+* [#1046](https://github.com/excilys/gatling/issues/1046) Core: Drop attribute axis support in JsonPath, introduce magic value `_` to target root array
+
+>_Note_: Be aware of the 2 breaking changes:
+* Maven plugin property `simulation` renamed into `simulationClass`
+* JsonPath not longer supports attribute axis (didn't really make sense and was equivalent to child element one).
+
 ## [v1.4.5](https://github.com/excilys/gatling/issues?milestone=33&state=closed) <a href="#wiki-1.4.5" name="1.4.5">#</a>
 
 ### Fixes
