@@ -1,3 +1,8 @@
+## From 1.4.5 to 1.4.6 <a href="#wiki-1.4.6" name="wiki-1.4.6">#</a>
+
+* The maven plugin property named `simulation` was causing a clash with `gatling.conf` when passed as System property `-Dgatling.simulation`. As a consequence, it was renamed into `simulationClass`. Please update your pom.xml or your System properties if you were using it.
+* In JsonPath, the attribute axis was redondant with the child one (in JSON, there's no distinction between a child and an attribute, everything is just a property) and was causing bugs. As a consequence, it was dropped. Please use the child axis instead (for example `foo[bar='baz']` instead of `foo[@bar='baz']`)
+
 ## From 1.3.X to 1.4.0 <a href="#wiki-1.4.0" name="wiki-1.4.0">#</a>
 
 * In order to use the new Assertions API, you need to add the following import : `import assertions._`
