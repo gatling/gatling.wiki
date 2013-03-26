@@ -1,3 +1,3 @@
-* 1.4.5
-  * [TAR](http://goo.gl/jMDae)
-  * [ZIP](http://goo.gl/VT1yW)
+* 1.4.6
+  * [TAR](http://goo.gl/Lzgrh)
+  * [ZIP](http://goo.gl/jvUyF)
