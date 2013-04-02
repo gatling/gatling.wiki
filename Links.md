@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Rossi Oddet: Devoxx France 2013 Gatling Crash Course (in french):
+  * http://blog.roddet.com/2013/03/devoxxfr13-lab-gatling-crash-course/
 * Max De Marzi: Neo4j and Gatling sitting in a tree, Performance T-E-S-T-ing
   * http://maxdemarzi.com/2013/02/14/neo4j-and-gatling-sitting-in-a-tree-performance-t-e-s-t-ing/
 * Jan-Pieter van den Heuvel, from [Plotprojects](http://www.plotprojects.com/en/index): An introduction to Gatling
