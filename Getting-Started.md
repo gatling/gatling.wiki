@@ -28,7 +28,15 @@ Just unzip the downloaded bundle to a folder of your choice.
 
 Depending on your OS, you might have to tweak a few options so that you can massively open new sockets and reach heavy load.
 
-For example, on Linux, you imperatively have to increase the number of files you can open with `ulimit -n`.
+For example, under Linux, you imperatively have to increase the number of files you can open with `ulimit -n`.
+
+Under Mac OS/X Lion you need to run the following commands in order to "unbuckle the belts":
+
+```
+sudo sysctl -w kern.maxfilesperproc=200000
+sudo sysctl -w kern.maxfiles=200000
+sudo sysctl -w net.inet.ip.portrange.first=1024
+```
 
 You could also have to increase your [ephemeral port range](http://www.ncftp.com/ncftpd/doc/misc/ephemeral_ports.html) or tune your TCP time out so that they expire faster.
 
