@@ -1,6 +1,7 @@
 ## Upcoming
 
 * _May 16th, 2013_ MarsJUG with Stéphane Landelle and Romain Sertelon
+* _June 14th, 2013_ [GeekOut](http://geekout.ee/conference/schedule) with Stéphane Landelle
 
 ## Passed
 
