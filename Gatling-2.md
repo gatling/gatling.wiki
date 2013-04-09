@@ -2,7 +2,7 @@
 
 Gatling 2 is currently under development. We've been doing massive refactoring on the inner APIs, sometimes on the outer ones. We've reached a point where we consider the APIs stable enough so that we can release a first milestone and start building new features on top of it.
 
-If you're building your own protocol implementation, or do massive Scala engineering, we encourage you go with this milestone instead of producing more code against old/removed APIs.
+If you're building your own protocol implementation, or did massive Scala engineering, we encourage you go with this milestone instead of producing more code against old/removed APIs.
 
 # Core
 
