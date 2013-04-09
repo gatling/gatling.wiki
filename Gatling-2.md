@@ -77,8 +77,8 @@ In Gatling 2, the default behavior is that every user has his own connection poo
 
 ## Request Bodies
 
-* `body` takes a 
-`Expression[String]` that can be an EL expression that's been implicitly compiled, or a custom Scala function.
+* `body` takes a `Expression[String]` that can be an EL expression that's been implicitly compiled, or a custom Scala function.
+* `byteArrayBody` takes a `Expression[Array[Byte]]`
 * `rawFileBody` takes the path of a file in `request-bodies` and send it with zero-copy.
 * `elTemplateBody` lets you pass a file in `request-bodies` that makes use of Gatling EL.
 * `sspTemplateBody` lets you pass a file in `request-bodies` that makes use of Scalate SSP. The session is now transparently passed and bound. One can pass additional parameters,but the binding has to be manual.
@@ -89,7 +89,7 @@ For example:
 
 ```scala
 object Templates {
-  val template = (session: Session) =>
+  val template: Expression[String] = (session: Session) =>
   for {
     foo = session.getV[String]("foo")
     bar = session.getV[String]("bar")
@@ -100,3 +100,7 @@ object Templates {
 }
 ```
 
+## DSL
+
+* `multiValuedParam` now takes an EL expression.
+* Shortcuts that didn't specify the value have been removed.
