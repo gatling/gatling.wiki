@@ -97,6 +97,11 @@ object Templates {
 }
 ```
 
+## Processors <a href="#wiki-processors" name="processors">#</a>
+
+* `processRequestBody` takes a `RequestBody => RequestBody` function and let one process the request body before it's being sent to the wire. Gatling ships 2 built-ins: `gzipRequestBody` and `streamRequestBody`.
+* `processResponse` take a `Response => Response` function and let one process the response before it's being sent to the checks pipeline.
+
 ## Misc <a href="#wiki-http-misc" name="http-misc">#</a>
 
 * `multiValuedParam` now takes an EL expression.
