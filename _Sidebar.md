@@ -2,6 +2,7 @@
 
 ## [[Downloads]]
 ## [**DSL Cheat Sheet**](http://gatling-tool.org/cheat-sheet)
+## [[Gatling 2]]
 
 ## General Information
   * [[Introduction]]
