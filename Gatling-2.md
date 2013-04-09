@@ -10,6 +10,8 @@ If you're building your own protocol implementation, or do massive Scala enginee
 
 Gatling 2 uses Scala 2.10. For those using an IDE, beware of using a compatible one.
 
+Also note that Gatling 2 is built with JDK7 and targets JDK6.
+
 ## Package and GroupId <a href="#wiki-package" name="package">#</a>
 
 Package and GroupId are now `io.gatling`. Update your build scripts and change the imports in your Simulations.
@@ -21,8 +23,6 @@ Package and GroupId are now `io.gatling`. Update your build scripts and change t
 * `clazz` parameter has been renamed into `simulationClass``
 * new `shareConnections` parameter
 * new `cache` block
-
-
 
 ## Validation <a href="#wiki-validation" name="validation">#</a>
 
@@ -63,6 +63,7 @@ setUp(scn.inject(delay(4 seconds),
 
 * `transform` is now Option => Option, so one have full control of what's extracted.
 * `foreach`: the first parameter is now an expression, not the attribute name. So if you've been writing `foreach("foo", "bar")`, you now have to write `foreach("${foo}", "bar")`
+* new `.random()` EL function that randomly gets an element from a Sequence attribute
 
 # HTTP
 
@@ -106,3 +107,11 @@ object Templates {
 
 * `multiValuedParam` now takes an EL expression.
 * Shortcuts that didn't specify the value have been removed.
+* `exec(addCookies(url: Expression[String], cookie: Cookie, cookies: Cookie*))` lets one add cookies to the cookie store
+* use `feed(feeder, number)` for popping multiple lines all at once. Attribute names will be suffixed with the index.
+* info extractors have been merged into a single `extraInfoExtractor(RequestStatus, Session, Request, ExtendedResponse) => List[Any]]`. Built-in `dumpSessionOnFailure` dumps the whole Session on request failure, use for debugging.
+* `basicAuth` can be configured also at protocol level
+
+# Graphite <a href="#wiki-graphite" name="http-graphite">#</a>
+
+Graphite DataWriter now supports both TCP (default) and UDP.
