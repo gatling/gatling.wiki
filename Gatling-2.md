@@ -32,6 +32,10 @@ It's a simplified version of Scalaz Validation. Basically, it's a trait that has
 
 Gatling 2 is massively built on top of it, so that errors can be gracefully handled, such as when build requests, resolving EL or passing custom functions.
 
+## Expression
+
+`Expression[T]` is an alias for `Session => Validation[T]`. It's the compiled result of an EL expression and the expected parameter type for most DSL methods.
+
 ## Session
 
 The Session has been under major refactoring. You now have to use:
@@ -72,4 +76,27 @@ In Gatling 1, connections are shared amongst users. This behavior does not match
 In Gatling 2, the default behavior is that every user has his own connection pool. This can be tuned with the `shareConnections` configuration param.
 
 ## Request Bodies
+
+* `body` takes a 
+`Expression[String]` that can be an EL expression that's been implicitly compiled, or a custom Scala function.
+* `rawFileBody` takes the path of a file in `request-bodies` and send it with zero-copy.
+* `elTemplateBody` lets you pass a file in `request-bodies` that makes use of Gatling EL.
+* `sspTemplateBody` lets you pass a file in `request-bodies` that makes use of Scalate SSP. The session is now transparently passed and bound. One can pass additional parameters,but the binding has to be manual.
+
+Note that one can take full advantage of Scala 2.10 macros for writing template directly in Scala compiled code instead of relying on a template engine. See [Scala 2.10 string interpolation]((http://docs.scala-lang.org/overviews/core/string-interpolation.html) and Fastring (https://github.com/Atry/fastring).
+
+For example:
+
+```scala
+object Templates {
+  val template = (session: Session) =>
+  for {
+    foo = session.getV[String]("foo")
+    bar = session.getV[String]("bar")
+  } yield s"""{
+    foo: $foo,
+    bar: $bar
+  }"""
+}
+```
 
