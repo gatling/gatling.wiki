@@ -6,15 +6,15 @@ If you're building your own protocol implementation, or do massive Scala enginee
 
 # Core
 
-## Scala 2.10
+## Scala 2.10 <a href="#wiki-scala210" name="scala210">#</a>
 
 Gatling 2 uses Scala 2.10. For those using an IDE, beware of using a compatible one.
 
-## Package and GroupId
+## Package and GroupId <a href="#wiki-package" name="package">#</a>
 
 Package and GroupId are now `io.gatling`. Update your build scripts and change the imports in your Simulations.
 
-## Configuration
+## Configuration <a href="#wiki-configuration" name="configuration">#</a>
 
 * `simulation` block has been renamed into `core`
 * `directory` and `timeout` blocks have been moved into core
@@ -24,7 +24,7 @@ Package and GroupId are now `io.gatling`. Update your build scripts and change t
 
 
 
-## Validation
+## Validation <a href="#wiki-validation" name="validation">#</a>
 
 `Validation` is a new thing in Gatling 2.
 
@@ -32,11 +32,11 @@ It's a simplified version of Scalaz Validation. Basically, it's a trait that has
 
 Gatling 2 is massively built on top of it, so that errors can be gracefully handled, such as when build requests, resolving EL or passing custom functions.
 
-## Expression
+## Expression <a href="#wiki-expression" name="expression">#</a>
 
 `Expression[T]` is an alias for `Session => Validation[T]`. It's the compiled result of an EL expression and the expected parameter type for most DSL methods.
 
-## Session
+## Session <a href="#wiki-session" name="session">#</a>
 
 The Session has been under major refactoring. You now have to use:
 * `session(attributeName)` for getting the untyped value of an attribute. This will cause a `NoSuchElementException` is the attribute is missing
@@ -45,7 +45,7 @@ The Session has been under major refactoring. You now have to use:
 * `session.set(attributeName, attributeValue)` for setting an attribute. Note that as Session is immutable, this method returns the new Session.
 
 ## DSL
-### New Inject API
+### New Inject API <a href="#wiki-inject" name="inject">#</a>
 
 The old `users`, `ramp` and `delay` have be removed. You now have a new fluent API that let you profile injection the way you want.
 
@@ -59,23 +59,20 @@ setUp(scn.inject(delay(4 seconds),
          .protocolConfig(httpConf))
 ```
 
-### Checks
+### Misc <a href="#wiki-core-misc" name="core-misc">#</a>
 
 * `transform` is now Option => Option, so one have full control of what's extracted.
-
-### Loops
-
 * `foreach`: the first parameter is now an expression, not the attribute name. So if you've been writing `foreach("foo", "bar")`, you now have to write `foreach("${foo}", "bar")`
 
 # HTTP
 
-## Connections
+## Connections <a href="#wiki-connections" name="connections">#</a>
 
 In Gatling 1, connections are shared amongst users. This behavior does not match real browsers, and doesn't support SSL session tracking.
 
 In Gatling 2, the default behavior is that every user has his own connection pool. This can be tuned with the `shareConnections` configuration param.
 
-## Request Bodies
+## Request Bodies <a href="#wiki-bodies" name="bodies">#</a>
 
 * `body` takes a `Expression[String]` that can be an EL expression that's been implicitly compiled, or a custom Scala function.
 * `byteArrayBody` takes a `Expression[Array[Byte]]`
@@ -100,7 +97,7 @@ object Templates {
 }
 ```
 
-## DSL
+## Misc <a href="#wiki-http-misc" name="http-misc">#</a>
 
 * `multiValuedParam` now takes an EL expression.
 * Shortcuts that didn't specify the value have been removed.
