@@ -79,7 +79,7 @@ In Gatling 2, the default behavior is that every user has his own connection poo
 * `byteArrayBody` takes a `Expression[Array[Byte]]`
 * `rawFileBody` takes the path of a file in `request-bodies` and send it with zero-copy.
 * `elTemplateBody` lets you pass a file in `request-bodies` that makes use of Gatling EL.
-* `sspTemplateBody` lets you pass a file in `request-bodies` that makes use of Scalate SSP. The session is now transparently passed and bound. One can pass additional parameters,but the binding has to be manual.
+* `sspTemplateBody` (**deprecated**) lets you pass a file in `request-bodies` that makes use of Scalate SSP. The session is now transparently passed and bound. One can pass additional parameters,but the binding has to be manual.
 
 Note that one can take full advantage of Scala 2.10 macros for writing template directly in Scala compiled code instead of relying on a template engine. See [Scala 2.10 string interpolation]((http://docs.scala-lang.org/overviews/core/string-interpolation.html) and Fastring (https://github.com/Atry/fastring).
 
@@ -98,6 +98,8 @@ object Templates {
 }
 ```
 
+> Scalate SSP support is deprecated and will be dropped in 2.1. For simple use cases, prefer EL based files, for more complex ones where programming capability is required, prefer standard String interpolation.
+
 ## Processors <a href="#wiki-processors" name="processors">#</a>
 
 * `processRequestBody` takes a `RequestBody => RequestBody` function and let one process the request body before it's being sent to the wire. Gatling ships 2 built-ins: `gzipRequestBody` and `streamRequestBody`.
@@ -115,3 +117,7 @@ object Templates {
 # Graphite <a href="#wiki-graphite" name="http-graphite">#</a>
 
 Graphite DataWriter now supports both TCP (default) and UDP.
+
+# Logs
+
+`simulation.log` file has been redesigned. Beware if you've been building your own DataFileReader.
