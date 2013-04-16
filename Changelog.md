@@ -1,3 +1,22 @@
+## [v2.0.0-M1](https://github.com/excilys/gatling/issues?milestone=23&state=closed) <a href="#wiki-2.0.0-M1" name="2.0.0-M1">#</a>
+
+See full [milestone content](https://github.com/excilys/gatling/issues?milestone=23&state=closed) and [Gatling 2] page.
+
+## [v1.4.7](https://github.com/excilys/gatling/issues?milestone=37&state=closed) <a href="#wiki-1.4.7" name="1.4.7">#</a>
+
+### Fixes
+* [#1047](https://github.com/excilys/gatling/issues/1047) and [#1049](https://github.com/excilys/gatling/issues/1049) Maven: Forked JVM might not exit on Windows, thanks to alvinlin123!
+* [#1066](https://github.com/excilys/gatling/issues/1066) Maven: System properties propagation still not working under Windows
+* [#1074](https://github.com/excilys/gatling/issues/1074) Charts: Broken records cause generation to fail
+* [#1080](https://github.com/excilys/gatling/issues/1080) Charts: Javascript error when request name starts with a number
+
+### Features
+* [#1050](https://github.com/excilys/gatling/issues/1050) Core: Upgrade Slf4j 1.7.5
+* [#1051](https://github.com/excilys/gatling/issues/1051) Core: Upgrade Logback 1.0.11
+* [#1070](https://github.com/excilys/gatling/issues/1070) Charts: Long request names break the menu
+* [#1072](https://github.com/excilys/gatling/issues/1072) HTTP: Upgrade AsyncHttpClient 1.7.13
+* [#1073](https://github.com/excilys/gatling/issues/1073) HTTP: Upgrade Netty 3.6.5
+
 ## [v1.4.6](https://github.com/excilys/gatling/issues?milestone=34&state=closed) <a href="#wiki-1.4.6" name="1.4.6">#</a>
 
 ### Fixes
