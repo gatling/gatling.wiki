@@ -56,8 +56,10 @@ setUp(scn.inject(delay(4 seconds),
                  atOnce(10 users),
                  ramp(10 users) over (5 seconds),
                  constantRate(20 usersPerSec) during (15 seconds),
-                 split(1000 users).into(ramp(10 users) over (10 seconds)).separatedBy(10 seconds),
-                 split(1000 users).into(ramp(10 users) over (10 seconds)).separatedBy(atOnce(30 users))
+                 split(1000 users).into(ramp(10 users) over (10 seconds))
+                                  .separatedBy(10 seconds),
+                 split(1000 users).into(ramp(10 users) over (10 seconds))
+                                  .separatedBy(atOnce(30 users))
          .protocolConfig(httpConf))
 ```
 
