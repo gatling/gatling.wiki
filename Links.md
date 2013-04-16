@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* FastConnect: Gatling – Test de charge et cloudification (in french)
+  * http://blog.fastconnect.fr/?p=1995&cpage=1#comment-23170
 * Rossi Oddet: Devoxx France 2013 Gatling Crash Course (in french):
   * http://blog.roddet.com/2013/03/devoxxfr13-lab-gatling-crash-course/
 * Max De Marzi: Neo4j and Gatling sitting in a tree, Performance T-E-S-T-ing
