@@ -1,6 +1,6 @@
 ## [v2.0.0-M1](https://github.com/excilys/gatling/issues?milestone=23&state=closed) <a href="#wiki-2.0.0-M1" name="2.0.0-M1">#</a>
 
-See full [milestone content](https://github.com/excilys/gatling/issues?milestone=23&state=closed) and [Gatling 2] page.
+See full [milestone content](https://github.com/excilys/gatling/issues?milestone=23&state=closed) and [[Gatling 2]] page.
 
 ## [v1.4.7](https://github.com/excilys/gatling/issues?milestone=37&state=closed) <a href="#wiki-1.4.7" name="1.4.7">#</a>
 
