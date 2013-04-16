@@ -117,6 +117,8 @@ object Templates {
 # Graphite <a href="#wiki-graphite" name="http-graphite">#</a>
 
 Graphite DataWriter now supports both TCP (default) and UDP.
+You can configure which protocol to use to send metrics to Graphite with the "protocol" parameter in gatling.conf ("tcp" or "udp").
+
 
 # Logs
 
