@@ -10,6 +10,8 @@ If you're building your own protocol implementation, or did massive Scala engine
 
 Gatling 2 uses Scala 2.10. For those using an IDE, beware of using a compatible one.
 
+Also note that `akka.util.duration` has been migrated in the `scala.concurrent.duration` package of the Scala library, so you'll have to replace the import in your Simulations.
+
 Also note that Gatling 2 is built with JDK7 and targets JDK6.
 
 ## Package and GroupId <a href="#wiki-package" name="package">#</a>
