@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Nicolas Rémond - Being prepared for traffic peaks with Gatling
+  * http://nremond.github.io/2013/04/20/being-prepared-for-traffic-peaks-with-gatling.html
 * FastConnect: Gatling – Test de charge et cloudification (in french)
   * http://blog.fastconnect.fr/?p=1995
 * Rossi Oddet: Devoxx France 2013 Gatling Crash Course (in french):
