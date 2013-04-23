@@ -6,15 +6,13 @@ You can get Gatling **bundles** as a `.tar.gz` or `.zip` file [here](Downloads).
 
 ## Requirements <a href="#wiki-requirements" name="requirements">#</a>
 
-Gatling is compiled and tested with JDK6.
+Gatling 1 is compiled with JDK6, while Gatling 2 is compiled with JDK7, yet into JDK6 bytecode. In any case, Gatling 1 can't be built with JDK7 as some Swing classes have been parameterized since.
 
 The launch scripts set up JVM options that may only be available since latest JDK6 versions.
 If you use an old JDK6, please consider upgrading, or edit the scripts for removing the unsupported options.
 If you use an JDK < 6, you have to upgrade.
 
-At this time, we recommend not to run Gatling with JDK7. For example, the Netty framework has some experimental features based on NIO2 that are activated when running with JDK7 that might be problematic.
-
-In any case, as of now, Gatling can't be compiled with JDK7 as some Swing classes are now generified.
+Yet, we recommend that you use the latest JDK7. NIO is based on native code, so it depends on JVM implementation and bugs are frequently fixed. For example, NIO have been broken on Oracle JDK7 until 1.7.0_10. Gatling is mostly tested on Oracle JDK7, OS X and Linux.
 
 ## Installing Gatling <a href="#wiki-install" name="install">#</a>
 
