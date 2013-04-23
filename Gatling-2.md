@@ -54,7 +54,7 @@ The old `users`, `ramp` and `delay` have be removed. You now have a new fluent A
 Here's an example:
 
 ```scala
-setUp(scn.inject(delay(4 seconds),
+setUp(scn.inject(nothingFor(4 seconds),
                  atOnce(10 users),
                  ramp(10 users) over (5 seconds),
                  constantRate(20 usersPerSec) during (15 seconds),
