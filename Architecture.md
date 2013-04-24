@@ -29,27 +29,19 @@ Gatling APIs allows developers to add components or even plugins to Gatling easi
 
 ![Gatling APIs](img/gatling-api.png)
 
-As you can see, there are no more than 7 APIs, some are more important than others of course. The 4 most notable APIs of Gatling are the [Charting API](Charting-API), the [Request API](Request-API), the [Feeder API]() and the [Check API]() as they allow you to create plugins for Gatling. The 3 others offer functionalities that you can use in your plugins.
+As you can see, there are no more than 7 APIs, some are more important than others of course. The 4 most notable APIs of Gatling are the Charting-API, the DataWriter-API, the Feeder API and the Check API as they allow you to create plugins for Gatling. The 3 others offer functionalities that you can use in your plugins.
 
 ### Charting API
 This is the API against which [Gatling Highcharts](https://github.com/excilys/gatling-highcharts) is built; it allows one to build the chart reports with any charting library.
 
-More information on the [Charting API Page](Charting-API).
-
 ### Checks API
 This is the API against which [Gatling VTD](https://github.com/excilys/gatling-vtd) is built; it allows one to add check methods in Gatling.
-
-More information on the [Checks API Page](Checks-API).
 
 ### Feeder API
 This API allows one to add sources and strategies for the Feeders. The only existing examples are in [gatling-core](https://github.com/excilys/gatling/tree/master/gatling-core/src/main/scala/com/excilys/ebi/gatling/core/feeder) for the moment.
 
-More information on the [Feeder API Page](Feeder-API).
-
-### Request API
-This API allows one to add support for other protocols in Gatling. It is used in [gatling-http](https://github.com/excilys/gatling/tree/master/gatling-http/src/main/scala/com/excilys/ebi/gatling/http/action) to add support for HTTP requests.
-
-More information on the [Request API Page](Request-API).
+### DataWriter API
+This API allows one to push reporting data to the subsequent writers.
 
 ### Other APIs
 The other APIs are small helpers to help you use some facilities of Gatling without having to code them. You are strongly advised to use as much Gatling's APIs when developing plugins. It will give some consistency to the Gatling Suite ecosystem.
