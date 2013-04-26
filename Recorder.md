@@ -1,4 +1,4 @@
-## Introduction
+## Introduction <a href="#wiki-intro" name="intro">#</a>
 Gatling Recorder is a module which can help writing scenarios for Gatling. Indeed, it could be annoying to write a full scenario from scratch, that's why this module has been created.
 
 This tool acts as a proxy between your browser and the web application you'd like to write a scenario for. Therefore, all you need to do is to navigate through your application as any user would do to record a scenario.
@@ -17,11 +17,11 @@ The recorder is launched thanks to a launch script (as is the engine):
 
 When done, the configuration interface will appear, allowing you to set the different parameters of the recorder.
 
-## Configuration
+## Configuration <a href="#wiki-config" name="config">#</a>
 
 ![Configuration frame](img/recorder-configuration_frame.png)
 
-### Local ports
+### Local ports <a href="#wiki-ports" name="ports">#</a>
 The recorder can log HTTP and HTTPS requests, therefore, it can listen on two ports, one for each protocol.
 
 **_Configuring your browser <a href="#wiki-browser-config" name="browser-config">#</a>_**
@@ -36,12 +36,12 @@ In the "Advanced settings" tab, click on "Network" (or "Connection") and change 
 
 > Note: HTTPS port isn't mandatory if you don't plan to use an HTTPS connection.
 
-### Outgoing proxy
+### Outgoing proxy <a href="#wiki-proxy" name="proxy">#</a>
 If you must access your web application through a proxy, you can set it up in this section. As the configuration of local ports, two different ports can be defined for the outgoing proxy (HTTP & HTTPS).
 
 > Note: If HTTP and HTTPS are on the same port for the outgoing proxy, you need to explicitly specify both.
 
-### Filters
+### Filters <a href="#wiki-filters" name="filters">#</a>
 One may want not to log certain requests, or only some of them. For this purpose, the recorder provides filters that can will be applied on the requests' URI passing through it.
 
 To select whether the requests should be discarded or logged if their URI matches a filter, you can choose which strategy should be used:
@@ -63,26 +63,26 @@ The `-` button is used to delete one or more entries in the table. The right cli
 
 The 'Clear' button removes all filters.
 
-### Output
+### Output <a href="#wiki-output" name="output">#</a>
 Once you have recorded all the requests you wanted, the recorder will save them as a Gatling scenario. Therefore, you need to specify in which folder the generated scenario(s) will be saved. You can either write the path of the folder yourself, or use the `browse` button to get the required folder.
 
 >Note: If you specify a non-existing folder, Gatling Recorder will create it for you. Therefore, the specified path must be writable. Don't make mistakes ;-).
 
-### Preferences
+### Preferences <a href="#wiki-pref" name="pref">#</a>
 Next to the `Start` button, you'll find a "Save preferences" checkbox. If selected, all the configuration settings will be saved in the `gatling-recorder.ini` file located in your home directory.
 
 The next time the recorder will run, all the configuration will be imported automatically from this file.
 
 > Note: To remove saved preferences, delete the `gatling-recorder.ini` file. But if it's just for a one-time run, use the `Clear` button and unselect the "Save preferences" checkbox.
 
-### Start
+### Start <a href="#wiki-start" name="start">#</a>
 Once everything has been configured, press the `Start` button to launch the recorder.
 
-## Running...
+## Running... <a href="#wiki-running" name="running">#</a>
 
 ![Running frame](img/recorder-running_frame.png)
 
-### Recorded Events
+### Recorded Events <a href="#wiki-events" name="events">#</a>
 As you navigate through your application, the recorder will log three kinds of events:
 
 * **_Requests_**: The requests sent by your browser
