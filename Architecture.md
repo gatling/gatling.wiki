@@ -38,7 +38,7 @@ This is the API against which [Gatling Highcharts](https://github.com/excilys/ga
 This is the API against which [Gatling VTD](https://github.com/excilys/gatling-vtd) is built; it allows one to add check methods in Gatling.
 
 ### Feeder API
-This API allows one to add sources and strategies for the Feeders. The only existing examples are in [gatling-core](https://github.com/excilys/gatling/tree/master/gatling-core/src/main/scala/com/excilys/ebi/gatling/core/feeder) for the moment.
+This API allows one to add sources and strategies for the Feeders. The only existing examples are in [gatling-core](https://github.com/excilys/gatling/tree/master/gatling-core/src/main/scala/io/gatling/core/feeder) for the moment.
 
 ### DataWriter API
 This API allows one to push reporting data to the subsequent writers.
