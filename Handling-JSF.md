@@ -1,3 +1,5 @@
+# Basic JSF
+
 JSF requires a parameter named `javax.faces.ViewState` to be captured on every page and be passed in every POST request.
 
 Adding a check for capturing the value and a param on very request would be very cumbersome.
@@ -9,7 +11,7 @@ Define factory methods for building JSF requests that would automatically perfor
 
 import com.excilys.ebi.gatling.core.session.EvaluatableString
 
-val jsfViewStateCheck = regex("""id="javax.faces.ViewState" value="(.*)"""").saveAs("viewState")
+val jsfViewStateCheck = regex("""="javax.faces.ViewState" value="([^"]*)"""").saveAs("viewState")
 def jsfGet(name: String, url: EvaluatableString) = http(name).get(url).check(jsfViewStateCheck)
 def jsfPost(name: String, url: EvaluatableString) = http(name).post(url).param("javax.faces.ViewState", "${viewState}").check(jsfViewStateCheck)
 ```
@@ -33,3 +35,16 @@ val scn = scenario("Scenario Name")
 ```
 
 >Note: The sample above is taken from the [Primefaces demo](http://www.primefaces.org/showcase-labs)
+
+# Trinidad
+
+Trinidad's `_afPfm` query parameter can be handled in a similar fashion:
+
+```scala
+val jsfPageFlowCheck = regex("""\?_afPfm=([^"]*)"""").saveAs("afPfm")
+val jsfViewStateCheck = regex("""="javax.faces.ViewState" value="([^"]*)"""").saveAs("viewState")
+def jsfGet(name: String, url: EvaluatableString) = http(name).get(url).check(jsfViewStateCheck)
+def jsfPost(name: String, url: EvaluatableString) = http(name).post(url).param("javax.faces.ViewState", "${viewState}").check(jsfViewStateCheck).check(jsfPageFlowCheck)
+def trinidadPost(name: String, url: EvaluatableString) = http(name).post(url).param("javax.faces.ViewState", "${viewState}").queryParam("_afPfm", "${afPfm}").check(jsfViewStateCheck).check(jsfPageFlowCheck)
+def trinidadDownload(name: String, url: EvaluatableString) = http(name).post(url).param("javax.faces.ViewState", "${viewState}").queryParam("_afPfm", "${afPfm}")
+```
