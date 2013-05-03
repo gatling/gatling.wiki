@@ -79,7 +79,7 @@ The example below shows the default values.
 </configuration>
 ```
 
-See [source code](https://github.com/excilys/gatling/blob/master/gatling-maven-plugin/src/main/java/com/excilys/ebi/gatling/mojo/GatlingMojo.java) for more documentation. 
+See [source code](https://github.com/excilys/gatling/blob/1.5.X/gatling-maven-plugin/src/main/java/com/excilys/ebi/gatling/mojo/GatlingMojo.java) for more documentation. 
 
 ## Override the logback.xml file <a href="#wiki-logback" name="logback">#</a>
 
