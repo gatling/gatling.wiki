@@ -1,4 +1,17 @@
+## [v2.0.0-M2](https://github.com/excilys/gatling/issues?milestone=35&state=closed) <a href="#wiki-2.0.0-M2" name="2.0.0-M2">#</a>
 
+This version also contains all the fixes and features from 1.5.0.
+
+### Fixes
+* [#1093](https://github.com/excilys/gatling/issues/1093) Charts: Broken link if request name contains #
+* [#1098](https://github.com/excilys/gatling/issues/1098) App: Fix regex for scala-compiler jar, thanks to @nap-stig
+* [#1124](https://github.com/excilys/gatling/issues/1124) Charts: Invalid JSON file
+* [#1136](https://github.com/excilys/gatling/issues/1136) Core: else branch of ifOrElse always ignored
+
+### Features
+* [#827](https://github.com/excilys/gatling/issues/827) and [#1085](https://github.com/excilys/gatling/issues/1085) Recorder: Generate Simulation from HAR file
+* [#966](https://github.com/excilys/gatling/issues/966) and [#1090](https://github.com/excilys/gatling/issues/1090) Output final stats to console, thanks to @jaypatel512
+* [#1105](https://github.com/excilys/gatling/issues/1105) Add an `exitASAP` to `during` and `asLongAs` loops so that exit condition is evaluated on every action instead of once per iteration
 
 ## [v1.5.0](https://github.com/excilys/gatling/issues?milestone=38&state=closed) <a href="#wiki-1.5.0" name="1.5.0">#</a>
 
@@ -22,7 +35,6 @@
 * [#1126](https://github.com/excilys/gatling/issues/1126) Graphite: Add a light mode for GraphiteDataWriter
 * [#1134](https://github.com/excilys/gatling/issues/1135) and (https://github.com/excilys/gatling/issues/) App: Allow simulation description to be configurable via conf file / CLI, thanks to @cprice-puppet
 * [#1137](https://github.com/excilys/gatling/issues/1137) Refactor doIfOrElse(String, String) into doIfEqualsOfElse(Expression[String], Expression[String])
-
 
 ## [v2.0.0-M1](https://github.com/excilys/gatling/issues?milestone=23&state=closed) <a href="#wiki-2.0.0-M1" name="2.0.0-M1">#</a>
 
