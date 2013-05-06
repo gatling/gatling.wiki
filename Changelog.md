@@ -11,7 +11,7 @@ This version also contains all the fixes and features from 1.5.0.
 ### Features
 * [#827](https://github.com/excilys/gatling/issues/827) and [#1085](https://github.com/excilys/gatling/issues/1085) Recorder: Generate Simulation from HAR file
 * [#966](https://github.com/excilys/gatling/issues/966) and [#1090](https://github.com/excilys/gatling/issues/1090) Output final stats to console, thanks to @jaypatel512
-* [#1105](https://github.com/excilys/gatling/issues/1105) Add an `exitASAP` to `during` and `asLongAs` loops so that exit condition is evaluated on every action instead of once per iteration
+* [#1105](https://github.com/excilys/gatling/issues/1105) and [#1113](https://github.com/excilys/gatling/issues/1113) Add an `exitASAP` to `during` and `asLongAs` loops so that exit condition is evaluated on every action instead of once per iteration
 
 ## [v1.5.0](https://github.com/excilys/gatling/issues?milestone=38&state=closed) <a href="#wiki-1.5.0" name="1.5.0">#</a>
 
