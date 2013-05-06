@@ -1,3 +1,29 @@
+
+
+## [v1.5.0](https://github.com/excilys/gatling/issues?milestone=38&state=closed) <a href="#wiki-1.5.0" name="1.5.0">#</a>
+
+### Fixes
+* [#1094](https://github.com/excilys/gatling/issues/1094) HTTP: JsonPath and XPath checks consume the response body
+* [#1095](https://github.com/excilys/gatling/issues/1095) Charts: Charts names encoding problem
+* [#1116](https://github.com/excilys/gatling/issues/1116) Core: DataWriter race condition
+* [#1127](https://github.com/excilys/gatling/issues/1127) Recorder: Invalid dot in chains
+* [#1133](https://github.com/excilys/gatling/issues/1133) HTTP: Don't drop query params inlined in the URL
+
+### Features
+* [#1055](https://github.com/excilys/gatling/issues/1055) Core: Reorganize gatling.conf
+* [#1099](https://github.com/excilys/gatling/issues/1099) Core: Override `gatling.data.writers` from System properties
+* [#1101](https://github.com/excilys/gatling/issues/1101) and [#1102](https://github.com/excilys/gatling/issues/1102) Recorder: Override default keystore, thanks to @cprice-puppet
+* [#1114](https://github.com/excilys/gatling/issues/1114) Core: Switch from Jodd to Jsoup as CSS selectors implementation
+* [#1115](https://github.com/excilys/gatling/issues/1115) Drop custom JsonPath in favor of Jayway one
+* [#1117](https://github.com/excilys/gatling/issues/1117) HTTP: Add `HttpProtocolConfiguration.shareClient` to have one http client per user (disabled by default)
+* [#1119](https://github.com/excilys/gatling/issues/1119) HTTP: Add `HttpProtocolConfiguration.shareConnections` to have one http client per user (enabled by default)
+* [#1121](https://github.com/excilys/gatling/issues/1121) HTTP: Add Session attributes for setting SSL Engine per user
+* [#1125](https://github.com/excilys/gatling/issues/1125) Core: Add a light mode for ConsoleDataWriter
+* [#1126](https://github.com/excilys/gatling/issues/1126) Graphite: Add a light mode for GraphiteDataWriter
+* [#1134](https://github.com/excilys/gatling/issues/1135) and (https://github.com/excilys/gatling/issues/) App: Allow simulation description to be configurable via conf file / CLI, thanks to @cprice-puppet
+* [#1137](https://github.com/excilys/gatling/issues/1137) Refactor doIfOrElse(String, String) into doIfEqualsOfElse(Expression[String], Expression[String])
+
+
 ## [v2.0.0-M1](https://github.com/excilys/gatling/issues?milestone=23&state=closed) <a href="#wiki-2.0.0-M1" name="2.0.0-M1">#</a>
 
 See full [milestone content](https://github.com/excilys/gatling/issues?milestone=23&state=closed) and [[Gatling 2]] page.
