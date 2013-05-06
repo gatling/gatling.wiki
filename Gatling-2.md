@@ -1,6 +1,6 @@
 # Livin' on the Edge
 
-Gatling 2 is currently under development. We've been doing massive refactoring on the inner APIs, sometimes on the outer ones. We've reached a point where we consider the APIs stable enough so that we can release a first milestone and start building new features on top of it.
+Gatling 2 is currently under development. We've been doing massive refactoring on the inner APIs, sometimes on the outer ones. We've reached a point where we consider the APIs stable enough so that we can release milestones and start building new features on top of it.
 
 If you're building your own protocol implementation, or did massive Scala engineering, we encourage you go with this milestone instead of producing more code against old/removed APIs.
 
@@ -17,14 +17,6 @@ Also note that Gatling 2 is built with JDK7 and targets JDK6.
 ## Package and GroupId <a href="#wiki-package" name="package">#</a>
 
 Package and GroupId are now `io.gatling`. Update your build scripts and change the imports in your Simulations.
-
-## Configuration <a href="#wiki-configuration" name="configuration">#</a>
-
-* `simulation` block has been renamed into `core`
-* `directory` and `timeout` blocks have been moved into core
-* `clazz` parameter has been renamed into `simulationClass``
-* new `shareConnections` parameter
-* new `cache` block
 
 ## Validation <a href="#wiki-validation" name="validation">#</a>
 
