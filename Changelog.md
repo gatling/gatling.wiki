@@ -36,6 +36,8 @@ This version also contains all the fixes and features from 1.5.0.
 * [#1134](https://github.com/excilys/gatling/issues/1135) and (https://github.com/excilys/gatling/issues/) App: Allow simulation description to be configurable via conf file / CLI, thanks to @cprice-puppet
 * [#1137](https://github.com/excilys/gatling/issues/1137) Refactor doIfOrElse(String, String) into doIfEqualsOfElse(Expression[String], Expression[String])
 
+> Note: Beware that the configuration file has changed, so the System property names to override it too! Please check the new file.
+
 ## [v2.0.0-M1](https://github.com/excilys/gatling/issues?milestone=23&state=closed) <a href="#wiki-2.0.0-M1" name="2.0.0-M1">#</a>
 
 See full [milestone content](https://github.com/excilys/gatling/issues?milestone=23&state=closed) and [[Gatling 2]] page.
