@@ -1,3 +1,11 @@
+* 2.0.0-M2
+  * [TAR](http://goo.gl/vWomP)
+  * [ZIP](http://goo.gl/tLOeR)
+
+* 1.5.0
+  * [TAR](http://goo.gl/0tx3T)
+  * [ZIP](http://goo.gl/WNlI0)
+
 * 2.0.0-M1
   * [TAR](http://goo.gl/P0hEp)
   * [ZIP](http://goo.gl/za98V)
