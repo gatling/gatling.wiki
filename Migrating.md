@@ -1,3 +1,10 @@
+## From 1.4.6 to 1.5.0 <a href="#wiki-1.5.0" name="wiki-1.5.0">#</a>
+
+* the `gatling.conf` file format has changed (some blocks have been moved, so fields renamed)
+* the custom JsonPath engine has been dropped in favor of [Jayway's one](https://github.com/jayway/JsonPath). Checkout [here](http://goessner.net/articles/JsonPath) for the new syntax. You can also use [this site](http://jsonpath.curiousconcept.com) to check your expressions.
+* By default, users now have their own HTTP connections. This behavior can be disabled (connections will be share) with `.shareConnection` when setting the HTTP protocol.
+* `doIfOrElse` has been renamed into `doIfEqualsOrElse`
+
 ## From 1.4.5 to 1.4.6 <a href="#wiki-1.4.6" name="wiki-1.4.6">#</a>
 
 * The maven plugin property named `simulation` was causing a clash with `gatling.conf` when passed as System property `-Dgatling.simulation`. As a consequence, it was renamed into `simulationClass`. Please update your pom.xml or your System properties if you were using it.
