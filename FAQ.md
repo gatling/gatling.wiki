@@ -76,6 +76,8 @@ Those are currently:
 * first byte received timestamp
 * last byte received timestamp
 
+A timestamp is of course the number of milliseconds since epoch.
+
 Beware that the format of this file is an implementation details of the FileDataWriter/FileDataReader combo, so it might be subject to changes.
 
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
