@@ -71,12 +71,15 @@ No. It was possible in old versions, but it caused tons of problems, so we remov
 **<a href="#wiki-simulation-log" name="simulation-log">Q</a>: What's the meaning of the 4 longs in simulation.log file?**
 
 Those are currently:
-* first byte sent timestamp
-* last byte sent timestamp
-* first byte received timestamp
-* last byte received timestamp
+1. first byte sent timestamp
+2. last byte sent timestamp
+3. first byte received timestamp
+4. last byte received timestamp
 
 A timestamp is of course the number of milliseconds since epoch.
+
+* response time (in ms) = 4 - 1
+* latency (in ms) = 3 - 2
 
 Beware that the format of this file is an implementation details of the FileDataWriter/FileDataReader combo, so it might be subject to changes.
 
