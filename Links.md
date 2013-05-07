@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Justin Steffy - REST API Integration Testing with Gatling
+  * rest-api-integration-testing-with-gatling
 * Nicolas Rémond - Being prepared for traffic peaks with Gatling
   * http://nremond.github.io/2013/04/20/being-prepared-for-traffic-peaks-with-gatling.html
 * FastConnect: Gatling – Test de charge et cloudification (in french)
