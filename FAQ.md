@@ -71,6 +71,7 @@ No. It was possible in old versions, but it caused tons of problems, so we remov
 **<a href="#wiki-simulation-log" name="simulation-log">Q</a>: What's the meaning of the 4 longs in simulation.log file?**
 
 Those are currently:
+
 1. first byte sent timestamp
 2. last byte sent timestamp
 3. first byte received timestamp
