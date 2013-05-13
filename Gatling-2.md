@@ -122,3 +122,9 @@ You can configure which protocol to use to send metrics to Graphite with the "pr
 # Logs
 
 `simulation.log` file has been redesigned. Beware if you've been building your own DataFileReader.
+
+# Recorder
+
+You can now import an HAR (Http Archive) into the Recorder and convert it to a Gatling simulation.
+HAR files can be obtained using the Chrome Developer Tools or with Firebug and the NetExport Firebug extension.
+To import an HAR file, select the "HAR converter" mode in the top right dropdown in the Recorder.
