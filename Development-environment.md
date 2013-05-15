@@ -4,10 +4,30 @@ As we chose to push Gatling on Github, it is likely that other people will want 
 
 * Java Development Kit 6.
 * Git 1.7 or later.
-* Eclipse 3.7 (Indigo) or 4.2 (Juno).
-* Scala IDE plugin: http://scala-ide.org You'll have to grab the nighly builds in running on Juno.
-* Maven Integration for Eclipse Plugin : Juno Update Site > Collaboration > m2e
-* Maven Integration for Scala Plugin. Update Site: http://alchim31.free.fr/m2e-scala/update-site
+* Eclipse 4.2 (Juno).
+* Scala IDE plugin: http://scala-ide.org. Beware of grabbing the right Scala version: Gatling 1 uses Scala 2.9 while Gatling 2 uses Scala 2.10.
+* Maven Integration for Scala Plugin (grab m2e AND m2e-scala there). Update Site: http://alchim31.free.fr/m2e-scala/update-site
+
+You might want to properly tune the JVM in `eclipse.ini` to get eclipse run properly. Here's a set up example:
+
+```
+-Xmn256m
+-Xmx2048m
+-Xss2m
+-XX:MaxPermSize=256m
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:+AggressiveOpts
+-XX:+OptimizeStringConcat
+-XX:+UseFastAccessorMethods
+-XX:+UseParNewGC
+-XX:+UseConcMarkSweepGC
+-XX:+CMSParallelRemarkEnabled
+-XX:SurvivorRatio=8
+-XX:MaxTenuringThreshold=1
+-XX:CMSInitiatingOccupancyFraction=75
+-XX:+UseCMSInitiatingOccupancyOnly
+-XX:+CMSClassUnloadingEnabled
+```
 
 ## Importing Project into Eclipse
 
