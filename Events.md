@@ -1,8 +1,8 @@
 ## Upcoming
 
-* _May 15th, 2013_ SwissJUG with Nicolas Rémond
 * _May 16th, 2013_ [MarsJUG](http://marsjug.org/#reunions) with Stéphane Landelle and Pierre Dal-Pra
 * _June 14th, 2013_ [GeekOut](http://geekout.ee/conference/schedule) with Stéphane Landelle
+* _June 19th, 2013_ [SwissJUG](http://www.jug.ch/html/events/2013/gatling_be.html) with Nicolas Rémond
 * _September 17th, 2013_ [LyonJUG](http://www.lyonjug.org) with Stéphane Landelle
 
 ## Passed
