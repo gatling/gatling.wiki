@@ -1,3 +1,7 @@
+* 1.5.1
+  * [TAR](http://goo.gl/xM4SC)
+  * [ZIP](http://goo.gl/uTkF3)
+
 * 2.0.0-M2
   * [TAR](http://goo.gl/vWomP)
   * [ZIP](http://goo.gl/tLOeR)
