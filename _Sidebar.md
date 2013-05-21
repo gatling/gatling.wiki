@@ -1,4 +1,4 @@
-## 05/06/2013 Gatling 1.5.0 and 2.0.0-M2 are out
+## 05/21/2013 Gatling 1.5.1 is out
 
 ## [[Downloads]]
 ## [**DSL Cheat Sheet**](http://gatling-tool.org/cheat-sheet)

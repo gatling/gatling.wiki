@@ -1,3 +1,20 @@
+## [v1.5.1](https://github.com/excilys/gatling/issues?milestone=35&state=closed) <a href="#wiki-1.5.1" name="1.5.1">#</a>
+
+### Fixes
+* [#1139](https://github.com/excilys/gatling/issues/1139) Core: Round-Robin feeder memory leak
+* [#1146](https://github.com/excilys/gatling/issues/1146) HTTP: Set AHC maxRetry to 0 by default
+* [#1155](https://github.com/excilys/gatling/issues/1155) Recorder: Recorder doesn't dump with selected encoding
+* [#1157](https://github.com/excilys/gatling/issues/1157) Recorder: Recorder doesn't properly extract bodies
+
+### Features
+* [#1063](https://github.com/excilys/gatling/issues/1063) Maven: Allow one to skip gatling tests
+* [#1138](https://github.com/excilys/gatling/issues/1138) HTTP: Backport support for poorly encoded Location header
+* [#1145](https://github.com/excilys/gatling/issues/1145) Core: Let exec take a Scenario
+* [#1160](https://github.com/excilys/gatling/issues/1160) HTTP: Add session to log triggered by request failure
+* [#1162](https://github.com/excilys/gatling/issues/1162) Jenkins: Multiple gatling runs in single jenkins job
+* [#1170](https://github.com/excilys/gatling/issues/1170) Core: Revive Jodd support, make it default implementation
+* [#1171](https://github.com/excilys/gatling/issues/1171) Core: Backport extractors caching to 1.5
+
 ## [v2.0.0-M2](https://github.com/excilys/gatling/issues?milestone=35&state=closed) <a href="#wiki-2.0.0-M2" name="2.0.0-M2">#</a>
 
 This version also contains all the fixes and features from 1.5.0.
