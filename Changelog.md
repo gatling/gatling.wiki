@@ -1,5 +1,10 @@
 ## [v1.5.1](https://github.com/excilys/gatling/issues?milestone=35&state=closed) <a href="#wiki-1.5.1" name="1.5.1">#</a>
 
+> From this version, one can:
+* use `-Dgatling.test.skip` in order to disable the gatling maven plugin
+* chose between `jodd` and `jsoup` in `gatling.conf` for the CSS Selector engine
+* display multiple Simulations (launched in multiple maven plugin executions for example) in the Jenkins plugin
+
 ### Fixes
 * [#1139](https://github.com/excilys/gatling/issues/1139) Core: Round-Robin feeder memory leak
 * [#1146](https://github.com/excilys/gatling/issues/1146) HTTP: Set AHC maxRetry to 0 by default
@@ -11,7 +16,7 @@
 * [#1138](https://github.com/excilys/gatling/issues/1138) HTTP: Backport support for poorly encoded Location header
 * [#1145](https://github.com/excilys/gatling/issues/1145) Core: Let exec take a Scenario
 * [#1160](https://github.com/excilys/gatling/issues/1160) HTTP: Add session to log triggered by request failure
-* [#1162](https://github.com/excilys/gatling/issues/1162) Jenkins: Multiple gatling runs in single jenkins job
+* [#1162](https://github.com/excilys/gatling/issues/1162) Jenkins: Multiple gatling runs in single jenkins job, thanks to @cprice-puppet
 * [#1170](https://github.com/excilys/gatling/issues/1170) Core: Revive Jodd support, make it default implementation
 * [#1171](https://github.com/excilys/gatling/issues/1171) Core: Backport extractors caching to 1.5
 
