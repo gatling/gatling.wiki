@@ -1,4 +1,4 @@
-## [v1.5.1](https://github.com/excilys/gatling/issues?milestone=35&state=closed) <a href="#wiki-1.5.1" name="1.5.1">#</a>
+## [v1.5.1](https://github.com/excilys/gatling/issues?milestone=40&state=closed) <a href="#wiki-1.5.1" name="1.5.1">#</a>
 
 > From this version, one can:
 * use `-Dgatling.test.skip` in order to disable the gatling maven plugin
