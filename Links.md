@@ -15,9 +15,11 @@
 
 ## Articles about Gatling:
 
+* Rossi Oddet - Gatling 2 : La Nouvelle API d'injection (in french)
+  * http://blog.roddet.com/2013/06/gatling2-new-inject-api
 * Laurent Bristiel - Getting started with Gatling for stress test
   * http://laurent.bristiel.com/getting-started-with-gatling-for-stress-test
-* Rossi Oddet - Gatling 2 : Support Du Format HAR (in fresh)
+* Rossi Oddet - Gatling 2 : Support Du Format HAR (in french)
   * http://blog.roddet.com/2013/06/gatling2-har-support
 * Justin Steffy - REST API Integration Testing with Gatling
   * http://devblog.orgsync.com/rest-api-integration-testing-with-gatling
