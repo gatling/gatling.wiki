@@ -1,3 +1,24 @@
+## [v1.5.2](https://github.com/excilys/gatling/issues?milestone=41&state=closed) <a href="#wiki-1.5.2" name="1.5.2">#</a>
+
+### Fixes
+* [#1203](https://github.com/excilys/gatling/issues/1203) Recorder: Recorder doesn't record binary bodies correctly
+* [#1204](https://github.com/excilys/gatling/issues/1204) Core: CSV parser escapeChar doesn't work properly
+* [#1213](https://github.com/excilys/gatling/issues/1213) Maven: When skipping, maven plugin shouldn't parse args
+* [#1214](https://github.com/excilys/gatling/issues/1214) Core: Race condition in DataWriter.uninitialized
+* [#1216](https://github.com/excilys/gatling/issues/1216) HTTP: Have query param support both "foo=" and "foo" forms
+* [#1223](https://github.com/excilys/gatling/issues/1223) Core: JsonPath with array element NPE when the array is actually null
+* [#1225](https://github.com/excilys/gatling/issues/1225) Charts: Dots in javascript variable names make jQuery crash
+
+### Features
+* [#1209](https://github.com/excilys/gatling/issues/1209) HTTP: Gatling doesn't honor RFC6265 cookie encoding style
+* [#1217](https://github.com/excilys/gatling/issues/1217) HTTP: Support AHC maxConnectionLifeTime
+* [#1221](https://github.com/excilys/gatling/issues/1221) HTTP: HEAD verb can have a body
+* [#1222](https://github.com/excilys/gatling/issues/1222) HTTP: Add OPTIONS verb support
+* [#1235](https://github.com/excilys/gatling/issues/1235) HTTP: Expose Virtual Host configuration
+* [#1240](https://github.com/excilys/gatling/issues/1240) HTTP: Add HttpProtocol.baseHeaders(headers)
+
+### Features
+
 ## [v1.5.1](https://github.com/excilys/gatling/issues?milestone=40&state=closed) <a href="#wiki-1.5.1" name="1.5.1">#</a>
 
 > From this version, one can:
