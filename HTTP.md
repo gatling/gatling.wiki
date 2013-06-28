@@ -6,7 +6,7 @@ HTTP requests are declared in `exec()` method, eg:
 exec( http(...).queryParam(...) )
 ```
 
-## Preamble: a Word on Tuning <a href="#wiki-tuning" name="tuning">#</a>
+## Preamble: a Word on Tuning <a href="#tuning" name="tuning">#</a>
 
 ### Connection sharing <a href="#connection-sharing" name="connection-sharing">#</a>
 First of all, be aware that since 1.5.0, virtual users behave by default as distinct user agents, in the sense that they have their own connections. This behavior is the default as we believe most people want to emulate browsers. This behavior is also the only way to have SSL session tracking work.
