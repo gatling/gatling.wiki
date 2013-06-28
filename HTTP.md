@@ -157,6 +157,10 @@ The following built-in functions are automatically available:
 Beware that, as an optimization, Gatling doesn't pile up response chunks unless a check is defined on the response body.
 If you don't want to set up a check and still want to get the response body from `responseInfoExtractor`, you have to disable this feature. Just add `.disableResponseChunksDiscarding` to an HTTP Protocol Configuration definition.
 
+#### `shareConnections` _(since 1.5.0)_
+
+By default, virtual users don't share connections. Use this option to change this behavior.
+
 ## Cookies handling <a href="#wiki-cookies" name="cookies">#</a>
 
 Gatling transparently handles cookies, just like a browser would (they are actually stored in the user Session).
