@@ -6,6 +6,31 @@ HTTP requests are declared in `exec()` method, eg:
 exec( http(...).queryParam(...) )
 ```
 
+## Preamble: a Word on Tuning <a href="#tuning" name="tuning">#</a>
+
+### Connection sharing <a href="#connection-sharing" name="connection-sharing">#</a>
+First of all, be aware that since 1.5.0, virtual users behave by default as distinct user agents, in the sense that they have their own connections. This behavior is the default as we believe most people want to emulate browsers. This behavior is also the only way to have SSL session tracking work.
+
+If this is not your use case and want your virtual users to share the same connections, you might want to change this behavior. If so, please have a look at the [`shareConnections`](#shareConnections) HTTP protocol configuration.
+
+### OS Tuning <a href="#os-tuning" name="os-tuning">#</a>
+
+Depending on your OS, you might have to tweak a few options so that you can massively open new sockets and reach heavy load.
+
+For example, on X platforms, you imperatively have to increase the number of files you can open with `ulimit -n`.
+
+Under Mac OS/X Lion you need to run the following commands in order to "unbuckle the belts":
+
+```
+sudo sysctl -w kern.maxfilesperproc=200000
+sudo sysctl -w kern.maxfiles=200000
+sudo sysctl -w net.inet.ip.portrange.first=1024
+```
+
+You could also have to increase your [ephemeral port range](http://www.ncftp.com/ncftpd/doc/misc/ephemeral_ports.html) or tune your TCP time out so that they expire faster.
+
+Here's also a good entry point: https://github.com/0xdata/h2o/wiki/EC2-hosts-configuration-and-tuning
+
 ## Protocol Configuration <a href="#wiki-protocol-config" name="protocol-config">#</a>
 
 As every protocol in Gatling, the HTTP protocol can be configured for a scenario. This is done thanks to the following statements:
