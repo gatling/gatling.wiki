@@ -55,7 +55,7 @@ class SimulationWithFollowRedirect extends Simulation { (3)
 
 In this tutorial, you'll be playing with an e-banking application named 'excilys-bank' deployed on Cloud Foundry at the following url:
 
-[http://excilys-bank-web.cloudfoundry.com](http://excilys-bank-web.cloudfoundry.com)
+[http://excilysbank.gatling.cloudbees.net](http://excilysbank.gatling.cloudbees.net)
 
 This application was developed by [eBusiness Information, Excilys Group] (http://www.ebusinessinformation.fr) to serve as a testing base for Gatling's performances.
 
@@ -104,7 +104,7 @@ After configuring the recorder, all you have to do is to start it and configure 
 
 All you have to do now is to browse the application:
 
-1. Go to the website: http://excilys-bank-web.cloudfoundry.com/
+1. Go to the website: http://excilysbank.gatling.cloudbees.net
 2. Authenticate using these credentials:
  * username = `user1`
  * password = `password1`
@@ -132,7 +132,7 @@ This file is a real Scala class, whose unique method `apply` contains 4 differen
 
 The first element is the configuration of the HTTP protocol.
 In this example, this configuration is very basic and just defines the base URL that will be prepended to all the relative paths in the scenario definition.
-Here, the base URL is `http://excilys-bank-web.cloudfoundry.com`.
+Here, the base URL is `http://excilysbank.gatling.cloudbees.net`.
 
 The HTTP Configuration is stored as a Scala value so that we can set it later in the simulation definition.
 
@@ -170,17 +170,17 @@ HTTP requests are defined as follows in a scenario:
 
 The example above produces a POST HTTP request that authenticate the user with its credentials :
     
-    POST http://excilys-bank-web.cloudfoundry.com/login 
+    POST http://excilysbank.gatling.cloudbees.net/login 
     Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
     Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7
     Accept-Encoding: gzip,deflate
     Accept-Language: fr,en-us;q=0.7,en;q=0.3
-    Host: excilys-bank-web.cloudfoundry.com
+    Host: excilysbank.gatling.cloudbees.net
     Keep-Alive: 115
     User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.2.17) Gecko/20110422 Ubuntu/9.10 Firefox/3.6.17
     Content-Length: 33
     Content-Type: application/x-www-form-urlencoded
-    Referer: http://excilys-bank-web.cloudfoundry.com/public/login.html
+    Referer: http://excilysbank.gatling.cloudbees.net/public/login.html
 
     username=user1&password=password1
 
@@ -226,7 +226,7 @@ To increase the number of simulated users, all you have to do is to change the c
 scn.users(10).protocolConfig(httpConf)
 ```
 
->Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our CloudFoundry instance ;-)
+>Note: Here we set only 10 users, because we don't want to flood our test web application, please be kind and don't crash our Cloudbees instance ;-)
 
 For more information about Feeders, see the [Feeders](Feeders) reference section.
 
