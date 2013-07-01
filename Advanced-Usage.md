@@ -169,7 +169,7 @@ import com.excilys.ebi.gatling.http.Predef._
 import com.excilys.ebi.gatling.jdbc.Predef._
 
 class AdvancedExampleSimulation extends Simulation {
-  val urlBase = "http://excilys-bank-web.cloudfoundry.com"
+  val urlBase = "http://excilysbank.gatling.cloudbees.net"
   val httpConf = httpConfig.baseURL(urlBase)
 
   setUp(SomeScenario.scn.users(10).ramp(10).protocolConfig(httpConf),
