@@ -1,11 +1,12 @@
 ## Upcoming
 
-* _June 14th, 2013_ [GeekOut](http://geekout.ee/conference/schedule) with Stéphane Landelle
-* _June 19th, 2013_ [SwissJUG](http://www.jug.ch/html/events/2013/gatling_be.html) with Nicolas Rémond
+* _July 9th, 2013_ [Human Talks Grenoble](http://humantalks.com/cities/grenoble/events/7) with Laurent Bristiel
 * _September 17th, 2013_ [LyonJUG](http://www.lyonjug.org) with Stéphane Landelle
 
 ## Passed
 
+* _June 19th, 2013_ [SwissJUG](http://www.jug.ch/html/events/2013/gatling_be.html) with Nicolas Rémond
+* _June 14th, 2013_ [GeekOut](http://geekout.ee/conference/schedule) with Stéphane Landelle
 * _May 16th, 2013_ [MarsJUG](http://marsjug.org/#reunions) with Stéphane Landelle and Pierre Dal-Pra
 * _March 27th, 2013_ [DevoxxFR](http://www.devoxx.com/display/FR13/Lab+Day+1) Lab with Stéphane Landelle and Pierre Dal-Pra
 * _March 4th, 2013_ [Alpes JUG](http://www.alpesjug.fr/?p=1878) with Stéphane Landelle and Pierre Dal-Pra
