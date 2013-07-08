@@ -99,8 +99,8 @@ For example:
 object Templates {
   val template: Expression[String] = (session: Session) =>
   for {
-    foo = session.getV[String]("foo")
-    bar = session.getV[String]("bar")
+    foo = session("foo").validate[String]
+    bar = session("bar").validate[String]
   } yield s"""{
     foo: $foo,
     bar: $bar
