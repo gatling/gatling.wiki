@@ -1,3 +1,37 @@
+## [v2.0.0-M3](https://github.com/excilys/gatling/issues?milestone=36&state=closed) <a href="#wiki-2.0.0-M3" name="2.0.0-M3">#</a>
+
+This version also contains all the fixes and features from 1.5.1 and 1.5.2.
+
+### Fixes
+* [#1140](https://github.com/excilys/gatling/issues/1140) Core: Fix during loop
+* [#1148](https://github.com/excilys/gatling/issues/1148) Core: Remove Expression type alias that messes up with implicit conversions
+* [#1153](https://github.com/excilys/gatling/issues/1153) Recorder: Bug with URI parsing
+* [#1154](https://github.com/excilys/gatling/issues/1154) Recorder: Protect headers
+* [#1183](https://github.com/excilys/gatling/issues/1183) Charts: Incorrect OK/KO counts on groups
+* [#1207](https://github.com/excilys/gatling/issues/1207) HTTP: Additional CRLF when no Content-Disposition in multipart
+* [#1219](https://github.com/excilys/gatling/issues/1219) Recorder: Protected values in HAR files
+* [#1224](https://github.com/excilys/gatling/issues/1224) Core: Don't eagerly fetch resources from classpath
+* [#1243](https://github.com/excilys/gatling/issues/1243) Core: Div by 0 in ramp injection
+* [#1244](https://github.com/excilys/gatling/issues/1244) Charts: Percentage round up
+* [#1257](https://github.com/excilys/gatling/issues/1257) Core: TryMax exit condition
+* [#1259](https://github.com/excilys/gatling/issues/1259) Core: Wrong behavior when existASAP = false (repeat, foreach)
+* [#1266](https://github.com/excilys/gatling/issues/1266) Core: TryMax doesn't log inner groups
+* [#1270](https://github.com/excilys/gatling/issues/1270) App: Wrong behavior when simulation compiled class already exists
+
+### Features
+* [#62](https://github.com/excilys/gatling/issues/62) and [#1142](https://github.com/excilys/gatling/issues/1142) JDBC: Store stats in RDBMS, contributed by Jay Patel (@jaypatel512)
+* [#1083](https://github.com/excilys/gatling/issues/1083), [#1084](https://github.com/excilys/gatling/issues/1084) and [#1208](https://github.com/excilys/gatling/issues/1208)  Core: Support loading resources (feeder, bodies) from classpath
+* [#1163](https://github.com/excilys/gatling/issues/1163) and [#1166](https://github.com/excilys/gatling/issues/1166) HTTP: Multipart support
+* [#1176](https://github.com/excilys/gatling/issues/1176) Recorder: Generate inline queries instead of queryParams
+* [#1181](https://github.com/excilys/gatling/issues/1181) Charts: Display KO percentages
+* [#1182](https://github.com/excilys/gatling/issues/1182) and [#1265](https://github.com/excilys/gatling/issues/1265) Recorder: Handle pauses around tags, contributed by Sébastien Keller (@Skeebl)
+* [#1185](https://github.com/excilys/gatling/issues/1185) Core: Expose XML parser config in gatling.conf
+* [#1211](https://github.com/excilys/gatling/issues/1211) HTTP: Drop Scalate's SSP
+* [#1226](https://github.com/excilys/gatling/issues/1226) HTTP: Make SSL store type optional
+* [#1237](https://github.com/excilys/gatling/issues/1237) HTTP: Make request bodies cache configurable
+* [#1252](https://github.com/excilys/gatling/issues/1252) Charts: Add errors distribution table
+* [#1269](https://github.com/excilys/gatling/issues/1269) HTTP: Support Grizzly as HTTP provider
+
 ## [v1.5.2](https://github.com/excilys/gatling/issues?milestone=41&state=closed) <a href="#wiki-1.5.2" name="1.5.2">#</a>
 
 ### Fixes
