@@ -1,6 +1,7 @@
 ## [v2.0.0-M3](https://github.com/excilys/gatling/issues?milestone=36&state=closed) <a href="#wiki-2.0.0-M3" name="2.0.0-M3">#</a>
 
 This version also contains all the fixes and features from 1.5.1 and 1.5.2.
+> Beware of the breaking changes since 2.0.0-M2, like protocol set up and HTTP request bodies, see Gatling 2 page.
 
 ### Fixes
 * [#1140](https://github.com/excilys/gatling/issues/1140) Core: Fix during loop
@@ -20,6 +21,7 @@ This version also contains all the fixes and features from 1.5.1 and 1.5.2.
 
 ### Features
 * [#62](https://github.com/excilys/gatling/issues/62) and [#1142](https://github.com/excilys/gatling/issues/1142) JDBC: Store stats in RDBMS, contributed by Jay Patel (@jaypatel512)
+* [#1141](https://github.com/excilys/gatling/pull/1141) Core: Simulation set up refactoring
 * [#1083](https://github.com/excilys/gatling/issues/1083), [#1084](https://github.com/excilys/gatling/issues/1084) and [#1208](https://github.com/excilys/gatling/issues/1208)  Core: Support loading resources (feeder, bodies) from classpath
 * [#1163](https://github.com/excilys/gatling/issues/1163) and [#1166](https://github.com/excilys/gatling/issues/1166) HTTP: Multipart support
 * [#1176](https://github.com/excilys/gatling/issues/1176) Recorder: Generate inline queries instead of queryParams
