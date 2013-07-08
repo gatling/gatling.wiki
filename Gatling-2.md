@@ -22,7 +22,7 @@ Package and GroupId are now `io.gatling`. Update your build scripts and change t
 
 `Validation` is a new thing in Gatling 2.
 
-It's a simplified version of Scalaz Validation. Basically, it's a trait that has 2 implementations: `Success` and `Failure` that you can compose with `map` and `flatMap`. Success contains the expected result and Failure a String message.
+It's a simplified version of Scalaz Validation. Basically, it's a trait that has 2 implementations: `Success` and `Failure` that you can compose with `map`, `flatMap` and `filter`. Success contains the expected result and Failure a String message.
 
 Gatling 2 is massively built on top of it, so that errors can be gracefully handled, such as when build requests, resolving EL or passing custom functions.
 
@@ -32,10 +32,12 @@ Gatling 2 is massively built on top of it, so that errors can be gracefully hand
 
 ## Session <a href="#wiki-session" name="session">#</a>
 
+> Beware: API changed between 2.0.0-M2 and 2.0.0-M3!
+
 The Session has been under major refactoring. You now have to use:
-* `session(attributeName)` for getting the untyped value of an attribute. This will cause a `NoSuchElementException` is the attribute is missing
-* `session.get[T](attributeName)` for getting an Option[T]. This will cause a `ClassCastException` if the type is wrong.
-* `session.getV[T](attributeName)` for getting a Validation[T].
+* `session(attributeName).as[T]` for getting the casted value of an attribute. This will cause a `NoSuchElementException` is the attribute is missing and a `ClassCastException` if the type is wrong.
+* `session(attributeName).asOption[T]` for getting an Option[T]. This will cause a `ClassCastException` if the type is wrong.
+* `session(attributeName).validate[T]` for getting a Validation[T]. This will never throw an exception, but might return a `Failure`.
 * `session.set(attributeName, attributeValue)` for setting an attribute. Note that as Session is immutable, this method returns the new Session.
 
 ## DSL
@@ -74,11 +76,20 @@ In Gatling 2, the default behavior is that every user has his own connection poo
 
 ## Request Bodies <a href="#wiki-bodies" name="bodies">#</a>
 
-* `body` takes a `Expression[String]` that can be an EL expression that's been implicitly compiled, or a custom Scala function.
-* `byteArrayBody` takes a `Expression[Array[Byte]]`
-* `rawFileBody` takes the path of a file in `request-bodies` and send it with zero-copy.
-* `elTemplateBody` lets you pass a file in `request-bodies` that makes use of Gatling EL.
-* `sspTemplateBody` (**deprecated**) lets you pass a file in `request-bodies` that makes use of Scalate SSP. The session is now transparently passed and bound. One can pass additional parameters,but the binding has to be manual.
+> Beware: API changed between 2.0.0-M2 and 2.0.0-M3!
+
+* `body(body)` where body can be:
+  * `ELFileBody(path)` where path is the location of a EL template file, can be a String or an Expression[String]
+  * `StringBody(string)` where string can be a String or an Expression[String]
+  * `RawFileBody(path)` where path is the location of a file, can be String or an Expression[String]
+  * `ByteArrayBody(bytes)` where bytes can be an Array[Byte] or an Expression[Array[Byte]]
+  * `InputStreamBody(stream)` where stream can be an InputStream or an Expression[InputStream]
+* `bodyPart(bodyPart)`, where bodyPart can be:
+  * `RawFileBodyPart(name, filePath, contentType)`
+  * `ELFileBodyPart(name, filePath)`
+  * `StringBodyPart(name, string, charset, contentType, transferEncoding, contentId)`
+  * `ByteArrayBodyPart(name, bytes, charset, contentType, transferEncoding, contentId)`
+  * `FileBodyPart(name, file, charset, contentType, transferEncoding, contentId)`
 
 Note that one can take full advantage of Scala 2.10 macros for writing template directly in Scala compiled code instead of relying on a template engine. See [Scala 2.10 string interpolation]((http://docs.scala-lang.org/overviews/core/string-interpolation.html) and Fastring (https://github.com/Atry/fastring).
 
@@ -97,7 +108,7 @@ object Templates {
 }
 ```
 
-> Scalate SSP support is deprecated and will be dropped in 2.1. For simple use cases, prefer EL based files, for more complex ones where programming capability is required, prefer standard String interpolation.
+> For simple use cases, prefer EL based files, for more complex ones where programming capability is required, prefer standard String interpolation.
 
 ## Processors <a href="#wiki-processors" name="processors">#</a>
 
@@ -117,7 +128,6 @@ object Templates {
 
 Graphite DataWriter now supports both TCP (default) and UDP.
 You can configure which protocol to use to send metrics to Graphite with the "protocol" parameter in gatling.conf ("tcp" or "udp").
-
 
 # Logs
 
