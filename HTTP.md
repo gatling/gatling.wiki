@@ -13,6 +13,15 @@ First of all, be aware that since 1.5.0, virtual users behave by default as dist
 
 If this is not your use case and want your virtual users to share the same connections, you might want to change this behavior. If so, please have a look at the [`shareConnections`](#shareConnections) HTTP protocol configuration.
 
+### Connection closing <a href="#connection-closing" name="connection-closing">#</a>
+
+Gatling doesn't close the connections used by a given user when the user exits the simulation.
+
+Connections are freed on 2 events:
+
+* Gatling shutdown
+* The connection stays idle for too long in the connection pool. This time out can be tuned in `gatling.conf` with the `idleConnectionInPoolTimeoutInMs` parameter, default value is 60.
+
 ### OS Tuning <a href="#wiki-os-tuning" name="os-tuning">#</a>
 
 Depending on your OS, you might have to tweak a few options so that you can massively open new sockets and reach heavy load.
