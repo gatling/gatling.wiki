@@ -56,9 +56,14 @@ setUp(scn.inject(nothingFor(4 seconds),
                  split(1000 users).into(ramp(10 users) over (10 seconds))
                                   .separatedBy(10 seconds),
                  split(1000 users).into(ramp(10 users) over (10 seconds))
-                                  .separatedBy(atOnce(30 users))
-         .protocolConfig(httpConf))
+                                  .separatedBy(atOnce(30 users)))
+                 .protocols(httpConf)
 ```
+
+### New protocol set up <a href="#wiki-http-protocol" name="http-protocol">#</a>
+
+* HTTP configuration bootstrapper is no longer `httpConfig` but plain `http` (since M3)
+* Protocols are no longer set up per scenario but per simulation with the `protocols` method (since M3). Chain this method call with the one to the `setUp` method, see example above.
 
 ### Misc <a href="#wiki-core-misc" name="core-misc">#</a>
 
@@ -123,7 +128,6 @@ object Templates {
 * use `feed(feeder, number)` for popping multiple lines all at once. Attribute names will be suffixed with the index.
 * info extractors have been merged into a single `extraInfoExtractor(RequestStatus, Session, Request, ExtendedResponse) => List[Any]]`. Built-in `dumpSessionOnFailure` dumps the whole Session on request failure, use for debugging.
 * `basicAuth` can be configured also at protocol level
-* HTTP configuration bootstrapper is no longer `httpConfig` but plain `http` (since M3)
 
 # Graphite <a href="#wiki-graphite" name="http-graphite">#</a>
 
