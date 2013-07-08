@@ -1,3 +1,7 @@
+* 2.0.0-M3
+  * [TAR](http://goo.gl/YqCcU)
+  * [ZIP]http://goo.gl/yUTJ5)
+
 * 1.5.2
   * [TAR](http://goo.gl/OMi9G)
   * [ZIP](http://goo.gl/KJ0Un)
