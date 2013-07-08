@@ -123,6 +123,7 @@ object Templates {
 * use `feed(feeder, number)` for popping multiple lines all at once. Attribute names will be suffixed with the index.
 * info extractors have been merged into a single `extraInfoExtractor(RequestStatus, Session, Request, ExtendedResponse) => List[Any]]`. Built-in `dumpSessionOnFailure` dumps the whole Session on request failure, use for debugging.
 * `basicAuth` can be configured also at protocol level
+* HTTP configuration bootstrapper is no longer `httpConfig` but plain `http` (since M3)
 
 # Graphite <a href="#wiki-graphite" name="http-graphite">#</a>
 
