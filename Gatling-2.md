@@ -126,7 +126,8 @@ object Templates {
 * Shortcuts that didn't specify the value have been removed.
 * `exec(addCookies(url: Expression[String], cookie: Cookie, cookies: Cookie*))` lets one add cookies to the cookie store
 * use `feed(feeder, number)` for popping multiple lines all at once. Attribute names will be suffixed with the index.
-* info extractors have been merged into a single `extraInfoExtractor(RequestStatus, Session, Request, ExtendedResponse) => List[Any]]`. Built-in `dumpSessionOnFailure` dumps the whole Session on request failure, use for debugging.
+* `RequestStatus` has been renamed into `Status` and `ExtendedResponse` into `Response` (since M3)
+* info extractors have been merged into a single `extraInfoExtractor(Status, Session, Request, Response) => List[Any]]`. Built-in `dumpSessionOnFailure` dumps the whole Session on request failure, use for debugging.
 * `basicAuth` can be configured also at protocol level
 
 # Graphite <a href="#wiki-graphite" name="http-graphite">#</a>
