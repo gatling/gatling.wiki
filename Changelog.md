@@ -1,3 +1,13 @@
+## [v2.0.0-M3a](https://github.com/excilys/gatling/issues?milestone=43&state=closed) <a href="#wiki-2.0.0-M3a" name="2.0.0-M3a">#</a>
+
+> This version fixes several major bugs in 2.0.0-M3, users are recommended to upgrade (transparent from M3)
+
+### Fixes
+* [#1281](https://github.com/excilys/gatling/issues/1281) Core: XPath check fails, ByteBufferInputStream buffer overflow
+* [#1282](https://github.com/excilys/gatling/issues/1282) Core: Simulation doesn't terminate properly
+* [#1283](https://github.com/excilys/gatling/issues/1283) HTTP: Wrong time out
+* [#1286](https://github.com/excilys/gatling/issues/1286) HTTP: Header regex check fails with NPE
+
 ## [v2.0.0-M3](https://github.com/excilys/gatling/issues?milestone=36&state=closed) <a href="#wiki-2.0.0-M3" name="2.0.0-M3">#</a>
 
 This version also contains all the fixes and features from 1.5.1 and 1.5.2.
