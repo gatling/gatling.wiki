@@ -8,6 +8,8 @@ You need a Scala development environment.
 
 Eclipse users might want to have a look at the Gatling [[Development environment]] regarding m2e and m2e-scala installation instructions.
 
+> Beware that the generated classes might not behave properly if your workspace's path contains spaces, like the dreaded "My Documents" on Windows.
+
 ## Installing the Maven Archetype <a href="#wiki-archetype" name="archetype">#</a>
 
 Here are the Gatling Maven Archetype information:
