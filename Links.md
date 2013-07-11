@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Clément Lardeur - Gatling, ou comment écrouler un serveur – alternative à JMeter (in french): 
+  * http://blog.xebia.fr/2013/07/11/gatling-ou-comment-ecrouler-un-serveur-alternative-a-jmeter/
 * Rossi Oddet - Gatling 2 : La Nouvelle API d'injection (in french)
   * http://blog.roddet.com/2013/06/gatling2-new-inject-api
 * Laurent Bristiel - Getting started with Gatling for stress test
