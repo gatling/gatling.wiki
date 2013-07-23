@@ -65,6 +65,16 @@ setUp(scn.inject(nothingFor(4 seconds),
 * HTTP configuration bootstrapper is no longer `httpConfig` but plain `http` (since M3)
 * Protocols are no longer set up per scenario but per simulation with the `protocols` method (since M3). Chain this method call with the one to the `setUp` method, see example above.
 
+### New assertions set up <a href="#wiki-assertions" name="assertions">#</a>
+
+`assertThat` has been removed, assertions are now chained with setUp:
+
+```scala
+setUp(scn.inject(atOnce(1 user)))
+  .protocols(httpProtocol)
+  .assertions(global.responseTime.max.lessThan(1000))
+```
+
 ### Misc <a href="#wiki-core-misc" name="core-misc">#</a>
 
 * `transform` is now Option => Option, so one have full control of what's extracted.
