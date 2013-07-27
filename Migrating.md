@@ -3,7 +3,7 @@
 * the `gatling.conf` file format has changed (some blocks have been moved, so fields renamed)
 * the custom JsonPath engine has been dropped in favor of [Jayway's one](https://github.com/jayway/JsonPath). Checkout [here](http://goessner.net/articles/JsonPath) for the new syntax. You can also use [this site](http://jsonpath.curiousconcept.com) to check your expressions.
 * the underlying CSS Selectors implementation [Jodd's CSSelly](http://jodd.org/doc/csselly) has been replaced with [Jsoup ](http://jsoup.org) that is much more performant according to our benchmarks. In most case, migration should be transparent, but you might face minor syntax differences. For example, Jsoup doesn't support `a[href="api"]` but only `a[href=api]`.
-* By default, users now have their own HTTP connections. This behavior can be disabled (connections will be share) with `.shareConnection` when setting the HTTP protocol.
+* By default, users now have their own HTTP connections. This behavior can be disabled (connections will be shared) with `.shareConnection` when setting the HTTP protocol.
 * `doIfOrElse` has been renamed into `doIfEqualsOrElse`
 
 ## From 1.4.5 to 1.4.6 <a href="#wiki-1.4.6" name="wiki-1.4.6">#</a>
