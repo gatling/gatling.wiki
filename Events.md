@@ -1,7 +1,7 @@
 ## Upcoming
 
 * _September 17th, 2013_ [LyonJUG](http://www.lyonjug.org) with Stéphane Landelle
-* _September 26th, 2013_ [PerfUG] with Stéphane Landelle
+* _September 26th, 2013_ PerfUG with Stéphane Landelle
 
 ## Passed
 
