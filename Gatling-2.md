@@ -80,6 +80,7 @@ setUp(scn.inject(atOnce(1 user)))
 * `transform` is now Option => Option, so one have full control of what's extracted.
 * `foreach`: the first parameter is now an expression, not the attribute name. So if you've been writing `foreach("foo", "bar")`, you now have to write `foreach("${foo}", "bar")`
 * new `.random()` EL function that randomly gets an element from a Sequence attribute
+* Loops now have an additional parameter named `exitASAP`, defaulting to true, that makes the loop condition be evaluated on every element inside the loop.
 
 # HTTP
 
