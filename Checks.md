@@ -105,7 +105,7 @@ xpath("//foo:input[@id='text1']/@value", List("foo" -> "http://foo.com"))
 
 * `jsonPath(expression)` <a href="#wiki-json" name="json">#</a>
 
-Similar to XPath 1.0, but to be applied on a JSON response body. It is intended for capturing leaves of the JSON tree, so only a subset of XPath is supported.
+Based on [Goessner's JsonPath](http://goessner.net/articles/JsonPath).
 
 _expression_ can be a simple String, a String containing an EL expression, or a (Session => String) function.
 
