@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Brian Cain - Puppet, Gatling and Jenkins Together
+  * http://puppetlabs.com/blog/puppet-gatling-and-jenkins-together
 * Jason Koch - Gatling JMS API now ready for wider testing
   * http://fasterjava.blogspot.com.au/2013/07/gatling-jms-api-now-ready-for-wider.html
 * Clément Lardeur - Gatling, ou comment écrouler un serveur – alternative à JMeter (in french): 
