@@ -15,12 +15,14 @@
 
 ## Articles about Gatling:
 
+* Liu Ran - New Generation Server Testing-tool: Gatling (in chinese)
+  * http://www.infoq.com/cn/articles/new-generation-server-testing-tool-gatling
 * Brian Cain - Puppet, Gatling and Jenkins Together
   * http://puppetlabs.com/blog/puppet-gatling-and-jenkins-together
 * Jason Koch - Gatling JMS API now ready for wider testing
   * http://fasterjava.blogspot.com.au/2013/07/gatling-jms-api-now-ready-for-wider.html
-* Clément Lardeur - Gatling, ou comment écrouler un serveur – alternative à JMeter (in french): 
-  * http://blog.xebia.fr/2013/07/11/gatling-ou-comment-ecrouler-un-serveur-alternative-a-jmeter/
+* Clément Lardeur - Gatling, ou comment écrouler un serveur – alternative à JMeter (in french) 
+  * http://blog.xebia.fr/2013/07/11/gatling-ou-comment-ecrouler-un-serveur-alternative-a-jmeter
 * Rossi Oddet - Gatling 2 : La Nouvelle API d'injection (in french)
   * http://blog.roddet.com/2013/06/gatling2-new-inject-api
 * Laurent Bristiel - Getting started with Gatling for stress test
