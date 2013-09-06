@@ -110,7 +110,7 @@ Based on [Goessner's JsonPath](http://goessner.net/articles/JsonPath).
 _expression_ can be a simple String, a String containing an EL expression, or a (Session => String) function.
 
 ```scala
-jsonPath("//foo/bar[2]/baz")
+jsonPath("$..foo.bar[2].baz")
 ```
 
 > In JSON, the root element has no name. This might be a problem when it's an array and one want to target its elements. As a workaround, Gatling names it `_`.
