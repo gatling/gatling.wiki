@@ -13,12 +13,12 @@ Gatling can be configured and optimized in three ways:
 ### logback.xml
 This file allows you to configure the log level of Gatling. For further information, you should have a look at [Logback Documentation](http://logback.qos.ch/manual/index.html).
 
-> Note: In order to log requests and responses, uncomment the dedicated logger in the [default configuration file](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/conf/logback.xml).
+> Note: In order to log requests and responses, uncomment the dedicated logger in the [default configuration file](https://github.com/excilys/gatling/blob/1.5.X/gatling-bundle/src/main/assembly/assembly-structure/conf/logback.xml).
 
 ### gatling.conf
-This file allows you to set configurable values for the Engine and the modules of Gatling; each value is described in the [default configuration file](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/conf/gatling.conf).
+This file allows you to set configurable values for the Engine and the modules of Gatling; each value is described in the [default configuration file](https://github.com/excilys/gatling/blob/1.5.X/gatling-bundle/src/main/assembly/assembly-structure/conf/gatling.conf).
 
-If you don't specify an option in the configuration file, it will fall back to a default value. These values are also shown in the [default configuration file](https://github.com/excilys/gatling/blob/master/gatling-bundle/src/main/assembly/assembly-structure/conf/gatling.conf).
+If you don't specify an option in the configuration file, it will fall back to a default value. These values are also shown in the [default configuration file](https://github.com/excilys/gatling/blob/1.5.X/gatling-bundle/src/main/assembly/assembly-structure/conf/gatling.conf).
 
 ## Command Line Options <a href="#wiki-cli-options" name="cli-options">#</a>
 Gatling can be started with several options listed below:
