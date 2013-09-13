@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Clément Lardeur - Getting Started with Gatling - alternative to JMeter
+  * http://clardeur.blogspot.fr/2013/07/getting-started-gatling-alternative-jmeter.html
 * Liu Ran - New Generation Server Testing-tool: Gatling (in chinese)
   * http://www.infoq.com/cn/articles/new-generation-server-testing-tool-gatling
 * Brian Cain - Puppet, Gatling and Jenkins Together
