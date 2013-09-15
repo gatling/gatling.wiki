@@ -1,6 +1,6 @@
 The Session is a storage attached to each "virtual user".
 
-Using `saveAs("key"` actually stores the data into the Session, under the given key.
+Using `saveAs("key")` actually stores the data into the Session, under the given key.
 
 Using a `${...}` EL in a String retrieves the data stored in the Session under the given key.
 
