@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 This page references all the feeders available in Gatling.
 
 ## Understanding Feeders <a href="#wiki-understanding" name="understanding">#</a>
