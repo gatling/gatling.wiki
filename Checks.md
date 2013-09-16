@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 ## Concepts <a href="#wiki-checks" name="checks">#</a>
 
 The Check API is used for verifying that the response to a request matches expectations and capturing some elements in it.
