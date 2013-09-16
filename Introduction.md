@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 ## Motivation <a href="#wiki-motivation" name="motivation">#</a>
 
 Gatling was born from the observation that the commonly used stress test tools don't have the required performance to stress nowadays applications. Moreover, any Java developer who used these tools was confronted with one of these situations:
