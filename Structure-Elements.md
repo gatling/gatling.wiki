@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 Reference of the different components available to write scenarios with Gatling.
 
 ## scenario <a href="#wiki-scenario" name="scenario">#</a>
