@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 If you are here, you probably know a bit of Gatling. To show the advanced features of Gatling, we will continue to improve the scenario we developed in [[First-Steps-with-Gatling]]. This scenario and the advanced one are available as examples in the Gatling bundle.
 
 ## Checks <a href="#wiki-checks" name="checks">#</a>
