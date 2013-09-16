@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 ## Set up <a href="#wiki-setup" name="setup">#</a>
 
 You need the following import in your Simulation (automatically added by the Recorder):
