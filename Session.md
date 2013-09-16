@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 The Session is a storage attached to each "virtual user".
 
 Using `saveAs("key")` actually stores the data into the Session, under the given key.
