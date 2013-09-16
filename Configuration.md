@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 This page explains how Gatling can be configured
 
 ## Introduction <a href="#wiki-intro" name="intro">#</a>
