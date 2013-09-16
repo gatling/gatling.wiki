@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 As the first protocol module of Gatling, Gatling HTTP allows you to load test web applications, web services or websites. It supports HTTP and HTTPS with almost every existing features of common browsers.
 
 HTTP requests are declared in `exec()` method, eg:
