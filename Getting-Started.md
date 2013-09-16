@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 In this quick start guide, you'll follow the minimal steps to have Gatling up and running in no time.
 
 ## Getting Gatling <a href="#wiki-get" name="get">#</a>
