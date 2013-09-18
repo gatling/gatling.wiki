@@ -318,7 +318,7 @@ See full [milestone content](https://github.com/excilys/gatling/issues?milestone
 ## [v1.3.1](https://github.com/excilys/gatling/issues?milestone=24&state=closed) <a href="#wiki-1.3.1" name="1.3.1">#</a>
 
 ### Features
-* [#743](https://github.com/excilys/gatling/issues/743) Checks: Add new bodyString check, see [wiki](https://github.com/excilys/gatling/wiki/Checks#wiki-responseBody)
+* [#743](https://github.com/excilys/gatling/issues/743) Checks: Add new bodyString check, see [wiki](https://github.com/excilys/gatling/wiki/Checks#http-response-body)
 * [#744](https://github.com/excilys/gatling/issues/744) HTTP: Upgrade Netty to 3.5.8.Final, critical performance fixes
 * [#752](https://github.com/excilys/gatling/issues/752) Config: Add aliases for built-ins data readers and writers: console, file and graphite
 
