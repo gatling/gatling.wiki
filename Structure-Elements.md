@@ -271,3 +271,5 @@ Make the user exit the scenario from this point if it previously had an error.
 Create group of requests to model process or requests in a same page. Groups can be imbricated into another.
 
 When using groups, statistics calculated for each request are aggregated in the parent group. Aggregated statistics are displayed on the report like request statistics.
+
+Computed cumulated times currently include pauses.
