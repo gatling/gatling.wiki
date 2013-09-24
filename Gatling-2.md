@@ -141,7 +141,7 @@ object Templates {
 * info extractors have been merged into a single `extraInfoExtractor(Status, Session, Request, Response) => List[Any]]`. Built-in `dumpSessionOnFailure` dumps the whole Session on request failure, use for debugging.
 * `basicAuth` can be configured also at protocol level
 
-# Graphite <a href="#wiki-graphite" name="http-graphite">#</a>
+# Graphite <a href="#wiki-graphite" name="graphite">#</a>
 
 Graphite DataWriter now supports both TCP (default) and UDP.
 You can configure which protocol to use to send metrics to Graphite with the "protocol" parameter in gatling.conf ("tcp" or "udp").
@@ -150,7 +150,7 @@ You can configure which protocol to use to send metrics to Graphite with the "pr
 
 `simulation.log` file has been redesigned. Beware if you've been building your own DataFileReader.
 
-# Recorder
+# Recorder <a href="#wiki-recorder" name="recorder">#</a>
 
 You can now import an HAR (Http Archive) into the Recorder and convert it to a Gatling simulation.
 HAR files can be obtained using the Chrome Developer Tools or with Firebug and the NetExport Firebug extension.
