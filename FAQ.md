@@ -84,6 +84,15 @@ A timestamp is of course the number of milliseconds since epoch.
 
 Beware that the format of this file is an implementation details of the FileDataWriter/FileDataReader combo, so it might be subject to changes.
 
+**<a href="#wiki-elb" name="elb">Q</a>: Using Amazon Elastic Load Balancing?**
+
+See [this page](http://aws.amazon.com/articles/1636185810492479).
+
+> DNS Resolution
+If clients do not re-resolve the DNS at least once per minute, then the new resources Elastic Load Balancing adds to DNS will not be used by clients. This can mean that clients continue to overwhelm a small portion of the allocated Elastic Load Balancing resources, while overall Elastic Load Balancing is not being heavily utilized. This is not a problem that can occur in real-world scenarios, but it is a likely problem for load testing tools that do not offer the control needed to ensure that clients are re-resolving DNS frequently.
+
+Basically, Gatling/JVM's DNS cache has to be flushed. A solution is to add `-Dsun.net.inetaddr.ttl=0` to the command line.
+
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
