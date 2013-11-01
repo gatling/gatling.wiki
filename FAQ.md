@@ -93,6 +93,12 @@ If clients do not re-resolve the DNS at least once per minute, then the new reso
 
 Basically, Gatling/JVM's DNS cache has to tuned. A solution is to add `-Dsun.net.inetaddr.ttl=0` to the command line.
 
+**<a href="#wiki-xss" name="xss">Q</a>: Can't compile long scenarios**
+
+Scenarios use method chaining **a lot**. The longer the chain, the bigger the stack size required by the compiler to compile them. This parameter can be increased with the `-Xss` JVM parameter.
+
+Since 2M3, Gatling forks a new process for running so compiler, so that one can tune JVM differently for compiler and running. The compiler JVM can be tuned with a parameter in `gatling.conf` file named [`gatling.core.zinc`](https://github.com/excilys/gatling/blob/2.0.0-M3a/gatling-core/src/main/resources/gatling-defaults.conf#L44).
+
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
