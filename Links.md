@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Shanker Balan - Log Replay, Simulation And Stress Testing With Gatling
+  * http://shankerbalan.net/blog/log-replay-simulation-and-stress-testing-with-gatling/
 * Clément Lardeur - Getting Started with Gatling - alternative to JMeter
   * http://clardeur.blogspot.fr/2013/07/getting-started-gatling-alternative-jmeter.html
 * Liu Ran - New Generation Server Testing-tool: Gatling (in chinese)
