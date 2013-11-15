@@ -23,7 +23,7 @@ For example, if a given Session contains `("myValue" -> "foo")`, `("myList" -> L
 * `"AAA${myValue}BBB"` will be resolved as `"AAAfooBBB"`
 * `"AAA${myList(0)}BBB"` will be resolved as `"AAAbarBBB"`
 * `"AAA${myList(myInteger)}BBB"` will be resolved as `"AAAbazBBB"`
-* `"AAA${myList.size()}"` will be resolved as `2`
+* `"AAA${myList.size()}"` will be resolved as `AAA2`
 
 ## Immutability <a href="#wiki-immutability" name="immutability">#</a>
 
