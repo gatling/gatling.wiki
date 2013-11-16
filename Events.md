@@ -1,10 +1,10 @@
 ## Upcoming
 
-* _September 17th, 2013_ [LyonJUG](http://www.lyonjug.org) with Stéphane Landelle
-* _September 26th, 2013_ PerfUG with Stéphane Landelle
+* _December 12th, 2013_ Paris PerfUG with Stéphane Landelle
 
 ## Passed
 
+* _September 17th, 2013_ [LyonJUG](http://www.lyonjug.org) with Stéphane Landelle
 * _July 9th, 2013_ [Human Talks Grenoble](http://humantalks.com/cities/grenoble/events/7) with Laurent Bristiel
 * _June 19th, 2013_ [SwissJUG](http://www.jug.ch/html/events/2013/gatling_be.html) with Nicolas Rémond
 * _June 14th, 2013_ [GeekOut](http://geekout.ee/conference/schedule) with Stéphane Landelle
