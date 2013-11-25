@@ -1,3 +1,19 @@
+## [v1.5.3](https://github.com/excilys/gatling/issues?milestone=42&state=closed) <a href="#wiki-1.5.3" name="1.5.3">#</a>
+
+### Fixes
+* [#1245](https://github.com/excilys/gatling/issues/1245) HTTP: Fix cookie RFC6265 style config parameter
+* [#1251](https://github.com/excilys/gatling/issues/1251) Doc: Fix samples that were targeting old CloudFoundry hosted sample
+* [#1301](https://github.com/excilys/gatling/issues/1301) HTTP: Fix default cookie path computation
+* [#1333](https://github.com/excilys/gatling/issues/1333) and [#1334](https://github.com/excilys/gatling/issues/1334) HTTP: ByteBufferInputStream fixes
+* [#1373](https://github.com/excilys/gatling/issues/1373) Charts: Times are round up too early
+* [#1508](https://github.com/excilys/gatling/issues/1508) HTTP: Revert default maxRetry to 4, better handle better connection is closed by the server after fetching from the pool but before writing the request
+
+### Features
+* [#1447](https://github.com/excilys/gatling/issues/1447) HTTP: Upgrade Jodd 3.4.8
+* [#1452](https://github.com/excilys/gatling/issues/1452) HTTP: Upgrade AHC 1.7.21
+* [#1487](https://github.com/excilys/gatling/issues/1487) HTTP: Upgrade Netty 3.8.0
+* [#1531](https://github.com/excilys/gatling/issues/1531) HTTP: Upgrade Jsoup 1.7.3
+
 ## [v2.0.0-M3a](https://github.com/excilys/gatling/issues?milestone=43&state=closed) <a href="#wiki-2.0.0-M3a" name="2.0.0-M3a">#</a>
 
 > This version fixes several major bugs in 2.0.0-M3, users are recommended to upgrade (transparent from M3)
