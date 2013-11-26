@@ -99,6 +99,10 @@ Scenarios use method chaining **a lot**. The longer the chain, the bigger the st
 
 Since 2M3, Gatling forks a new process for running so compiler, so that one can tune JVM differently for compiler and running. The compiler JVM can be tuned with a parameter in `gatling.conf` file named [`gatling.core.zinc`](https://github.com/excilys/gatling/blob/2.0.0-M3a/gatling-core/src/main/resources/gatling-defaults.conf#L44).
 
+**<a href="#wiki-download" name="download">Q</a>: I don't have permissions to download binaries on Google Drive**
+
+The files are definitively public. There's 99,99% chances that you're logged with a Google entreprise account and Google permissions get messed up. Just log off and you'll be able to download just fine. 
+
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
