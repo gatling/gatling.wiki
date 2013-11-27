@@ -1,6 +1,6 @@
 ## Upcoming
 
-* _December 12th, 2013_ Paris PerfUG with Stéphane Landelle
+* _December 12th, 2013_ Paris [PerfUG](http://blog.octo.com/perfug-gatling-par-stephane-landelle) with Stéphane Landelle
 
 ## Passed
 
