@@ -1,3 +1,5 @@
+> This page is about Gatling 1. About Gatling 2, see [here](Gatling 2).
+
 One might want to pass parameters from the command line to the Simulation, for example the number of users, the duration of the ramp...
 
 This can be done very easily with additional JAVA_OPTIONS in the launch script:
