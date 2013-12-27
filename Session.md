@@ -8,6 +8,8 @@ Using a `${...}` EL in a String retrieves the data stored in the Session under t
 
 ## Expression Language <a href="#wiki-el" name="el">#</a>
 
+> Beware that EL won't work inside regular Scala code. The reason is that Gatling DSL methods actually takes function parameters, so a String parameter is automatically (implicitly) compiled into a function. This compilation won't be triggered when passing a EL String to a method that indeed accept a String.
+
 Gatling supports very basic Expression Language that can be used for making String parameters dynamic, such as URLs, HTTP parameters, HTTP basic auth credentials, etc.
 
 `"${myKey}"` returns the Session attribute stored as `myKey`
