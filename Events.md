@@ -1,6 +1,6 @@
 ## Upcoming
 
-* _February 2nd, 2014 Brussels [FOSDEM](https://fosdem.org/2014/schedule/event/performance_testing_puppet_with_gatling) with Brian Cain
+* _February 2nd, 2014_ Brussels [FOSDEM](https://fosdem.org/2014/schedule/event/performance_testing_puppet_with_gatling) with Brian Cain
 
 ## Passed
 
