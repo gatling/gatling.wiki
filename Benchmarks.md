@@ -1,72 +1,15 @@
 ## JMeter performance comparison
 
-JMeter has a simple benchmark used for tracking performance changes between versions:
-http://wiki.apache.org/jmeter/JMeterPerformance
+This page used to display a comparison based on JMeter's benchmark described there: http://wiki.apache.org/jmeter/JMeterPerformance
 
-Here's what the Gatling script looks like:
+Accidentally, this comparison was flawed (Gatling's HTTP Caching feature is enabled by default but not JMeter's one), and it was only reported one year after it was published. One more thing was also that this page was not maintained, and that both tools progressed a lot in the mean time.
 
-```scala
-package jmeter
+We wanted to use a shared test case, so that it would be easy to reproduce and maybe report bugs. It's just a pity it was only reported so late.
 
-import com.excilys.ebi.gatling.core.Predef._
-import com.excilys.ebi.gatling.http.Predef._
-import com.excilys.ebi.gatling.http.Headers.Names._
-import bootstrap._
+Performance of both tool are currently (as of Gatling 1.5.3 and JMeter 2.11) roughly the same **for this test case**:
+* hammering a local tomcat (number of connections is too high for Tomcat, so that it replies with Connection: Close), so basically the test is actually testing how fast the underlying HTTP engine can open new connections.
+* not performing any computation/validation on the response, so the stress tool doesn't actually do much
 
-class JMeterBenchmark extends Simulation {
+At this point, one can only conclude that under those conditions, both tools have eliminated much of their overhead on top of their respective underlying HTTP engine.
 
-  val httpConf = httpConfig
-    .baseURL("http://localhost:8080/examples/servlets")
-    .acceptCharsetHeader("ISO-8859-1,utf-8;q=0.7,*;q=0.7")
-    .acceptHeader("text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
-    .acceptEncodingHeader("gzip, deflate")
-    .acceptLanguageHeader("fr,fr")
-    .userAgentHeader("Mozilla/5.0 (Macintosh; Intel Mac OS X 10.6; rv:8.0.1) Gecko/20100101 Firefox/8.0.1")
-
-  val scn = scenario("JMeter Benckmark with Gatling")
-    .repeat(30) {
-      exec(http("sessionExample1")
-        .get("/servlet/SessionExample")
-        .check(status.is(200)))
-        .pause(5)
-        .exec(http("sessionExample2Post")
-          .post("/servlet/SessionExample")
-          .param("dataname", "TOTO")
-          .param("datavalue", "TITI")
-          .header(CONTENT_TYPE, "application/x-www-form-urlencoded")
-          .check(status.is(200)))
-        .pause(5)
-        .exec(http("index")
-          .get("/index.html")
-          .check(status.is(200)))
-        .pause(5)
-        .exec(http("sessionExample3")
-          .get("/servlet/SessionExample")
-          .check(status.is(200)))
-        .pause(5) //
-    }
-
-  setUp(scn.users(1500).ramp(100).delay(7).protocolConfig(httpConf))
-}
-```
-
-You can also compare the verbosity of both scripts:
-
-* JMeter: https://gist.github.com/3870492
-* Gatling: https://gist.github.com/3870509 
-
-And here are the results, run in quite similar conditions:
-
-* same local Tomcat 6.0.24 with same heap options,
-* Mac OS X 10.8.2
-* Hotspot 1.6.0_35
-* 2.3 GHz Intel Core i7 proc
-* default Gatling JVM options (512Mo heap)
-
-See for yourself!
-
-![JMeter](img/benchmark-jmeter-transactions.png)
-JMeter 2.8
-
-![Gatling](img/benchmark-gatling-transactions.png)
-Gatling 1.3.2 
+Until we decide (and find time) so build a feature rich and reproductible benchmark, this page will stay as is and will no longer be linked.
