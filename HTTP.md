@@ -228,7 +228,9 @@ Here the query parameters are:
 * _milestone=1_ : the key is `milestone` and its value is `1`
 * _state=open_ : the key is `state` and its value is `open`
 
-To define the query parameters of an HTTP request, you can use the method named `queryParam(key: String, value: String)`; eg:
+To define the query parameters of an HTTP request, you can:
+* either pass them directly in the url, but it has to be a valid, properly encoded URL
+* or use the method named `queryParam(key: String, value: String)`, then Gatling will encode them for you; eg:
 
 ```scala
 // GET https://github.com/excilys/gatling/issues?milestone=1&state=open
