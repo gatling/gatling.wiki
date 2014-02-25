@@ -115,8 +115,6 @@ _expression_ can be a simple String, a String containing an EL expression, or a 
 jsonPath("$..foo.bar[2].baz")
 ```
 
-> In JSON, the root element has no name. This might be a problem when it's an array and one want to target its elements. As a workaround, Gatling names it `_`.
-
 * `css(expression, attribute)` _(since 1.2.0)_ <a href="#wiki-css" name="css">#</a>
 
 Gatling supports [CSS Selectors](http://jodd.org/doc/csselly).
