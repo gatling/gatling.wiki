@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Osaxis - Gatling, nouvelle solution libre pour les tests de montée en charge (in French)
+  * http://www.osaxis.fr/blog/gatling-nouvelle-solution-libre-pour-les-tests-de-montee-en-charge/
 * Martin Braun - Web application load testing - and why you should consider Gatling
   * http://blog.braun.io/2013/12/web-application-load-testing-and-why.html
 * Shanker Balan - Log Replay, Simulation And Stress Testing With Gatling
