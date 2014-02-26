@@ -5,3 +5,4 @@ Here's a list of "non official" third parties integrations:
 * [Unfiltered-Gatling Giter8 template](https://github.com/mindcandy/unfiltered-rest-gatling.g8) by Mind Candy
 * [Run with Leiningen](https://gist.github.com/4529911) by Ilya Dmitrichenko
 * [Run with Gradle](https://github.com/vincentkok/gradle-gatling) by Vincent Kok
+* [JWT](https://bitbucket.org/atlassianlabs/gatling-jwt) by Robin Fernandes
