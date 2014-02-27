@@ -6,3 +6,4 @@ Here's a list of "non official" third parties integrations:
 * [Run with Leiningen](https://gist.github.com/4529911) by Ilya Dmitrichenko
 * [Run with Gradle](https://github.com/vincentkok/gradle-gatling) by Vincent Kok
 * [JWT](https://bitbucket.org/atlassianlabs/gatling-jwt) by Robin Fernandes
+* [clj-gatling: Gatling Clojure DSL](https://github.com/mhjort/clj-gatling) by Markus Hjort
