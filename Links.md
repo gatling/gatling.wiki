@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Leonard Fingerman - Performance testing – is it worth waiting for ?
+  * http://testinmind.com/2014/03/08/performance-testing-is-it-worth-waiting-for
 * Osaxis - Gatling, nouvelle solution libre pour les tests de montée en charge (in French)
   * http://www.osaxis.fr/blog/gatling-nouvelle-solution-libre-pour-les-tests-de-montee-en-charge/
 * Martin Braun - Web application load testing - and why you should consider Gatling
