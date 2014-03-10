@@ -1,4 +1,4 @@
-## 11/25/2013 Gatling 1.5.3 is out
+## 03/10/2014 Gatling 1.5.4 is out
 
 ## [[Downloads]]
 ## [**DSL Cheat Sheet**](http://gatling-tool.org/cheat-sheet)
