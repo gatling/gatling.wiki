@@ -1,3 +1,13 @@
+## [v1.5.4](https://github.com/excilys/gatling/issues?milestone=45&state=closed) <a href="#wiki-1.5.4" name="1.5.4">#</a>
+
+### Fixes
+* [#1087](https://github.com/excilys/gatling/issues/1087) HTTP: Fix request timeout
+* [#1628](https://github.com/excilys/gatling/issues/1628) Maven plugin: manual JVM args override
+
+### Features
+* [#1518](https://github.com/excilys/gatling/issues/1518) and [#1540](https://github.com/excilys/gatling/issues/1540) HTTP: Support custom HTTP methods
+* [#1685](https://github.com/excilys/gatling/issues/1685) HTTP: Upgrade AsyncHttpClient 1.8.3
+
 ## [v1.5.3](https://github.com/excilys/gatling/issues?milestone=42&state=closed) <a href="#wiki-1.5.3" name="1.5.3">#</a>
 
 ### Fixes
