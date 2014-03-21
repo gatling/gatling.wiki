@@ -33,7 +33,7 @@ Gatling can be started with several options listed below:
 * **-sf &lt;folderAbsolutePath&gt;** (**--simulations-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where simulations are stored
 * **-sbf &lt;folderAbsolutePath&gt;** (**--simulations-binaries-folder &lt;folderAbsolutePath&gt;**): Uses &lt;folderAbsolutePath&gt; as the folder where simulation binaries are stored
 * **-s &lt;className&gt;** (**--simulation &lt;className&gt;**): Uses &lt;className&gt; as the name of the simulation to be run
-
+* **-sd &lt;text&gt;** (**--simulation-description &lt;text&gt;**): Uses &lt;text&gt; as simulation description
 
 ## $JAVA_OPTS <a href="#wiki-java-opts" name="java-opts">#</a>
 Default JAVA_OPTS are set in Gatling's launch scripts, if you want to override them, you'll have to edit these files and replace whatever value you'd like to change in JAVA_OPTS.
