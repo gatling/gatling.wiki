@@ -103,12 +103,12 @@ Since 2M3, Gatling forks a new process for running so compiler, so that one can 
 
 The files are definitively public. There's 99,99% chances that you're logged with a Google entreprise account and Google permissions get messed up. Just log off and you'll be able to download just fine. 
 
-**<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
-
 **<a href="#wiki-bad_record_mac" name="bad_record_mac">Q</a>: I get some "bad_record_mac" Exceptions over SSL**
 
 This seems to be a Hostpot bug and affects all Java programs, for example: https://github.com/rubygems/rubygems.org/issues/615. OpenJDK seems to be fine.
 
 If you're able to provide a test case that can reproduce the problem, please get in touch so we can raise an issue against Hotspot.
+
+**<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
 Your problem might be new, you can ask for a solution on our [Google Group](https://groups.google.com/forum/#!forum/gatling)
