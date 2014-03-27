@@ -141,6 +141,13 @@ class MyVeryBigSimulation {
 }
 ```
 
+**<a href="#wiki-dandling-connections" name="dandling-connections">Q</a>: I have dandling connections**
+
+This issue has been reported once, and preferring IPv4 fixed it:
+
+```
+-Djava.net.preferIPv4Stack=true
+```
 
 **<a href="#wiki-cant-find-solution" name="cant-find-solution">Q</a>: I haven't found my problem listed, What can I do?**
 
