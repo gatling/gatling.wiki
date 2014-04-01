@@ -1,8 +1,14 @@
+## [v1.5.5](https://github.com/excilys/gatling/issues?milestone=46&state=closed) <a href="#wiki-1.5.5" name="1.5.5">#</a>
+
+### Fixes
+* [#1628](https://github.com/excilys/gatling/issues/1628) Maven plugin: manual JVM args override
+* [#1732](https://github.com/excilys/gatling/issues/1732) HTTP: CookieJar doesn't properly handle multiple matching cookies with the same name
+* [#1751](https://github.com/excilys/gatling/issues/1751) HTTP: Only propagate some headers on redirect
+
 ## [v1.5.4](https://github.com/excilys/gatling/issues?milestone=45&state=closed) <a href="#wiki-1.5.4" name="1.5.4">#</a>
 
 ### Fixes
 * [#1087](https://github.com/excilys/gatling/issues/1087) HTTP: Fix request timeout
-* [#1628](https://github.com/excilys/gatling/issues/1628) Maven plugin: manual JVM args override
 
 ### Features
 * [#1518](https://github.com/excilys/gatling/issues/1518) and [#1540](https://github.com/excilys/gatling/issues/1540) HTTP: Support custom HTTP methods
