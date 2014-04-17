@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Magnus Larsson / Callista - A first look at Gatling, a DSL based load test tool
+  * http://blog.callistaenterprise.se/2014/04/16/a-first-look-at-gatling-a-dsl-based-load-test-tool/
 * Leonard Fingerman - Performance testing – is it worth waiting for ?
   * http://testinmind.com/2014/03/08/performance-testing-is-it-worth-waiting-for
 * Osaxis - Gatling, nouvelle solution libre pour les tests de montée en charge (in French)
