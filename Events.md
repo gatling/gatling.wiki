@@ -1,9 +1,10 @@
 ## Upcoming
 
-* _March 19th, 2014_ [MontpellierJUG](http://www.jug-montpellier.org) with Stéphane Landelle
+* _May 11th, 2014_ [JavaCro 2014](http://javacro.org/sessions/#gatling) with Andrija Kranjec
 
 ## Passed
 
+* _March 19th, 2014_ [MontpellierJUG](http://www.jug-montpellier.org) with Stéphane Landelle
 * _February 2nd, 2014_ Brussels [FOSDEM](https://fosdem.org/2014/schedule/event/performance_testing_puppet_with_gatling) with Brian Cain
 * _December 12th, 2013_ Paris [PerfUG](http://blog.octo.com/perfug-gatling-par-stephane-landelle) with Stéphane Landelle
 * _September 17th, 2013_ [LyonJUG](http://www.lyonjug.org) with Stéphane Landelle
