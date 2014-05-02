@@ -1,5 +1,6 @@
 ## Upcoming
 
+* _May 8th, 2014_ [BRUG](http://brug.be/gatherings/brug-may-2014) with Stéphan Mestach
 * _May 11th, 2014_ [JavaCro 2014](http://javacro.org/sessions/#gatling) with Andrija Kranjec
 
 ## Passed
