@@ -15,6 +15,8 @@
 
 ## Articles about Gatling:
 
+* Rodrigo B. Tolledo - Gatling: Take Your Performance Tests to the next Level
+  * http://www.thoughtworks.com/insights/blog/gatling-take-your-performance-tests-next-level
 * Magnus Larsson / Callista - A first look at Gatling, a DSL based load test tool
   * http://blog.callistaenterprise.se/2014/04/16/a-first-look-at-gatling-a-dsl-based-load-test-tool/
 * Leonard Fingerman - Performance testing – is it worth waiting for ?
