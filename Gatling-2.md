@@ -4,7 +4,7 @@ Gatling 2 is currently under development. We've been doing massive refactoring o
 
 If you're building your own protocol implementation, or did massive Scala engineering, we encourage you go with this milestone instead of producing more code against old/removed APIs.
 
-# Upgrading from 2M3a to current snapshot:
+# Upgrading from 2M3a to current snapshot  <a href="#wiki-snapshot" name="snapshot">#</a>
 
 * remove bootstrap._ and assertions._
 * Headers.Names became HeaderNames. same thing for Headers.Values
