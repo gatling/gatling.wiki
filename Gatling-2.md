@@ -4,6 +4,13 @@ Gatling 2 is currently under development. We've been doing massive refactoring o
 
 If you're building your own protocol implementation, or did massive Scala engineering, we encourage you go with this milestone instead of producing more code against old/removed APIs.
 
+# Upgrading from 2M3a to current snapshot:
+
+* remove bootstrap._ and assertions._
+* Headers.Names became HeaderNames. same thing for Headers.Values
+* ramp(x users) became rampUsers(x), same thing for usersPerSec
+* whatever became dontValidate
+
 # Core
 
 ## Scala 2.10 <a href="#wiki-scala210" name="scala210">#</a>
