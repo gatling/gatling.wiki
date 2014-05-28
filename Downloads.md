@@ -1,3 +1,6 @@
+* 2.0.0-SNAPSHOT
+  * [ZIP](https://oss.sonatype.org/content/repositories/snapshots/io/gatling/highcharts/gatling-charts-highcharts/2.0.0-SNAPSHOT/)
+
 * 1.5.5
   * [TAR](http://goo.gl/6PHBMz)
   * [ZIP](http://goo.gl/5NTUIE)
