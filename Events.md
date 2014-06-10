@@ -1,10 +1,11 @@
 ## Upcoming
 
-* _May 8th, 2014_ [BRUG](http://brug.be/gatherings/brug-may-2014) with Stéphan Mestach
-* _May 11th, 2014_ [JavaCro 2014](http://javacro.org/sessions/#gatling) with Andrija Kranjec
+* _June 11th, 2014_ [Geneva Scala Enthusiasts](http://www.meetup.com/Geneva-Scala-Enthusiasts/events/180095262/) with Nicolas Rémond
 
 ## Passed
 
+* _May 11th, 2014_ [JavaCro 2014](http://javacro.org/sessions/#gatling) with Andrija Kranjec
+* _May 8th, 2014_ [BRUG](http://brug.be/gatherings/brug-may-2014) with Stéphan Mestach
 * _March 19th, 2014_ [MontpellierJUG](http://www.jug-montpellier.org) with Stéphane Landelle
 * _February 2nd, 2014_ Brussels [FOSDEM](https://fosdem.org/2014/schedule/event/performance_testing_puppet_with_gatling) with Brian Cain
 * _December 12th, 2013_ Paris [PerfUG](http://blog.octo.com/perfug-gatling-par-stephane-landelle) with Stéphane Landelle
