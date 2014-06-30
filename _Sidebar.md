@@ -46,7 +46,6 @@
     * [[Jenkins Plugin]]
     * [[Graphite]]
     * [[VTD XML]]
-    * [[Debian Package]]
     * [[Third Parties]]
 
 ## Developing Gatling
