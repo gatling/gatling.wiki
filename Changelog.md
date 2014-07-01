@@ -1,3 +1,9 @@
+## [v1.5.6](https://github.com/excilys/gatling/issues?milestone=47&state=closed) <a href="#wiki-1.5.6" name="1.5.6">#</a>
+
+### Features
+* [#1985](https://github.com/excilys/gatling/issues/1985) HTTP: Expose setInetAddress and setLocalnetAddress
+* [#1989](https://github.com/excilys/gatling/issues/1989) Core & HTTP: Dependency upgrades: Logback 1.1.2, Slf4j 1.7.7, Netty 3.9.2 and AHC 1.8.12
+
 ## [v1.5.5](https://github.com/excilys/gatling/issues?milestone=46&state=closed) <a href="#wiki-1.5.5" name="1.5.5">#</a>
 
 ### Fixes
