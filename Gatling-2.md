@@ -60,6 +60,7 @@ Here's an example:
 setUp(scn.inject(nothingFor(4 seconds),
                  atOnce(10 users),
                  ramp(10 users) over (5 seconds),
+                 heaviside(10 users),
                  constantRate(20 usersPerSec) during (15 seconds),
                  rampRate(10 usersPerSec) to(20 usersPerSec) during(10 minutes),
                  split(1000 users).into(ramp(10 users) over (10 seconds))
