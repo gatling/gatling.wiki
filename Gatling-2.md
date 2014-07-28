@@ -10,7 +10,7 @@ If you're building your own protocol implementation, or did massive Scala engine
 * Headers.Names became HeaderNames. same thing for Headers.Values
 * ramp(x users) became rampUsers(x), same thing for usersPerSec and other inject DSL elements
 * whatever became dontValidate
-* transform now no longer takes and returns an Option, there's fullTransform for that
+* transform now no longer takes and returns an Option, there's transformOption for that
 * `param` methods become `formParam`
 
 # Core
