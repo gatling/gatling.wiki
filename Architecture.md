@@ -1,1 +1,1 @@
-The documentation for sbt has moved to http://gatling.io. The new location for this page is http://gatling.io/docs/1.5.6/developing_gatling/gatling_architecture.html
+The documentation for Gatling has moved to http://gatling.io. The new location for this page is http://gatling.io/docs/1.5.6/developing_gatling/gatling_architecture.html
