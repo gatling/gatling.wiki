@@ -1,5 +1,3 @@
-## 07/01/2014 Gatling 1.5.6 is out
-
 ## [[Downloads]]
 ## [[Gatling 2]]
 
