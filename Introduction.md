@@ -1,1 +1,2 @@
-The documentation for Gatling has moved to http://gatling.io. The new location for this page is http://gatling.io/docs/1.5.6/general_information/introduction.html
+The documentation for Gatling has moved to http://gatling.io. 
+The new location for Gatling 1.5.6 (now deprecated and not maintained any longer in favor of Gatling 2.X) is http://gatling.io/docs/1.5.6/general_information/introduction.html
