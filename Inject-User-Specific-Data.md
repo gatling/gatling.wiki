@@ -1,1 +1,1 @@
-The documentation for Gatling has moved to http://gatling.io. The new location for this page is http://gatling.io/docs/1.5.6/user_documentation/cookbooks/inject_user_specific_data.html
+The documentation for Gatling has moved to http://gatling.io/docs/.
