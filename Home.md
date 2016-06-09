@@ -1,1 +1,1 @@
-The documentation for Gatling has moved to http://gatling.io/#/docs.
+The documentation for Gatling has moved to http://gatling.io/#/resources/documentation.
